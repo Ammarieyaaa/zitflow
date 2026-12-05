@@ -68,7 +68,7 @@
    git checkout -b prenom-mX
    ```
 
-Ensuite : ouvrir Claude Code dans le dossier du dépôt et lire la fiche de son module, `modules/mX_nom/README.md`.
+Ensuite : lire la fiche de son module, `modules/mX_nom/README.md`, puis coder **avec l'outil de votre choix** (seul, Claude Code, ChatGPT…). Claude Code lit [`CLAUDE.md`](CLAUDE.md) tout seul ; avec un chat comme ChatGPT, **collez-lui d'abord le contenu de `CLAUDE.md`** : il y trouvera les règles du projet.
 
 **Les 3 règles**
 
@@ -90,7 +90,7 @@ Ensuite : ouvrir Claude Code dans le dossier du dépôt et lire la fiche de son 
 | Vendredi 11 | Validation : chacun doit savoir expliquer son modèle |
 
 > [!WARNING]
-> **Vous travaillez avec un agent IA ?** Il lit [`CLAUDE.md`](CLAUDE.md) et doit respecter ces règles, mais **c'est vous qui serez interrogé vendredi**. Demandez-lui d'expliquer chaque variable et chaque contrainte qu'il écrit, et refaites le test à la main de votre fiche vous-même.
+> **Vous travaillez avec une IA (Claude Code, ChatGPT ou autre) ?** Elle doit respecter ces règles, mais **c'est vous qui serez interrogé vendredi**. Demandez-lui d'expliquer chaque variable et chaque contrainte qu'elle écrit, et refaites le test à la main de votre fiche vous-même.
 
 ---
 
