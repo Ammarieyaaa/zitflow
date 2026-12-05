@@ -24,6 +24,7 @@
 
 **Projet de Recherche Opérationnelle · GL3 · INSAT · 9 étudiants**
 
+[<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Démarrage rapide](#-démarrage-rapide-à-lire-avant-tout) ·
 [<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Le projet](#a-zitflow-en-5-lignes) ·
 [<img src="https://api.iconify.design/lucide/calendar-days.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Dates](#b-dates-clés) ·
 [<img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Équipe](#c-équipe) ·
@@ -33,6 +34,63 @@
 [<img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Git](#h-règles-git-partie-b6)
 
 </div>
+
+---
+
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Démarrage rapide (à lire avant tout)
+
+> [!IMPORTANT]
+> Ces 5 étapes et ces 3 règles sont **obligatoires pour tout le monde**, même si vous travaillez avec un agent IA.
+
+**Installation en 5 étapes**
+
+1. **Cloner** le dépôt (accepter d'abord l'invitation reçue dans vos mails GitHub) :
+   ```bash
+   git clone https://github.com/Ammarieyaaa/zitflow.git
+   cd zitflow
+   ```
+2. **Créer l'environnement** puis l'activer :
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate          # Windows
+   source .venv/bin/activate       # Mac / Linux (à la place de la ligne Windows)
+   ```
+3. **Installer** :
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Tester** (les 9 modules tournent en mode « mock ») :
+   ```bash
+   python -m orchestrator.run_all reference
+   ```
+5. **Créer sa branche** (exemple : `may-m5`) :
+   ```bash
+   git checkout -b prenom-mX
+   ```
+
+Ensuite : ouvrir Claude Code dans le dossier du dépôt et lire la fiche de son module, `modules/mX_nom/README.md`.
+
+**Les 3 règles**
+
+| | Règle | Commande |
+| :-: | ----- | -------- |
+| <img src="https://api.iconify.design/lucide/ban.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> | **Jamais de push direct sur `main`** : tout passe par une Pull Request. | `git push -u origin prenom-mX` puis `gh pr create` |
+| <img src="https://api.iconify.design/lucide/git-merge.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | **Dès que la CI est verte, vous fusionnez vous-même votre Pull Request.** En cas de conflit, Raed (membre 9) aide à le résoudre. | `gh pr merge --squash --delete-branch` |
+| <img src="https://api.iconify.design/lucide/list-checks.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | **Pour cocher un livrable, utilisez la commande**, ne modifiez pas le tableau à la main. La liste des livrables : `python tools/avancement.py --liste`. | `python tools/avancement.py 5 test fini` |
+
+**Les dates**
+
+| Quand | Quoi |
+| ----- | ---- |
+| **Samedi 5, 23h** | Dépôt cloné et installé, parties A à D et sa fiche lues |
+| **Dimanche 6, 23h** | Test à la main de son module réussi |
+| **Lundi 7, midi** | Gel du contrat de données |
+| **Mardi 8, 23h** | **Tout est prêt** |
+| Jeudi 10, 20h | Rendu |
+| Vendredi 11 | Validation : chacun doit savoir expliquer son modèle |
+
+> [!WARNING]
+> **Vous travaillez avec un agent IA ?** Il lit [`CLAUDE.md`](CLAUDE.md) et doit respecter ces règles, mais **c'est vous qui serez interrogé vendredi**. Demandez-lui d'expliquer chaque variable et chaque contrainte qu'il écrit, et refaites le test à la main de votre fiche vous-même.
 
 ---
 

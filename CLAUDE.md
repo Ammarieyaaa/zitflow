@@ -2,6 +2,30 @@
 
 Lis ce fichier en entier avant toute tâche. Tout est en **français** (code commenté, noms, interface).
 
+## À FAIRE AU DÉBUT DE CHAQUE SESSION (obligatoire, avant toute modification)
+
+1. `git branch --show-current` : si la branche est **`main`**, ne modifie **aucun fichier**. Demande au membre son prénom
+   et son numéro (1 à 9), puis `git pull` et `git checkout -b prenom-mX`. Ne travaille jamais directement sur `main`.
+2. Déduis le module du membre (`mX` dans le nom de la branche). Tu ne touches qu'à son périmètre (règle n°1 ci-dessous).
+3. Si `.venv` n'existe pas : guide l'installation (`python -m venv .venv` ; `.venv\Scripts\activate` sous Windows ou
+   `source .venv/bin/activate` sous Mac/Linux ; `pip install -r requirements.txt` ; `python -m orchestrator.run_all reference`).
+4. Lis `modules/mX_nom/README.md` (fiche du module) avant d'écrire du code.
+
+## PENDANT LE TRAVAIL : le membre doit comprendre
+
+Le membre sera interrogé sur son modèle à la validation (vendredi 11). Pour chaque variable, contrainte ou objectif
+que tu écris, explique-le en une phrase en le reliant à la fiche (numéro de contrainte). Fais d'abord passer le
+« test à la main » de la fiche. N'écris jamais un modèle entier sans l'expliquer.
+
+## À LA FIN DE CHAQUE SESSION (dans cet ordre)
+
+1. `python -m orchestrator.run_all reference`, `python tools/validate_contract.py reference` et `pytest` : tout doit passer.
+2. Cocher les livrables terminés : `python tools/avancement.py <membre> <livrable> fini` (jamais à la main).
+3. Commit clair (« M5 : ajout contrainte d'acidité »), `git push -u origin prenom-mX`, puis `gh pr create`.
+4. Attendre la CI (`gh pr checks --watch`) ; **si elle est verte, le membre fusionne lui-même** :
+   `gh pr merge --squash --delete-branch`. Si elle est rouge : corriger, ne jamais contourner la CI.
+5. Conflit de fusion : demander l'aide du membre 9 (Raed). Jamais de `git push --force`, jamais de push sur `main`.
+
 ## Le projet en 5 lignes
 
 ZitFlow est une suite d'aide à la décision en Python + gurobipy pour la filière huile d'olive en Tunisie.
