@@ -1,0 +1,17 @@
+{
+  "module": "M8",
+  "statut": "mock",
+  "objectif": 128176.64,
+  "temps_resolution_s": 0.0,
+  "nb_variables": 1290,
+  "nb_contraintes": 498,
+  "indicateurs": {
+    "ports_utilises": [
+      "P2",
+      "P3"
+    ]
+  },
+  "hypotheses": [
+    "fichier factice généré par tools/make_mocks.py (pas une solution optimale)"
+  ]
+}

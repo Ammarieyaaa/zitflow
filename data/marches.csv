@@ -1,0 +1,7 @@
+id_marche,nom,demande_t_sem,contrat_min_t_sem,formats,produits,transport_dt_t
+TN,Tunisie,25,15,BT;BD,EV;V,40
+IT,Italie,180,100,VR,EV;V;VC,90
+ES,Espagne,140,80,VR,EV;V;VC,110
+FR,France,50,0,BT,EV,120
+US,États-Unis,60,30,BT,EV,260
+CN,Chine,25,0,BT,EV,320

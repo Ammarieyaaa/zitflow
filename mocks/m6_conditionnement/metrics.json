@@ -1,0 +1,14 @@
+{
+  "module": "M6",
+  "statut": "mock",
+  "objectif": 1852901.52,
+  "temps_resolution_s": 0.0,
+  "nb_variables": 108,
+  "nb_contraintes": 78,
+  "indicateurs": {
+    "bouteilles_manquantes_t": 240.0
+  },
+  "hypotheses": [
+    "fichier factice généré par tools/make_mocks.py (pas une solution optimale)"
+  ]
+}

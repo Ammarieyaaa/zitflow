@@ -1,0 +1,16 @@
+{
+  "module": "M1",
+  "statut": "mock",
+  "objectif": 809546.13,
+  "temps_resolution_s": 0.0,
+  "nb_variables": 104,
+  "nb_contraintes": 142,
+  "indicateurs": {
+    "nb_huileries_ouvertes": 4,
+    "cout_fixe_dt": 740000.0,
+    "cout_transport_dt": 69546.13
+  },
+  "hypotheses": [
+    "fichier factice généré par tools/make_mocks.py (pas une solution optimale)"
+  ]
+}

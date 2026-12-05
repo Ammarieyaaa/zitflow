@@ -1,0 +1,36 @@
+# Propriétaires des dossiers. Remplacer @pseudo-membre-N par le pseudo GitHub de chacun,
+# puis retirer le « # » en début de ligne (une ligne invalide est signalée par GitHub).
+
+# /modules/m1_localisation/       @pseudo-membre-1   # Membre 1
+# /app/pages/1_M1_Localisation.py @pseudo-membre-1   # Membre 1
+# /app/app.py                     @pseudo-membre-1   # Membre 1 (tâche 1)
+# /app/page_modele.py             @pseudo-membre-1   # Membre 1 (tâche 1)
+# /app/pages/0_Import.py          @pseudo-membre-1   # Membre 1 (tâche 1)
+# /modules/m2_collecte/           @pseudo-membre-2   # Membre 2
+# /app/pages/2_M2_Collecte.py     @pseudo-membre-2   # Membre 2
+# /data/                          @pseudo-membre-2   # Membre 2 (tâche 2)
+# /mocks/                         @pseudo-membre-2   # Membre 2 (tâche 2)
+# /modules/m3_production/         @pseudo-membre-3   # Membre 3
+# /app/pages/3_M3_Production.py   @pseudo-membre-3   # Membre 3
+# /tools/validate_contract.py     @pseudo-membre-3   # Membre 3 (tâche 3)
+# /tests/                         @pseudo-membre-3   # Membre 3 (tâche 3)
+# /modules/m4_personnel/          @pseudo-membre-4   # Membre 4
+# /app/pages/4_M4_Personnel.py    @pseudo-membre-4   # Membre 4
+# /app/pages/12_Tableau_de_bord.py @pseudo-membre-4  # Membre 4 (tâche 4)
+# /modules/m5_melange/            @pseudo-membre-5   # Membre 5
+# /app/pages/5_M5_Melange.py      @pseudo-membre-5   # Membre 5
+# /app/pages/11_Scenarios.py      @pseudo-membre-5   # Membre 5 (tâche 5)
+# /modules/m6_conditionnement/    @pseudo-membre-6   # Membre 6
+# /app/pages/6_M6_Conditionnement.py @pseudo-membre-6 # Membre 6
+# /report/                        @pseudo-membre-6   # Membre 6 (tâche 6)
+# /modules/m7_marches/            @pseudo-membre-7   # Membre 7
+# /app/pages/7_M7_Marches.py      @pseudo-membre-7   # Membre 7
+# /orchestrator/                  @pseudo-membre-7   # Membre 7 (tâche 7)
+# /modules/m8_ports/              @pseudo-membre-8   # Membre 8
+# /app/pages/8_M8_Ports.py        @pseudo-membre-8   # Membre 8
+# /app/pages/10_Carte.py          @pseudo-membre-8   # Membre 8 (tâche 8)
+# /modules/m9_tournees/           @pseudo-membre-9   # Membre 9
+# /app/pages/9_M9_Tournees.py     @pseudo-membre-9   # Membre 9
+# /README.md                      @pseudo-membre-9   # Membre 9 (tâche 9)
+# /.github/                       @pseudo-membre-9   # Membre 9 (tâche 9)
+# /common/                        @pseudo-membre-2 @pseudo-membre-3   # partagé : contrat de données

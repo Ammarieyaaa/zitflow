@@ -1,0 +1,4 @@
+id_produit,nom,acidite_max_pct,prix_vrac_dt_t
+EV,extra vierge,0.8,12000
+V,vierge,2.0,10000
+VC,vierge courante,3.3,8500

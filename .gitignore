@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Sorties générées (sauf le dossier lui-même)
+outputs/*
+!outputs/.gitkeep
+
+# Base regénérée par data/make_data.py
+data/zitflow.sqlite
+
+# Secrets et licences
+*.lic
+.env
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

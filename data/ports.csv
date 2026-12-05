@@ -1,0 +1,4 @@
+id_port,nom,lat,lon,capacite_t_sem,frais_dt_t,id_noeud
+P1,Sfax,34.727,10.77,300,25,N05
+P2,Sousse,35.83,10.645,120,30,N01
+P3,Radès,36.8,10.29,400,20,N12

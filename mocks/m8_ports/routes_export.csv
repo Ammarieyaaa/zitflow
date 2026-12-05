@@ -1,0 +1,11 @@
+id_marche,semaine,id_port,chemin,distance_km,cout_dt
+IT,1,P3,Sousse>Enfidha>Hammamet>Radès,167.2,18914.4
+ES,1,P2,Sousse,0.0,14628.64
+FR,1,P3,Sousse>Enfidha>Hammamet>Radès,167.2,4727.8
+US,1,P3,Sousse>Enfidha>Hammamet>Radès,167.2,15904.8
+CN,1,P3,Sousse>Enfidha>Hammamet>Radès,167.2,8127.0
+IT,2,P3,Sousse>Enfidha>Hammamet>Radès,167.2,18914.4
+ES,2,P2,Sousse,0.0,18200.0
+FR,2,P3,Sousse>Enfidha>Hammamet>Radès,167.2,4727.8
+US,2,P3,Sousse>Enfidha>Hammamet>Radès,167.2,15904.8
+CN,2,P3,Sousse>Enfidha>Hammamet>Radès,167.2,8127.0

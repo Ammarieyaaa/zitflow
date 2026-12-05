@@ -1,0 +1,15 @@
+{
+  "module": "M4",
+  "statut": "mock",
+  "objectif": 50182.27,
+  "temps_resolution_s": 0.0,
+  "nb_variables": 72,
+  "nb_contraintes": 72,
+  "indicateurs": {
+    "cout_salarial_dt": 50182.27,
+    "postes_non_couverts": 0
+  },
+  "hypotheses": [
+    "fichier factice généré par tools/make_mocks.py (pas une solution optimale)"
+  ]
+}

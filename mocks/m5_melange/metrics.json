@@ -1,0 +1,17 @@
+{
+  "module": "M5",
+  "statut": "mock",
+  "objectif": 35622816.0,
+  "temps_resolution_s": 0.0,
+  "nb_variables": 216,
+  "nb_contraintes": 90,
+  "indicateurs": {
+    "volume_EV_t": 2544.5,
+    "volume_V_t": 508.9,
+    "volume_VC_t": 0.0,
+    "part_EV_pct": 83.3
+  },
+  "hypotheses": [
+    "fichier factice généré par tools/make_mocks.py (pas une solution optimale)"
+  ]
+}

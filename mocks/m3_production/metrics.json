@@ -1,0 +1,15 @@
+{
+  "module": "M3",
+  "statut": "mock",
+  "objectif": 975011.4,
+  "temps_resolution_s": 0.0,
+  "nb_variables": 96,
+  "nb_contraintes": 76,
+  "indicateurs": {
+    "huile_totale_t": 3053.4,
+    "olives_stockees_t": 0.0
+  },
+  "hypotheses": [
+    "fichier factice généré par tools/make_mocks.py (pas une solution optimale)"
+  ]
+}

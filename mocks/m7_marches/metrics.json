@@ -1,0 +1,23 @@
+{
+  "module": "M7",
+  "statut": "mock",
+  "objectif": 35999877.92,
+  "temps_resolution_s": 0.0,
+  "nb_variables": 414,
+  "nb_contraintes": 372,
+  "indicateurs": {
+    "recette_dt": 36359256.0,
+    "marge_dt": 35999877.92,
+    "ventes_t_par_marche": {
+      "TN": 150.0,
+      "IT": 1080.0,
+      "ES": 812.5,
+      "FR": 210.0,
+      "US": 360.0,
+      "CN": 150.0
+    }
+  },
+  "hypotheses": [
+    "fichier factice généré par tools/make_mocks.py (pas une solution optimale)"
+  ]
+}

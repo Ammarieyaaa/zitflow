@@ -1,0 +1,5 @@
+id_site,ville,lat,lon,capacite_t_jour,nb_lignes,cout_fixe_dt
+S01,Sfax,34.74,10.76,120,2,220000
+S02,Sidi Bouzid,35.038,9.484,120,2,200000
+S03,Kairouan,35.678,10.096,100,2,180000
+S07,Nabeul,36.456,10.735,60,2,140000

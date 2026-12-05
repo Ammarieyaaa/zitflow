@@ -1,0 +1,15 @@
+{
+  "module": "M9",
+  "statut": "mock",
+  "objectif": 1317.74,
+  "temps_resolution_s": 0.0,
+  "nb_variables": 543,
+  "nb_contraintes": 636,
+  "indicateurs": {
+    "km": 1098.1,
+    "nb_camions": 3
+  },
+  "hypotheses": [
+    "fichier factice généré par tools/make_mocks.py (pas une solution optimale)"
+  ]
+}
