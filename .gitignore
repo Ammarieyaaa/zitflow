@@ -22,3 +22,6 @@ data/zitflow.sqlite
 Thumbs.db
 .vscode/
 .idea/
+
+# Captures de navigateur (outils)
+.playwright-mcp/
