@@ -156,15 +156,15 @@ gantt
 
 | Membre | Nom | Pseudo GitHub | Module | Type | Tâche commune |
 | :----: | --- | ------------- | ------ | :--: | ------------- |
-| 1 | Malek Gdara | | <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 Localisation | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/monitor.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Structure Streamlit + Import |
-| 2 | Malek Jlassi | | <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 Collecte | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/folder-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Données + tableau des sources |
-| 3 | Yassine Lajmi | | <img src="https://api.iconify.design/lucide/factory.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M3 Production | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Validateur + tests |
-| 4 | Eya Ammari | | <img src="https://api.iconify.design/lucide/hard-hat.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M4 Personnel | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tableau de bord + export Excel |
-| 5 | May Nefzi | | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 Mélange | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios |
-| 6 | Maram Saidani | | <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 Conditionnement | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Rapport + compte rendu |
-| 7 | Mohamed Ali Frifita | | <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 Marchés | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Orchestrateur + boucles |
+| 1 | Malek Gdara | [malek-gdara](https://github.com/malek-gdara) | <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 Localisation | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/monitor.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Structure Streamlit + Import |
+| 2 | Malek Jlassi | [malak458](https://github.com/malak458) | <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 Collecte | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/folder-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Données + tableau des sources |
+| 3 | Yassine Lajmi | [Yassine-Lajmi](https://github.com/Yassine-Lajmi) | <img src="https://api.iconify.design/lucide/factory.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M3 Production | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Validateur + tests |
+| 4 | Eya Ammari | [Ammarieyaaa](https://github.com/Ammarieyaaa) | <img src="https://api.iconify.design/lucide/hard-hat.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M4 Personnel | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tableau de bord + export Excel |
+| 5 | May Nefzi | [nefzimay](https://github.com/nefzimay) | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 Mélange | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios |
+| 6 | Maram Saidani | [maram-saidani](https://github.com/maram-saidani) | <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 Conditionnement | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Rapport + compte rendu |
+| 7 | Mohamed Ali Frifita | [MohamedAliFrifita](https://github.com/MohamedAliFrifita) | <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 Marchés | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Orchestrateur + boucles |
 | 8 | Mayssa Souihi | | <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M8 Ports | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/map.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Carte Folium |
-| 9 | Raed Jani | | <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 Tournées | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> README, aide aux conflits de fusion, graphiques Plotly |
+| 9 | Raed Jani | [Raed-Jani](https://github.com/Raed-Jani) | <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 Tournées | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> README, aide aux conflits de fusion, graphiques Plotly |
 
 ---
 
@@ -223,20 +223,26 @@ gantt
 </div>
 
 > [!TIP]
-> <img src="https://api.iconify.design/lucide/pen-line.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Règle : mettre à jour sa ligne à chaque Pull Request.** Dans sa case, chacun remplace l'icône « à faire » (`circle.svg`, gris) par « fini » (`circle-check.svg`, vert) quand un livrable est terminé, ou par « en retard » (`circle-alert.svg`, rouge).
+> <img src="https://api.iconify.design/lucide/pen-line.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Règle : mettre à jour sa ligne à chaque Pull Request, avec la commande ci-dessous.** Ne jamais modifier le tableau à la main : la commande ne change que la bonne case.
 
-<details>
-<summary>Code des trois icônes, à copier</summary>
-
-```html
-<img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/>  <!-- à faire -->
-<img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/>  <!-- fini -->
-<img src="https://api.iconify.design/lucide/circle-alert.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/>  <!-- en retard -->
+```bash
+python tools/avancement.py <membre> <livrable> <a_faire|fini|retard>
+python tools/avancement.py 4 test fini        # exemple : le membre 4 a réussi son test à la main
+python tools/avancement.py --liste            # affiche tous les identifiants
 ```
 
-Astuce : il suffit de changer la fin du nom de l'icône et sa couleur (`circle.svg?color=%239e9e9e` → `circle-check.svg?color=%232e7d32`).
-
-</details>
+| Membre | Identifiants des livrables (dans l'ordre des colonnes) |
+| :----: | ------------------------------------------------------ |
+| Tous | `lecture` · `test` · `rapport` |
+| 1 | `streamlit` · `module` · `import` |
+| 2 | `donnees` · `module` · `sources` |
+| 3 | `module` · `validateur` |
+| 4 | `module` · `tableau` |
+| 5 | `module` · `moteur` · `scenarios` |
+| 6 | `gabarit` · `module` · `assemblage` |
+| 7 | `module` · `orchestrateur` · `boucles` |
+| 8 | `carte` · `module` |
+| 9 | `conflits` · `module` · `readme` |
 
 ---
 
@@ -275,6 +281,7 @@ pip install -r requirements.txt
 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | Vérifier le contrat de données | `python tools/validate_contract.py reference` |
 | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | Lancer les tests | `pytest` (ou `pytest modules/m5_melange` pour un module) |
 | <img src="https://api.iconify.design/lucide/drama.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Regénérer les mocks | `python tools/make_mocks.py` |
+| <img src="https://api.iconify.design/lucide/list-checks.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Cocher un livrable dans le tableau d'avancement | `python tools/avancement.py 4 test fini` |
 
 > [!TIP]
 > <img src="https://api.iconify.design/lucide/drama.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Mode mock** : tant qu'un module lève `NotImplementedError`, l'orchestrateur copie ses fichiers factices depuis `mocks/` et affiche le statut **mock**. La chaîne et l'application tournent dès le premier jour, sans attendre personne.
@@ -364,22 +371,46 @@ Les parts sont en fractions et les fenêtres des clients en minutes depuis 6h00.
 
 **8. Fusion des Pull Requests** : chacun fusionne sa propre Pull Request dès que la CI est verte. Le membre 9 ne fusionne plus les branches des autres : il aide à résoudre les conflits de fusion (remplace la règle de la partie B6).
 
+**9. Taille du groupe** : Groupe de 9 validé par l'enseignante ; le plan B de la partie J3 du PDF ne s'applique pas.
+
+---
+
+## j) Scénarios (partie H)
+
+> [!NOTE]
+> <img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios : **membre 5** (`orchestrator/scenarios.json` + page Scénarios). Chaque scénario est comparé au scénario de référence avec les mêmes KPI.
+
+| Scénario | Modification exacte | Modules touchés |
+| -------- | ------------------- | --------------- |
+| S0 Référence | Aucune | Tous |
+| S1 Sécheresse | `prevision_olives_t` × 0,7 | M1 → M9, boucle 1 |
+| S2 Récolte record | `prevision_olives_t` × 1,4 et budget 1 100 000 DT (sinon M1 est infaisable) | M1, M2, M3 |
+| S3 Panne à Sfax | S01 interdit (y = 0) | M1, M2, M3 |
+| S4 Carburant +20 % | `cout_tkm_olives` × 1,2, `cout_tkm_huile` × 1,2 **et** `cout_km_camion` × 1,2 | M1, M2, M5, M8, M9 |
+| S5 Boom de l'export | demande IT, ES, FR, US, CN × 1,25 | M6, M7, M8 |
+| S6 Manque de main-d'œuvre | `pool_saisonniers` 30 → 5 et `interim_max` 6 → 3 | M4, M3, boucle 2 |
+| S7 Norme plus stricte | acidité max EV 0,8 → 0,6 % | M5, M6, M7 |
+| S8 2e ligne d'embouteillage | capacité LC1 120 → 200 t/semaine | M6, M7 |
+
+> [!IMPORTANT]
+> **Décision du groupe pour S4** : la hausse de 20 % s'applique aux **trois** coûts de transport : `cout_tkm_olives` (M1, M2), `cout_tkm_huile` (M5, M8) et `cout_km_camion` (M9).
+
 ---
 
 ## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Structure du dépôt
 
 ```
 zitflow/
-├── <img src="https://api.iconify.design/lucide/git-compare.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> common/         contrat de données (contract.py) et entrées/sorties (io.py)   · partagé
-├── <img src="https://api.iconify.design/lucide/folder-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> data/           make_data.py, parametres.json, CSV de référence                · membre 2
-├── <img src="https://api.iconify.design/lucide/drama.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> mocks/          faux fichiers de sortie, un dossier par module                 · membre 2
-├── <img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> modules/        m1_localisation … m9_tournees : optimizer.py, README.md (fiche), tests/
-├── <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> orchestrator/   run_all.py (chaîne + boucles)                                  · membre 7
-├── <img src="https://api.iconify.design/lucide/wrench.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> tools/          validate_contract.py (membre 3), make_mocks.py
-├── <img src="https://api.iconify.design/lucide/monitor.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> app/            app.py (accueil), page_modele.py, pages/ (modules, Import, Carte, Scénarios, Tableau de bord)
-├── <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> tests/          tests communs (données, contrat, mocks, orchestrateur, application)
-├── <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> report/         rapport, compte rendu, captures, photos                        · membre 6
-└── <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> docs/           document de travail détaillé (PDF)
+├── common/         contrat de données (contract.py) et entrées/sorties (io.py)   · partagé
+├── data/           make_data.py, parametres.json, CSV de référence                · membre 2
+├── mocks/          faux fichiers de sortie, un dossier par module                 · membre 2
+├── modules/        m1_localisation … m9_tournees : optimizer.py, README.md (fiche), tests/
+├── orchestrator/   run_all.py (chaîne + boucles)                                  · membre 7
+├── tools/          validate_contract.py (membre 3), make_mocks.py, avancement.py
+├── app/            app.py (accueil), page_modele.py, pages/ (modules, Import, Carte, Scénarios, Tableau de bord)
+├── tests/          tests communs (données, contrat, mocks, orchestrateur, application)
+├── report/         rapport, compte rendu, captures, photos                        · membre 6
+└── docs/           document de travail détaillé (PDF)
 ```
 
 ---

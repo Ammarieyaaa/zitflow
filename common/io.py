@@ -139,7 +139,7 @@ def write_metrics(module: str, statut: str, objectif: float | None, temps_resolu
     assert list(metrics) == CLES_METRICS
     dossier = Path(out_dir) if out_dir else dossier_module(module, scenario)
     dossier.mkdir(parents=True, exist_ok=True)
-    with open(dossier / "metrics.json", "w", encoding="utf-8") as f:
+    with open(dossier / "metrics.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(metrics, f, ensure_ascii=False, indent=2)
     return metrics
 

@@ -49,15 +49,18 @@ Boucle 2 : postes non couverts dans M4 -> réduire lignes_max de M3, relancer M3
 - **Aucune valeur numérique en dur** : tout vient de `data/*.csv` ou de `data/parametres.json` (`params`).
 - **Toujours écrire `metrics.json`**, même si le modèle est infaisable (statut « infaisable », sorties vides avec les bonnes colonnes).
 - `python -m modules.mX_nom.optimizer` doit tourner seul en moins de 60 s.
+- Conventions de colonnes fixées par le groupe (`CONVENTIONS` dans `common/contract.py`) :
+  `production.csv/olives_stockees_t` = olives MISES EN STOCK la semaine t ;
+  `personnel.csv/lignes_max` = nb_lignes si aucun poste non couvert, sinon floor((perm + h + i) / postes_par_ligne_jour) ;
+  `tournees.csv/charge_t` = quantité livrée au client « vers », 0 au retour au dépôt.
 
 ## Avant chaque Pull Request
 
 1. `python -m orchestrator.run_all reference`
 2. `python tools/validate_contract.py reference` → tout OK
 3. `pytest` → aucun échec (retirer le `skip` de son test à la main dès que le modèle marche)
-4. Cocher sa ligne dans le tableau d'avancement du README : remplacer l'icône `circle.svg` (à faire, gris)
-   par `circle-check.svg` (fini, `color=%232e7d32`) ou `circle-alert.svg` (en retard, `color=%23d62728`).
-   Le code des trois icônes est dans la légende du tableau.
+4. Cocher ses livrables avec la commande `python tools/avancement.py <membre> <livrable> <a_faire|fini|retard>`
+   (ex. : `python tools/avancement.py 4 test fini` ; identifiants : `--liste`). Ne jamais éditer le tableau à la main.
 5. Branche `prenom-mX`, jamais de push direct sur `main`. Commit clair : « M5 : ajout contrainte d'acidité ».
 6. **Dès que la CI est verte, le membre fusionne lui-même sa Pull Request** : `gh pr merge --squash --delete-branch`
    (sans attendre le soir). Conflit de fusion → demander l'aide du membre 9, qui ne fusionne pas les PR des autres.

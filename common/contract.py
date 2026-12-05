@@ -8,6 +8,7 @@ Ne pas modifier sans ouvrir une issue et prévenir le groupe.
 - DONNEES   : {fichier de data/: [colonnes exactes]} (partie C3, colonnes validées par le groupe)
 - MODULES   : {"M1": "m1_localisation", ...} (nom du dossier de chaque module)
 - IDENTIFIANTS : valeurs autorisées pour chaque colonne d'identifiant (partie B2)
+- CONVENTIONS : sens exact de certaines colonnes (décisions du groupe : M3, M4, M9)
 """
 from __future__ import annotations
 
@@ -59,6 +60,20 @@ PRODUCER: dict[str, str] = {
     "manques.csv": "M7",
     "routes_export.csv": "M8",
     "tournees.csv": "M9",
+}
+
+# --- Conventions de sens des colonnes (décisions du groupe) -----------------
+CONVENTIONS: dict[str, str] = {
+    "production.csv/olives_stockees_t": (
+        "olives MISES EN STOCK la semaine t (stock de fin de semaine, convention lot-sizing). "
+        "Les olives stockées triturées la semaine t valent olives_stockees_t de la semaine t-1 "
+        "(0 en semaine 1) ; olives_stockees_t vaut 0 la dernière semaine."),
+    "personnel.csv/lignes_max": (
+        "nb_lignes de l'huilerie si postes_non_couverts = 0 ; sinon "
+        "floor((permanents + saisonniers + interimaires) / postes_par_ligne_jour), arrondi vers le bas, "
+        "peut valoir 0. M3 lit cette valeur pour la boucle 2."),
+    "tournees.csv/charge_t": (
+        "quantité LIVRÉE au client « vers » (t) ; 0 sur le dernier trajet de retour au dépôt."),
 }
 
 # Colonnes texte (toutes les autres sont numériques et doivent être >= 0).

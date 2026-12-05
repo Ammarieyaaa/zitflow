@@ -47,7 +47,11 @@ Pour chaque semaine, organiser les tournées des 3 camions qui livrent les 12 cl
 
 ## Sortie
 
-tournees.csv, metrics.json (km, coût, nombre de camions). Dans tournees.csv, « de » et « vers » valent un id_client ou l'usine (S04) ; dans les mocks, charge_t = tonnes livrées au client « vers » (0 pour le retour au dépôt).
+tournees.csv, metrics.json (km, coût, nombre de camions). Dans tournees.csv, « de » et « vers » valent un id_client ou l'usine (S04).
+
+### Convention du groupe (contrat, `common/contract.py` → CONVENTIONS)
+
+- **`charge_t` = quantité LIVRÉE au client « vers »** (t) ; 0 sur le dernier trajet de retour au dépôt.
 
 Colonnes exactes : voir `common/contract.py` (CONTRACT). Fichiers écrits dans `outputs/<scenario>/m9_tournees/`.
 
