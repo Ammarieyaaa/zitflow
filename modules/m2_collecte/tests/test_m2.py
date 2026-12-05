@@ -8,7 +8,7 @@ import pytest
 from common.io import load_params, read_data  # noqa: F401
 from modules.m2_collecte.optimizer import resoudre
 
-@pytest.mark.skip(reason="module pas encore implémenté")
+
 def test_m2_test_a_la_main():
     recolte = pd.DataFrame({"id_zone": ["Z01"], "semaine": [1], "olives_t": [100.0]})
     huileries = pd.DataFrame({"id_site": ["S01", "S02"], "ville": ["A", "B"], "lat": [0.0, 0.0], "lon": [0.0, 0.0],
