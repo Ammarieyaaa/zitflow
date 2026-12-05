@@ -1,6 +1,6 @@
 # M9 – Tournées de livraison (PLNE)
 
-**Responsable : Membre 9** · Tâche commune : 9 — README, fusions Git, graphiques Plotly
+**Responsable : Membre 9** · Tâche commune : 9 — README, aide aux conflits de fusion, graphiques Plotly
 
 > Fiche recopiée de la partie E du PDF (`docs/ZitFlow_Document_Detaille.pdf`). En cas de doute, le PDF fait foi.
 > Signature imposée : `run(scenario="reference", params=None) -> dict` (remplace celle de la partie B4).
@@ -12,7 +12,7 @@
 | Cloner + installer + lire les parties A à D et sa fiche | sam 5, 23h |
 | Test à la main de son module réussi | dim 6, 23h |
 | Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) | mar 8, 23h |
-| Fusion des branches chaque soir à 20h | chaque soir, 20h |
+| Aide à la résolution des conflits de fusion | en continu |
 | Module terminé | mar 8, 12h |
 | README final + graphiques | mar 8, 23h |
 
@@ -86,4 +86,4 @@ VRP : livre de Pedroso et Kubo, chapitre « Vehicle routing problem ».
 4. Coder `run()` : lire les entrées, appeler `resoudre`, écrire les sorties et `metrics.json`.
 5. Lancer seul : `python -m modules.m9_tournees.optimizer` puis la chaîne : `python -m orchestrator.run_all reference`
 6. Vérifier : `python tools/validate_contract.py reference` et `pytest`.
-7. Pull Request avant 20h, en cochant ma ligne dans le tableau d'avancement du README.
+7. Pull Request en cochant ma ligne dans le tableau d'avancement du README ; dès que la CI est verte, je la fusionne moi-même (`gh pr merge --squash --delete-branch`). Conflit de fusion : demander l'aide du membre 9.

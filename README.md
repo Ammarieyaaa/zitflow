@@ -162,7 +162,7 @@ gantt
 | 6 | Maram Saidani | | 🍾 M6 Conditionnement | 🟠 PLM | 📝 Rapport + compte rendu |
 | 7 | Mohamed Ali Frifita | | 🌍 M7 Marchés | 🟢 PL | 🔁 Orchestrateur + boucles |
 | 8 | Mayssa Souihi | | ⚓ M8 Ports | 🔵 PLNE | 🗺️ Carte Folium |
-| 9 | | | 🚚 M9 Tournées | 🔵 PLNE | 🌿 README, fusions Git, graphiques Plotly |
+| 9 | | | 🚚 M9 Tournées | 🔵 PLNE | 🌿 README, aide aux conflits de fusion, graphiques Plotly |
 
 ---
 
@@ -176,7 +176,7 @@ gantt
 | 📍 M1 | Structure Streamlit + modèle de page | dim 6, 23h |
 | 📍 M1 | Module terminé (sortie + page) | lun 7, 14h |
 | 📍 M1 | Page Import | lun 7, 23h |
-| 🧺 M2 | Vérifier données et mocks | sam 5, 23h |
+| 🧺 M2 | Vérifier les données et les mocks (déjà générés) par rapport au PDF | sam 5, 23h |
 | 🧺 M2 | Module terminé | lun 7, 16h |
 | 🧺 M2 | Tableau sources et hypothèses | mar 8, 18h |
 | 🏭 M3 | Module terminé | lun 7, 18h |
@@ -194,7 +194,7 @@ gantt
 | 🌍 M7 | Boucles 1 et 2 (aidé par le membre 8) | mar 8, 18h |
 | ⚓ M8 | Carte Folium (avec les mocks) | lun 7, 23h |
 | ⚓ M8 | Module terminé | mar 8, 12h |
-| 🚚 M9 | Fusion des branches | chaque soir, 20h |
+| 🚚 M9 | Aide à la résolution des conflits de fusion | en continu |
 | 🚚 M9 | Module terminé | mar 8, 12h |
 | 🚚 M9 | README final + graphiques | **mar 8, 23h** |
 
@@ -212,7 +212,7 @@ gantt
 | 6 | ⬜ | ⬜ | ⬜ | ⬜ Gabarit rapport + schéma (dim 6) | ⬜ Module M6 (lun 7, 22h) | ⬜ Rapport + CR assemblés (mer 9, 20h) |
 | 7 | ⬜ | ⬜ | ⬜ | ⬜ Module M7 (lun 7, 22h) | ⬜ Orchestrateur v1 (lun 7, 23h) | ⬜ Boucles 1 et 2 (mar 8, 18h) |
 | 8 | ⬜ | ⬜ | ⬜ | ⬜ Carte Folium (lun 7, 23h) | ⬜ Module M8 (mar 8, 12h) | |
-| 9 | ⬜ | ⬜ | ⬜ | ⬜ Fusions du soir (20h) | ⬜ Module M9 (mar 8, 12h) | ⬜ README final + graphiques (mar 8, 23h) |
+| 9 | ⬜ | ⬜ | ⬜ | ⬜ Aide aux conflits de fusion (en continu) | ⬜ Module M9 (mar 8, 12h) | ⬜ README final + graphiques (mar 8, 23h) |
 
 <div align="center">
 
@@ -229,10 +229,10 @@ gantt
 
 <div align="center">
 
-| 📤 Pull Request | 🔀 Fusion | 🕘 Point du soir |
-| :-------------: | :-------: | :--------------: |
-| **avant 20h** | **à 20h** | **21h · 15 min** |
-| chaque soir, chacun pousse son travail | par le membre 9, après le validateur (membre 3) | Meet ou WhatsApp : ce que j'ai fini · ce que je fais demain · ce qui me bloque |
+| 📤 Pull Request | ✅ Fusion | 🧩 Conflit | 🕘 Point du soir |
+| :-------------: | :-------: | :--------: | :--------------: |
+| **dès que c'est prêt** | **par son auteur, dès que la CI est verte** | **le membre 9 aide** | **21h · 15 min** |
+| pousser son travail au moins chaque soir | `gh pr merge --squash --delete-branch`, sans attendre | quand une fusion est bloquée | Meet ou WhatsApp : ce que j'ai fini · ce que je fais demain · ce qui me bloque |
 
 </div>
 
@@ -246,8 +246,8 @@ gantt
 git clone https://github.com/Ammarieyaaa/zitflow.git
 cd zitflow
 python -m venv .venv
-.venv\Scripts\activate            # Windows
-# source .venv/bin/activate       # macOS / Linux
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # Mac / Linux (à la place de la ligne Windows)
 pip install -r requirements.txt
 ```
 
@@ -285,14 +285,15 @@ gitGraph
     commit id: "M5 : variables"
     commit id: "M5 : contrainte d'acidité"
     checkout main
-    merge prenom-m5
-    commit id: "fusion de 20h"
+    merge prenom-m5 tag: "CI verte : fusion par son auteur"
 ```
 
 - 🌿 Une branche par membre : **`prenom-mX`**.
 - 📁 Chacun ne modifie que **son dossier** `modules/mX_*/`, **sa page** `app/pages/` et les fichiers de **sa tâche commune**. Pour un fichier partagé (`common/`, `data/`, `mocks/`, le contrat), ouvrir une issue et prévenir le groupe.
 - ✍️ Messages de commit clairs : « M5 : ajout contrainte d'acidité », pas « update ».
-- 🕗 Chaque soir avant 20h : pousser son travail. Le membre 9 fusionne après le validateur (membre 3).
+- ✅ **Dès que la CI est verte, chacun fusionne lui-même sa Pull Request** (`gh pr merge --squash --delete-branch`), sans attendre le soir.
+- 🧩 Si une fusion est bloquée par un conflit, le **membre 9 aide à le résoudre**.
+- 🕗 Pousser son travail au moins chaque soir.
 
 ---
 
@@ -345,6 +346,8 @@ Les parts sont en fractions et les fenêtres des clients en minutes depuis 6h00.
 **6️⃣ Mocks** : ils sont complets sur 6 semaines pour les fichiers qui alimentent un autre module (collecte, production, personnel, mélange, produits_finis, conditionnement, ventes) et cohérents avec les résultats de référence de la partie E. Les autres en ont 5 à 15 lignes, sauf `huileries_ouvertes.csv`, qui en a 4, comme dans la référence.
 
 **7️⃣** `data/zitflow.sqlite` est regénéré par `make_data.py` et n'est pas commité.
+
+**8️⃣ Fusion des Pull Requests** : chacun fusionne sa propre Pull Request dès que la CI est verte. Le membre 9 ne fusionne plus les branches des autres : il aide à résoudre les conflits de fusion (remplace la règle de la partie B6).
 
 ---
 

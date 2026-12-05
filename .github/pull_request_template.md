@@ -14,3 +14,4 @@
 - [ ] `pytest` : aucun échec
 - [ ] Je n'ai modifié que mon dossier, ma page et les fichiers de ma tâche commune (sinon : issue liée)
 - [ ] Ligne d'avancement mise à jour dans le README (⬜ → ✅ ou 🔴)
+- [ ] CI verte → je fusionne moi-même ma Pull Request (`gh pr merge --squash --delete-branch`)

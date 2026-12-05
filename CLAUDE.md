@@ -57,6 +57,8 @@ Boucle 2 : postes non couverts dans M4 -> réduire lignes_max de M3, relancer M3
 3. `pytest` → aucun échec (retirer le `skip` de son test à la main dès que le modèle marche)
 4. Cocher sa ligne dans le tableau d'avancement du README (⬜ → ✅, ou 🔴 si en retard).
 5. Branche `prenom-mX`, jamais de push direct sur `main`. Commit clair : « M5 : ajout contrainte d'acidité ».
+6. **Dès que la CI est verte, le membre fusionne lui-même sa Pull Request** : `gh pr merge --squash --delete-branch`
+   (sans attendre le soir). Conflit de fusion → demander l'aide du membre 9, qui ne fusionne pas les PR des autres.
 
 ## Pour comprendre son module
 
