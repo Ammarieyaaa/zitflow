@@ -45,14 +45,14 @@ Source de vérité : [`docs/ZitFlow_Document_Detaille.pdf`](docs/ZitFlow_Documen
 
 | Membre | Nom | Pseudo GitHub | Module | Type | Tâche commune |
 | ------ | --- | ------------- | ------ | ---- | ------------- |
-| 1 | | | M1 Localisation | PLNE | Structure Streamlit + Import |
-| 2 | | | M2 Collecte | PL | Données + tableau des sources |
+| 1 | Malek Gdara | | M1 Localisation | PLNE | Structure Streamlit + Import |
+| 2 | Malek Jlassi | | M2 Collecte | PL | Données + tableau des sources |
 | 3 | | | M3 Production | PLM | Validateur + tests |
-| 4 | | | M4 Personnel | PLNE | Tableau de bord + export Excel |
-| 5 | | | M5 Mélange | PL | Moteur de scénarios |
-| 6 | | | M6 Conditionnement | PLM | Rapport + compte rendu |
-| 7 | | | M7 Marchés | PL | Orchestrateur + boucles |
-| 8 | | | M8 Ports | PLNE | Carte Folium |
+| 4 | Eya Ammari | | M4 Personnel | PLNE | Tableau de bord + export Excel |
+| 5 | May Nefzi | | M5 Mélange | PL | Moteur de scénarios |
+| 6 | Maram Saidani | | M6 Conditionnement | PLM | Rapport + compte rendu |
+| 7 | Mohamed Ali Frifita | | M7 Marchés | PL | Orchestrateur + boucles |
+| 8 | Mayssa Souihi | | M8 Ports | PLNE | Carte Folium |
 | 9 | | | M9 Tournées | PLNE | README, fusions Git, graphiques Plotly |
 
 ## d) Deadlines de chaque membre
