@@ -90,7 +90,7 @@ Ensuite : lire la fiche de son module, `modules/mX_nom/README.md`, puis coder **
 | Vendredi 11 | Validation : chacun doit savoir expliquer son modèle |
 
 > [!WARNING]
-> **Vous travaillez avec une IA (Claude Code, ChatGPT ou autre) ?** Elle doit respecter ces règles, mais **c'est vous qui serez interrogé vendredi**. Demandez-lui d'expliquer chaque variable et chaque contrainte qu'il écrit, et refaites le test à la main de votre fiche vous-même.
+> **Vous travaillez avec une IA (Claude Code, ChatGPT ou autre) ?** Elle doit respecter ces règles, mais **c'est vous qui serez interrogé vendredi**. Demandez-lui d'expliquer chaque variable et chaque contrainte qu'elle écrit, et refaites le test à la main de votre fiche vous-même.
 
 ---
 
