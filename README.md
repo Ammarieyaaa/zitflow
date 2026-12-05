@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🫒 ZitFlow
+<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=84&height=84" width="84" height="84"/>
+
+# ZitFlow
 
 ### De l'oliveraie au client
 
@@ -22,13 +24,13 @@
 
 **Projet de Recherche Opérationnelle · GL3 · INSAT · 9 étudiants**
 
-[🫒 Le projet](#a-zitflow-en-5-lignes) ·
-[📅 Dates](#b-dates-clés) ·
-[👥 Équipe](#c-équipe) ·
-[⏰ Deadlines](#d-deadlines-de-chaque-membre) ·
-[📊 Avancement](#e-tableau-davancement) ·
-[🚀 Installation](#g-installation-et-commandes) ·
-[🌿 Git](#h-règles-git-partie-b6)
+[<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Le projet](#a-zitflow-en-5-lignes) ·
+[<img src="https://api.iconify.design/lucide/calendar-days.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Dates](#b-dates-clés) ·
+[<img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Équipe](#c-équipe) ·
+[<img src="https://api.iconify.design/lucide/alarm-clock.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Deadlines](#d-deadlines-de-chaque-membre) ·
+[<img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Avancement](#e-tableau-davancement) ·
+[<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Installation](#g-installation-et-commandes) ·
+[<img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Git](#h-règles-git-partie-b6)
 
 </div>
 
@@ -36,41 +38,41 @@
 
 ## a) ZitFlow en 5 lignes
 
-> 🫒 ZitFlow est une suite d'aide à la décision en **Python + gurobipy** pour la filière huile d'olive en Tunisie.<br/>
-> 🌍 Un groupe oléicole (fictif, construit sur des chiffres réels) collecte les olives de **12 gouvernorats** pendant les **6 semaines** de pointe de la campagne 2026/2027.<br/>
-> 🧮 **9 modèles d'optimisation enchaînés** (PL, PLNE, PLM) décident où triturer, comment transporter, produire, embaucher, mélanger, conditionner, vendre, exporter et livrer.<br/>
-> 🔁 Un **orchestrateur** lance la chaîne et gère **2 boucles de rétroaction**.<br/>
-> 📊 Une **application Streamlit** (cartes Folium, graphiques Plotly, export Excel) affiche les résultats et compare **8 scénarios**.
+> <img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> ZitFlow est une suite d'aide à la décision en **Python + gurobipy** pour la filière huile d'olive en Tunisie.<br/>
+> <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Un groupe oléicole (fictif, construit sur des chiffres réels) collecte les olives de **12 gouvernorats** pendant les **6 semaines** de pointe de la campagne 2026/2027.<br/>
+> <img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **9 modèles d'optimisation enchaînés** (PL, PLNE, PLM) décident où triturer, comment transporter, produire, embaucher, mélanger, conditionner, vendre, exporter et livrer.<br/>
+> <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Un **orchestrateur** lance la chaîne et gère **2 boucles de rétroaction**.<br/>
+> <img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Une **application Streamlit** (cartes Folium, graphiques Plotly, export Excel) affiche les résultats et compare **8 scénarios**.
 
-### 🔗 La chaîne des modules
+### <img src="https://api.iconify.design/lucide/link.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> La chaîne des modules
 
 ```mermaid
 flowchart LR
-    DATA[("📂 data/<br/>chiffres réels")]
+    DATA[("data/<br/>chiffres réels")]
 
-    subgraph AMONT ["🌳 Amont : de l'oliveraie à l'huile"]
+    subgraph AMONT ["Amont : de l'oliveraie à l'huile"]
         direction LR
-        M1["📍 M1 Localisation<br/>PLNE"]
-        M2["🧺 M2 Collecte<br/>PL"]
-        M3["🏭 M3 Production<br/>PLM"]
-        M4["👷 M4 Personnel<br/>PLNE"]
+        M1["M1 Localisation<br/>PLNE"]
+        M2["M2 Collecte<br/>PL"]
+        M3["M3 Production<br/>PLM"]
+        M4["M4 Personnel<br/>PLNE"]
     end
 
-    subgraph AVAL ["🛒 Aval : de l'huile au client"]
+    subgraph AVAL ["Aval : de l'huile au client"]
         direction LR
-        M5["🧪 M5 Mélange<br/>PL"]
-        M6["🍾 M6 Conditionnement<br/>PLM"]
-        M7["🌍 M7 Marchés<br/>PL"]
-        M8["⚓ M8 Ports<br/>PLNE"]
-        M9["🚚 M9 Tournées<br/>PLNE"]
+        M5["M5 Mélange<br/>PL"]
+        M6["M6 Conditionnement<br/>PLM"]
+        M7["M7 Marchés<br/>PL"]
+        M8["M8 Ports<br/>PLNE"]
+        M9["M9 Tournées<br/>PLNE"]
     end
 
     DATA --> M1 --> M2 --> M3 --> M4
     M3 --> M5 --> M6 --> M7
     M7 --> M8
     M7 --> M9
-    M4 -. "🔁 boucle 2 : postes non couverts<br/>moins de lignes (3 fois max)" .-> M3
-    M7 -. "🔁 boucle 1 : manque sur contrat<br/>budget +10 % (3 fois max)" .-> M1
+    M4 -. "boucle 2 : postes non couverts<br/>moins de lignes (3 fois max)" .-> M3
+    M7 -. "boucle 1 : manque sur contrat<br/>budget +10 % (3 fois max)" .-> M1
 
     classDef pl fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
     classDef plne fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
@@ -84,24 +86,24 @@ flowchart LR
 
 <div align="center">
 
-🟢 **PL** : programme linéaire · 🔵 **PLNE** : en nombres entiers · 🟠 **PLM** : mixte
+<img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> : programme linéaire · <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> : en nombres entiers · <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> : mixte
 
 </div>
 
 | | Module | Type | La question à laquelle il répond |
 | :-: | ------ | :--: | -------------------------------- |
-| 📍 | **M1 Localisation** | 🔵 PLNE | Quelles huileries ouvrir, et quelle zone envoie ses olives à quelle huilerie ? |
-| 🧺 | **M2 Collecte** | 🟢 PL | Combien de tonnes d'olives transporter de chaque zone vers chaque huilerie, chaque semaine ? |
-| 🏭 | **M3 Production** | 🟠 PLM | Combien d'olives triturer chaque semaine, combien stocker, combien de lignes lancer ? |
-| 👷 | **M4 Personnel** | 🔵 PLNE | Combien de saisonniers et d'intérimaires embaucher chaque semaine ? |
-| 🧪 | **M5 Mélange** | 🟢 PL | Comment mélanger les huiles pour obtenir extra vierge, vierge et vierge courante ? |
-| 🍾 | **M6 Conditionnement** | 🟠 PLM | Combien mettre en bouteilles, en bidons et en vrac, et quel format sur chaque ligne ? |
-| 🌍 | **M7 Marchés** | 🟢 PL | Combien vendre sur chaque marché, chaque semaine ? |
-| ⚓ | **M8 Ports** | 🔵 PLNE | Par quel port et quelle route exporter vers chaque pays ? |
-| 🚚 | **M9 Tournées** | 🔵 PLNE | Quel trajet pour chaque camion qui livre les clients tunisiens ? |
+| <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M1 Localisation** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Quelles huileries ouvrir, et quelle zone envoie ses olives à quelle huilerie ? |
+| <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | **M2 Collecte** | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | Combien de tonnes d'olives transporter de chaque zone vers chaque huilerie, chaque semaine ? |
+| <img src="https://api.iconify.design/lucide/factory.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> | **M3 Production** | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | Combien d'olives triturer chaque semaine, combien stocker, combien de lignes lancer ? |
+| <img src="https://api.iconify.design/lucide/hard-hat.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M4 Personnel** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Combien de saisonniers et d'intérimaires embaucher chaque semaine ? |
+| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | **M5 Mélange** | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | Comment mélanger les huiles pour obtenir extra vierge, vierge et vierge courante ? |
+| <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> | **M6 Conditionnement** | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | Combien mettre en bouteilles, en bidons et en vrac, et quel format sur chaque ligne ? |
+| <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | **M7 Marchés** | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | Combien vendre sur chaque marché, chaque semaine ? |
+| <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M8 Ports** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Par quel port et quelle route exporter vers chaque pays ? |
+| <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M9 Tournées** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Quel trajet pour chaque camion qui livre les clients tunisiens ? |
 
 > [!NOTE]
-> 📖 **Source de vérité** : [`docs/ZitFlow_Document_Detaille.pdf`](docs/ZitFlow_Document_Detaille.pdf). Les décisions prises depuis sont listées en [section i)](#i-décisions-du-groupe-qui-complètent-le-pdf).
+> <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Source de vérité** : [`docs/ZitFlow_Document_Detaille.pdf`](docs/ZitFlow_Document_Detaille.pdf). Les décisions prises depuis sont listées en [section i)](#i-décisions-du-groupe-qui-complètent-le-pdf).
 
 ---
 
@@ -114,20 +116,20 @@ gantt
     axisFormat %d déc.
     tickInterval 1day
 
-    section 🚀 Démarrage
+    section Démarrage
     Cloner + installer + lire A à D      :a1, 2026-12-05 00:00, 2026-12-05 23:00
     Test à la main réussi                :a2, 2026-12-06 00:00, 2026-12-06 23:00
 
-    section 🧮 Modules
+    section Modules
     Coder son module                     :b1, 2026-12-06 00:00, 2026-12-07 23:00
     Gel du contrat                       :milestone, m1, 2026-12-07 12:00, 0d
     Chaîne complète                      :milestone, m2, 2026-12-07 23:00, 0d
 
-    section 🔗 Intégration
+    section Intégration
     Boucles + scénarios + carte + KPI    :c1, 2026-12-08 00:00, 2026-12-08 23:00
     TOUT EST PRÊT                        :crit, milestone, m3, 2026-12-08 23:00, 0d
 
-    section 📝 Rendu
+    section Rendu
     Rapport + compte rendu assemblés     :d1, 2026-12-09 00:00, 2026-12-09 20:00
     Rendu                                :crit, milestone, m4, 2026-12-10 20:00, 0d
     Validation                           :milestone, m5, 2026-12-11 00:00, 0d
@@ -135,18 +137,18 @@ gantt
 
 | | Date | Étape |
 | :-: | ---- | ----- |
-| 🚀 | **sam 5 déc.** | Dépôt prêt, tout le monde a cloné et installé |
-| 🧪 | **dim 6, 23h** | Test à la main de chaque module réussi |
-| 🧊 | **lun 7, midi** | Gel du contrat de données (`common/contract.py`) |
-| 🔗 | **lun 7, 23h** | Chaîne complète qui tourne |
-| 🚨 | **MAR 8, 23h** | **TOUT EST PRÊT** |
-| 📝 | mer 9, 20h | Rapport et compte rendu assemblés (marge et relecture) |
-| 📦 | jeu 10, 20h | Rendu (un seul envoi pour le groupe) |
-| 🎓 | ven 11 | Validation |
+| <img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | **sam 5 déc.** | Dépôt prêt, tout le monde a cloné et installé |
+| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | **dim 6, 23h** | Test à la main de chaque module réussi |
+| <img src="https://api.iconify.design/lucide/snowflake.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **lun 7, midi** | Gel du contrat de données (`common/contract.py`) |
+| <img src="https://api.iconify.design/lucide/link.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | **lun 7, 23h** | Chaîne complète qui tourne |
+| <img src="https://api.iconify.design/lucide/siren.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> | **MAR 8, 23h** | **TOUT EST PRÊT** |
+| <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | mer 9, 20h | Rapport et compte rendu assemblés (marge et relecture) |
+| <img src="https://api.iconify.design/lucide/package-check.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | jeu 10, 20h | Rendu (un seul envoi pour le groupe) |
+| <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | ven 11 | Validation |
 
 > [!IMPORTANT]
-> 🧊 **Lundi 7 à midi**, le contrat de données est gelé : plus aucun changement de colonnes après.<br/>
-> 🚨 **Mardi 8 à 23h**, tout doit être prêt. Mercredi, c'est la marge.
+> <img src="https://api.iconify.design/lucide/snowflake.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> **Lundi 7 à midi**, le contrat de données est gelé : plus aucun changement de colonnes après.<br/>
+> <img src="https://api.iconify.design/lucide/siren.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> **Mardi 8 à 23h**, tout doit être prêt. Mercredi, c'est la marge.
 
 ---
 
@@ -154,15 +156,15 @@ gantt
 
 | Membre | Nom | Pseudo GitHub | Module | Type | Tâche commune |
 | :----: | --- | ------------- | ------ | :--: | ------------- |
-| 1 | Malek Gdara | | 📍 M1 Localisation | 🔵 PLNE | 🖥️ Structure Streamlit + Import |
-| 2 | Malek Jlassi | | 🧺 M2 Collecte | 🟢 PL | 📂 Données + tableau des sources |
-| 3 | | | 🏭 M3 Production | 🟠 PLM | ✅ Validateur + tests |
-| 4 | Eya Ammari | | 👷 M4 Personnel | 🔵 PLNE | 📊 Tableau de bord + export Excel |
-| 5 | May Nefzi | | 🧪 M5 Mélange | 🟢 PL | 🎛️ Moteur de scénarios |
-| 6 | Maram Saidani | | 🍾 M6 Conditionnement | 🟠 PLM | 📝 Rapport + compte rendu |
-| 7 | Mohamed Ali Frifita | | 🌍 M7 Marchés | 🟢 PL | 🔁 Orchestrateur + boucles |
-| 8 | Mayssa Souihi | | ⚓ M8 Ports | 🔵 PLNE | 🗺️ Carte Folium |
-| 9 | | | 🚚 M9 Tournées | 🔵 PLNE | 🌿 README, aide aux conflits de fusion, graphiques Plotly |
+| 1 | Malek Gdara | | <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 Localisation | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/monitor.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Structure Streamlit + Import |
+| 2 | Malek Jlassi | | <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 Collecte | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/folder-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Données + tableau des sources |
+| 3 | | | <img src="https://api.iconify.design/lucide/factory.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M3 Production | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Validateur + tests |
+| 4 | Eya Ammari | | <img src="https://api.iconify.design/lucide/hard-hat.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M4 Personnel | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tableau de bord + export Excel |
+| 5 | May Nefzi | | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 Mélange | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios |
+| 6 | Maram Saidani | | <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 Conditionnement | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Rapport + compte rendu |
+| 7 | Mohamed Ali Frifita | | <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 Marchés | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Orchestrateur + boucles |
+| 8 | Mayssa Souihi | | <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M8 Ports | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/map.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Carte Folium |
+| 9 | | | <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 Tournées | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> README, aide aux conflits de fusion, graphiques Plotly |
 
 ---
 
@@ -170,58 +172,71 @@ gantt
 
 | Membre | Livrable | Deadline |
 | :----: | -------- | :------: |
-| 👥 Tous | Cloner + installer + lire les parties A à D et sa fiche | sam 5, 23h |
-| 👥 Tous | Test à la main de son module réussi | dim 6, 23h |
-| 👥 Tous | Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) | **mar 8, 23h** |
-| 📍 M1 | Structure Streamlit + modèle de page | dim 6, 23h |
-| 📍 M1 | Module terminé (sortie + page) | lun 7, 14h |
-| 📍 M1 | Page Import | lun 7, 23h |
-| 🧺 M2 | Vérifier les données et les mocks (déjà générés) par rapport au PDF | sam 5, 23h |
-| 🧺 M2 | Module terminé | lun 7, 16h |
-| 🧺 M2 | Tableau sources et hypothèses | mar 8, 18h |
-| 🏭 M3 | Module terminé | lun 7, 18h |
-| 🏭 M3 | Validateur complet + 9 tests pytest | mar 8, 18h |
-| 👷 M4 | Module terminé | lun 7, 20h |
-| 👷 M4 | Tableau de bord + export Excel | mar 8, 18h |
-| 🧪 M5 | Module terminé | lun 7, 20h |
-| 🧪 M5 | Moteur de scénarios | mar 8, 14h |
-| 🧪 M5 | 8 scénarios lancés | **mar 8, 23h** |
-| 🍾 M6 | Gabarit du rapport + schéma d'architecture | dim 6, 23h |
-| 🍾 M6 | Module terminé | lun 7, 22h |
-| 🍾 M6 | Rapport + compte rendu assemblés | mer 9, 20h |
-| 🌍 M7 | Module terminé | lun 7, 22h |
-| 🌍 M7 | Orchestrateur v1 (chaîne complète) | lun 7, 23h |
-| 🌍 M7 | Boucles 1 et 2 (aidé par le membre 8) | mar 8, 18h |
-| ⚓ M8 | Carte Folium (avec les mocks) | lun 7, 23h |
-| ⚓ M8 | Module terminé | mar 8, 12h |
-| 🚚 M9 | Aide à la résolution des conflits de fusion | en continu |
-| 🚚 M9 | Module terminé | mar 8, 12h |
-| 🚚 M9 | README final + graphiques | **mar 8, 23h** |
+| <img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tous | Cloner + installer + lire les parties A à D et sa fiche | sam 5, 23h |
+| <img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tous | Test à la main de son module réussi | dim 6, 23h |
+| <img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tous | Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) | **mar 8, 23h** |
+| <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 | Structure Streamlit + modèle de page | dim 6, 23h |
+| <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 | Module terminé (sortie + page) | lun 7, 14h |
+| <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 | Page Import | lun 7, 23h |
+| <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 | Vérifier les données et les mocks (déjà générés) par rapport au PDF | sam 5, 23h |
+| <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 | Module terminé | lun 7, 16h |
+| <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 | Tableau sources et hypothèses | mar 8, 18h |
+| <img src="https://api.iconify.design/lucide/factory.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M3 | Module terminé | lun 7, 18h |
+| <img src="https://api.iconify.design/lucide/factory.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M3 | Validateur complet + 9 tests pytest | mar 8, 18h |
+| <img src="https://api.iconify.design/lucide/hard-hat.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M4 | Module terminé | lun 7, 20h |
+| <img src="https://api.iconify.design/lucide/hard-hat.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M4 | Tableau de bord + export Excel | mar 8, 18h |
+| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 | Module terminé | lun 7, 20h |
+| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 | Moteur de scénarios | mar 8, 14h |
+| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 | 8 scénarios lancés | **mar 8, 23h** |
+| <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 | Gabarit du rapport + schéma d'architecture | dim 6, 23h |
+| <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 | Module terminé | lun 7, 22h |
+| <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 | Rapport + compte rendu assemblés | mer 9, 20h |
+| <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 | Module terminé | lun 7, 22h |
+| <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 | Orchestrateur v1 (chaîne complète) | lun 7, 23h |
+| <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 | Boucles 1 et 2 (aidé par le membre 8) | mar 8, 18h |
+| <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M8 | Carte Folium (avec les mocks) | lun 7, 23h |
+| <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M8 | Module terminé | mar 8, 12h |
+| <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 | Aide à la résolution des conflits de fusion | en continu |
+| <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 | Module terminé | mar 8, 12h |
+| <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 | README final + graphiques | **mar 8, 23h** |
 
 ---
 
 ## e) Tableau d'avancement
 
-| Membre | 📖 Lecture + install<br/><sub>sam 5</sub> | 🧪 Test à la main<br/><sub>dim 6</sub> | 📝 Rapport + CR<br/><sub>mar 8</sub> | Livrable 1 | Livrable 2 | Livrable 3 |
+| Membre | <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Lecture + install<br/><sub>sam 5</sub> | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Test à la main<br/><sub>dim 6</sub> | <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Rapport + CR<br/><sub>mar 8</sub> | Livrable 1 | Livrable 2 | Livrable 3 |
 | :----: | :-: | :-: | :-: | ---------- | ---------- | ---------- |
-| 1 | ⬜ | ⬜ | ⬜ | ⬜ Structure Streamlit (dim 6) | ⬜ Module M1 (lun 7, 14h) | ⬜ Page Import (lun 7, 23h) |
-| 2 | ⬜ | ⬜ | ⬜ | ⬜ Données et mocks vérifiés (sam 5) | ⬜ Module M2 (lun 7, 16h) | ⬜ Sources et hypothèses (mar 8, 18h) |
-| 3 | ⬜ | ⬜ | ⬜ | ⬜ Module M3 (lun 7, 18h) | ⬜ Validateur + 9 tests (mar 8, 18h) | |
-| 4 | ⬜ | ⬜ | ⬜ | ⬜ Module M4 (lun 7, 20h) | ⬜ Tableau de bord + Excel (mar 8, 18h) | |
-| 5 | ⬜ | ⬜ | ⬜ | ⬜ Module M5 (lun 7, 20h) | ⬜ Moteur de scénarios (mar 8, 14h) | ⬜ 8 scénarios lancés (mar 8, 23h) |
-| 6 | ⬜ | ⬜ | ⬜ | ⬜ Gabarit rapport + schéma (dim 6) | ⬜ Module M6 (lun 7, 22h) | ⬜ Rapport + CR assemblés (mer 9, 20h) |
-| 7 | ⬜ | ⬜ | ⬜ | ⬜ Module M7 (lun 7, 22h) | ⬜ Orchestrateur v1 (lun 7, 23h) | ⬜ Boucles 1 et 2 (mar 8, 18h) |
-| 8 | ⬜ | ⬜ | ⬜ | ⬜ Carte Folium (lun 7, 23h) | ⬜ Module M8 (mar 8, 12h) | |
-| 9 | ⬜ | ⬜ | ⬜ | ⬜ Aide aux conflits de fusion (en continu) | ⬜ Module M9 (mar 8, 12h) | ⬜ README final + graphiques (mar 8, 23h) |
+| 1 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Structure Streamlit (dim 6) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M1 (lun 7, 14h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Page Import (lun 7, 23h) |
+| 2 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Données et mocks vérifiés (sam 5) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M2 (lun 7, 16h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Sources et hypothèses (mar 8, 18h) |
+| 3 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M3 (lun 7, 18h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Validateur + 9 tests (mar 8, 18h) | |
+| 4 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M4 (lun 7, 20h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Tableau de bord + Excel (mar 8, 18h) | |
+| 5 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M5 (lun 7, 20h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios (mar 8, 14h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> 8 scénarios lancés (mar 8, 23h) |
+| 6 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Gabarit rapport + schéma (dim 6) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M6 (lun 7, 22h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Rapport + CR assemblés (mer 9, 20h) |
+| 7 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M7 (lun 7, 22h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Orchestrateur v1 (lun 7, 23h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Boucles 1 et 2 (mar 8, 18h) |
+| 8 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Carte Folium (lun 7, 23h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M8 (mar 8, 12h) | |
+| 9 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Aide aux conflits de fusion (en continu) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M9 (mar 8, 12h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> README final + graphiques (mar 8, 23h) |
 
 <div align="center">
 
-⬜ **à faire** &nbsp;·&nbsp; ✅ **fini** &nbsp;·&nbsp; 🔴 **en retard**
+<img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> **à faire** &nbsp;·&nbsp; <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> **fini** &nbsp;·&nbsp; <img src="https://api.iconify.design/lucide/circle-alert.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> **en retard**
 
 </div>
 
 > [!TIP]
-> ✍️ **Règle : mettre à jour sa ligne à chaque Pull Request.** Chacun remplace « ⬜ » par « ✅ » quand un livrable est fini, et par « 🔴 » s'il est en retard.
+> <img src="https://api.iconify.design/lucide/pen-line.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Règle : mettre à jour sa ligne à chaque Pull Request.** Dans sa case, chacun remplace l'icône « à faire » (`circle.svg`, gris) par « fini » (`circle-check.svg`, vert) quand un livrable est terminé, ou par « en retard » (`circle-alert.svg`, rouge).
+
+<details>
+<summary>Code des trois icônes, à copier</summary>
+
+```html
+<img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/>  <!-- à faire -->
+<img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/>  <!-- fini -->
+<img src="https://api.iconify.design/lucide/circle-alert.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/>  <!-- en retard -->
+```
+
+Astuce : il suffit de changer la fin du nom de l'icône et sa couleur (`circle.svg?color=%239e9e9e` → `circle-check.svg?color=%232e7d32`).
+
+</details>
 
 ---
 
@@ -229,7 +244,7 @@ gantt
 
 <div align="center">
 
-| 📤 Pull Request | ✅ Fusion | 🧩 Conflit | 🕘 Point du soir |
+| <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Pull Request | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Fusion | <img src="https://api.iconify.design/lucide/git-compare.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Conflit | <img src="https://api.iconify.design/lucide/clock.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Point du soir |
 | :-------------: | :-------: | :--------: | :--------------: |
 | **dès que c'est prêt** | **par son auteur, dès que la CI est verte** | **le membre 9 aide** | **21h · 15 min** |
 | pousser son travail au moins chaque soir | `gh pr merge --squash --delete-branch`, sans attendre | quand une fusion est bloquée | Meet ou WhatsApp : ce que j'ai fini · ce que je fais demain · ce qui me bloque |
@@ -240,7 +255,7 @@ gantt
 
 ## g) Installation et commandes
 
-> 🐍 Python **3.11 ou plus**.
+> <img src="https://api.iconify.design/lucide/code.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Python **3.11 ou plus**.
 
 ```bash
 git clone https://github.com/Ammarieyaaa/zitflow.git
@@ -253,29 +268,29 @@ pip install -r requirements.txt
 
 | | But | Commande |
 | :-: | --- | -------- |
-| 📂 | Générer les données de référence (CSV + `data/zitflow.sqlite`) | `python data/make_data.py` |
-| 🔗 | Lancer toute la chaîne M1 → M9 | `python -m orchestrator.run_all reference` |
-| 🧮 | Lancer un seul module | `python -m modules.m5_melange.optimizer` |
-| 🖥️ | Ouvrir l'application | `streamlit run app/app.py` |
-| ✅ | Vérifier le contrat de données | `python tools/validate_contract.py reference` |
-| 🧪 | Lancer les tests | `pytest` (ou `pytest modules/m5_melange` pour un module) |
-| 🎭 | Regénérer les mocks | `python tools/make_mocks.py` |
+| <img src="https://api.iconify.design/lucide/folder-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Générer les données de référence (CSV + `data/zitflow.sqlite`) | `python data/make_data.py` |
+| <img src="https://api.iconify.design/lucide/link.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Lancer toute la chaîne M1 → M9 | `python -m orchestrator.run_all reference` |
+| <img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Lancer un seul module | `python -m modules.m5_melange.optimizer` |
+| <img src="https://api.iconify.design/lucide/monitor.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Ouvrir l'application | `streamlit run app/app.py` |
+| <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | Vérifier le contrat de données | `python tools/validate_contract.py reference` |
+| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | Lancer les tests | `pytest` (ou `pytest modules/m5_melange` pour un module) |
+| <img src="https://api.iconify.design/lucide/drama.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Regénérer les mocks | `python tools/make_mocks.py` |
 
 > [!TIP]
-> 🎭 **Mode mock** : tant qu'un module lève `NotImplementedError`, l'orchestrateur copie ses fichiers factices depuis `mocks/` et affiche le statut **mock**. La chaîne et l'application tournent dès le premier jour, sans attendre personne.
+> <img src="https://api.iconify.design/lucide/drama.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Mode mock** : tant qu'un module lève `NotImplementedError`, l'orchestrateur copie ses fichiers factices depuis `mocks/` et affiche le statut **mock**. La chaîne et l'application tournent dès le premier jour, sans attendre personne.
 
 > [!NOTE]
-> 🔑 **Licence Gurobi (partie B7)** : la version pip de gurobipy contient une licence limitée à 2 000 variables et 2 000 contraintes, et tous nos modèles passent dessous (M8, le plus gros, ≈ 1 290 variables). Pour aller plus loin, chacun peut obtenir gratuitement la licence académique « Named-User » : créer un compte académique sur gurobi.com, se connecter au réseau de l'INSAT, cliquer sur « Generate now » dans le portail, puis lancer la commande `grbgetkey` affichée. Ne jamais commiter de fichier `.lic`.
+> <img src="https://api.iconify.design/lucide/key-round.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Licence Gurobi (partie B7)** : la version pip de gurobipy contient une licence limitée à 2 000 variables et 2 000 contraintes, et tous nos modèles passent dessous (M8, le plus gros, ≈ 1 290 variables). Pour aller plus loin, chacun peut obtenir gratuitement la licence académique « Named-User » : créer un compte académique sur gurobi.com, se connecter au réseau de l'INSAT, cliquer sur « Generate now » dans le portail, puis lancer la commande `grbgetkey` affichée. Ne jamais commiter de fichier `.lic`.
 
 > [!TIP]
-> 🤖 **Avec Claude Code** : ouvrir Claude Code à la racine du dépôt. Il lit automatiquement [`CLAUDE.md`](CLAUDE.md) (règles du projet). Lui demander de lire la fiche de son module : `modules/mX_nom/README.md`.
+> <img src="https://api.iconify.design/lucide/bot.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Avec Claude Code** : ouvrir Claude Code à la racine du dépôt. Il lit automatiquement [`CLAUDE.md`](CLAUDE.md) (règles du projet). Lui demander de lire la fiche de son module : `modules/mX_nom/README.md`.
 
 ---
 
 ## h) Règles Git (partie B6)
 
 > [!CAUTION]
-> 🚫 **Jamais de push direct sur `main`.** Tout passe par une Pull Request, et la CI (données, chaîne, validateur, pytest) doit être verte. `main` est protégée : GitHub refuse les push directs.
+> <img src="https://api.iconify.design/lucide/ban.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> **Jamais de push direct sur `main`.** Tout passe par une Pull Request, et la CI (données, chaîne, validateur, pytest) doit être verte. `main` est protégée : GitHub refuse les push directs.
 
 ```mermaid
 gitGraph
@@ -288,12 +303,12 @@ gitGraph
     merge prenom-m5 tag: "CI verte : fusion par son auteur"
 ```
 
-- 🌿 Une branche par membre : **`prenom-mX`**.
-- 📁 Chacun ne modifie que **son dossier** `modules/mX_*/`, **sa page** `app/pages/` et les fichiers de **sa tâche commune**. Pour un fichier partagé (`common/`, `data/`, `mocks/`, le contrat), ouvrir une issue et prévenir le groupe.
-- ✍️ Messages de commit clairs : « M5 : ajout contrainte d'acidité », pas « update ».
-- ✅ **Dès que la CI est verte, chacun fusionne lui-même sa Pull Request** (`gh pr merge --squash --delete-branch`), sans attendre le soir.
-- 🧩 Si une fusion est bloquée par un conflit, le **membre 9 aide à le résoudre**.
-- 🕗 Pousser son travail au moins chaque soir.
+- <img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Une branche par membre : **`prenom-mX`**.
+- <img src="https://api.iconify.design/lucide/folder.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Chacun ne modifie que **son dossier** `modules/mX_*/`, **sa page** `app/pages/` et les fichiers de **sa tâche commune**. Pour un fichier partagé (`common/`, `data/`, `mocks/`, le contrat), ouvrir une issue et prévenir le groupe.
+- <img src="https://api.iconify.design/lucide/pen-line.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Messages de commit clairs : « M5 : ajout contrainte d'acidité », pas « update ».
+- <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> **Dès que la CI est verte, chacun fusionne lui-même sa Pull Request** (`gh pr merge --squash --delete-branch`), sans attendre le soir.
+- <img src="https://api.iconify.design/lucide/git-compare.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Si une fusion est bloquée par un conflit, le **membre 9 aide à le résoudre**.
+- <img src="https://api.iconify.design/lucide/clock.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Pousser son travail au moins chaque soir.
 
 ---
 
@@ -302,9 +317,9 @@ gitGraph
 > [!IMPORTANT]
 > Ces décisions passent **avant** le PDF quand ils diffèrent.
 
-**1️⃣ Signature des modules** : `run(scenario="reference", params=None) -> dict`. Elle **remplace** la signature `run(data_dir, inputs_dir, out_dir, params)` de la partie B4. Le modèle est dans `resoudre(donnees, params)`, que les tests à la main appellent directement.
+**1. Signature des modules** : `run(scenario="reference", params=None) -> dict`. Elle **remplace** la signature `run(data_dir, inputs_dir, out_dir, params)` de la partie B4. Le modèle est dans `resoudre(donnees, params)`, que les tests à la main appellent directement.
 
-**2️⃣ Paramètres complétés depuis les parties E et B4** : ils sont ajoutés à `data/parametres.json`, après les valeurs de la partie C3.
+**2. Paramètres complétés depuis les parties E et B4** : ils sont ajoutés à `data/parametres.json`, après les valeurs de la partie C3.
 
 | Clé | Valeur | Origine |
 | --- | ------ | ------- |
@@ -317,12 +332,12 @@ gitGraph
 | `gurobi_time_limit` | 60 | B4 |
 | `gurobi_mip_gap` | 0.02 | B4 |
 
-**3️⃣ Prix de vente** : la colonne prix de `marches.csv` est retirée. `data/prix_marches.csv` (id_marche, id_format, prix_dt_t) ne contient que les prix conditionnés : TN BT 13 500, TN BD 12 500, FR BT 16 500, US BT 17 000, CN BT 17 500. Pour le vrac (IT, ES), il n'y a pas de ligne : le prix est `prix_vrac_dt_t` du produit (`produits.csv`). On utilise toujours `common.io.prix_vente(id_produit, id_format, id_marche)`.
+**3. Prix de vente** : la colonne prix de `marches.csv` est retirée. `data/prix_marches.csv` (id_marche, id_format, prix_dt_t) ne contient que les prix conditionnés : TN BT 13 500, TN BD 12 500, FR BT 16 500, US BT 17 000, CN BT 17 500. Pour le vrac (IT, ES), il n'y a pas de ligne : le prix est `prix_vrac_dt_t` du produit (`produits.csv`). On utilise toujours `common.io.prix_vente(id_produit, id_format, id_marche)`.
 
-**4️⃣ Colonnes des fichiers que le PDF ne détaille pas**
+**4. Colonnes des fichiers que le PDF ne détaille pas**
 
 <details>
-<summary>📋 Voir les colonnes</summary>
+<summary><img src="https://api.iconify.design/lucide/list.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Voir les colonnes</summary>
 
 <br/>
 
@@ -341,35 +356,35 @@ Les parts sont en fractions et les fenêtres des clients en minutes depuis 6h00.
 
 </details>
 
-**5️⃣ Organisation des sorties** : `outputs/<scenario>/<mX_nom>/` (CSV + `metrics.json`). Les mocks suivent la même organisation, dans `mocks/<mX_nom>/`. Un mock a le statut `"mock"`, que le validateur accepte avec un avertissement.
+**5. Organisation des sorties** : `outputs/<scenario>/<mX_nom>/` (CSV + `metrics.json`). Les mocks suivent la même organisation, dans `mocks/<mX_nom>/`. Un mock a le statut `"mock"`, que le validateur accepte avec un avertissement.
 
-**6️⃣ Mocks** : ils sont complets sur 6 semaines pour les fichiers qui alimentent un autre module (collecte, production, personnel, mélange, produits_finis, conditionnement, ventes) et cohérents avec les résultats de référence de la partie E. Les autres en ont 5 à 15 lignes, sauf `huileries_ouvertes.csv`, qui en a 4, comme dans la référence.
+**6. Mocks** : ils sont complets sur 6 semaines pour les fichiers qui alimentent un autre module (collecte, production, personnel, mélange, produits_finis, conditionnement, ventes) et cohérents avec les résultats de référence de la partie E. Les autres en ont 5 à 15 lignes, sauf `huileries_ouvertes.csv`, qui en a 4, comme dans la référence.
 
-**7️⃣** `data/zitflow.sqlite` est regénéré par `make_data.py` et n'est pas commité.
+**7.** `data/zitflow.sqlite` est regénéré par `make_data.py` et n'est pas commité.
 
-**8️⃣ Fusion des Pull Requests** : chacun fusionne sa propre Pull Request dès que la CI est verte. Le membre 9 ne fusionne plus les branches des autres : il aide à résoudre les conflits de fusion (remplace la règle de la partie B6).
+**8. Fusion des Pull Requests** : chacun fusionne sa propre Pull Request dès que la CI est verte. Le membre 9 ne fusionne plus les branches des autres : il aide à résoudre les conflits de fusion (remplace la règle de la partie B6).
 
 ---
 
-## 🗂️ Structure du dépôt
+## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Structure du dépôt
 
 ```
 zitflow/
-├── 🧩 common/         contrat de données (contract.py) et entrées/sorties (io.py)   · partagé
-├── 📂 data/           make_data.py, parametres.json, CSV de référence                · membre 2
-├── 🎭 mocks/          faux fichiers de sortie, un dossier par module                 · membre 2
-├── 🧮 modules/        m1_localisation … m9_tournees : optimizer.py, README.md (fiche), tests/
-├── 🔁 orchestrator/   run_all.py (chaîne + boucles)                                  · membre 7
-├── 🛠️ tools/          validate_contract.py (membre 3), make_mocks.py
-├── 🖥️ app/            app.py (accueil), page_modele.py, pages/ (modules, Import, Carte, Scénarios, Tableau de bord)
-├── 🧪 tests/          tests communs (données, contrat, mocks, orchestrateur, application)
-├── 📝 report/         rapport, compte rendu, captures, photos                        · membre 6
-└── 📖 docs/           document de travail détaillé (PDF)
+├── <img src="https://api.iconify.design/lucide/git-compare.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> common/         contrat de données (contract.py) et entrées/sorties (io.py)   · partagé
+├── <img src="https://api.iconify.design/lucide/folder-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> data/           make_data.py, parametres.json, CSV de référence                · membre 2
+├── <img src="https://api.iconify.design/lucide/drama.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> mocks/          faux fichiers de sortie, un dossier par module                 · membre 2
+├── <img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> modules/        m1_localisation … m9_tournees : optimizer.py, README.md (fiche), tests/
+├── <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> orchestrator/   run_all.py (chaîne + boucles)                                  · membre 7
+├── <img src="https://api.iconify.design/lucide/wrench.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> tools/          validate_contract.py (membre 3), make_mocks.py
+├── <img src="https://api.iconify.design/lucide/monitor.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> app/            app.py (accueil), page_modele.py, pages/ (modules, Import, Carte, Scénarios, Tableau de bord)
+├── <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> tests/          tests communs (données, contrat, mocks, orchestrateur, application)
+├── <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> report/         rapport, compte rendu, captures, photos                        · membre 6
+└── <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> docs/           document de travail détaillé (PDF)
 ```
 
 ---
 
-## 📈 Mesures et résultats
+## <img src="https://api.iconify.design/lucide/trending-up.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Mesures et résultats
 
 > [!NOTE]
 > Les résultats de chaque module seront ajoutés ici quand les modèles tourneront (membre 9). Pour l'instant, toute la chaîne tourne en mode **mock**.
@@ -378,7 +393,7 @@ zitflow/
 
 <div align="center">
 
-🫒 **ZitFlow** · Projet de Recherche Opérationnelle · GL3 · INSAT · 2026
+<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **ZitFlow** · Projet de Recherche Opérationnelle · GL3 · INSAT · 2026
 
 <sub>Fait avec Python, gurobipy et beaucoup d'huile d'olive</sub>
 
