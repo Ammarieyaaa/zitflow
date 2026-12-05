@@ -43,7 +43,12 @@ Décider chaque semaine combien de saisonniers et d'intérimaires embaucher dans
 
 ## Sortie
 
-personnel.csv avec lignes_max = (Perm + h + i) / 12 si e > 0 (boucle 2), metrics.json. Quand e = 0, écrire lignes_max = nb_lignes de l'huilerie (aucune case vide).
+personnel.csv, metrics.json.
+
+### Convention du groupe (contrat, `common/contract.py` → CONVENTIONS)
+
+- `lignes_max` = `nb_lignes` de l'huilerie si `postes_non_couverts` = 0 ; sinon `floor((permanents + saisonniers + interimaires) / postes_par_ligne_jour)`, arrondi vers le bas (peut valoir 0).
+- Cette valeur est relue par M3 pour la boucle 2 (moins de lignes autorisées quand des postes ne sont pas couverts).
 
 Colonnes exactes : voir `common/contract.py` (CONTRACT). Fichiers écrits dans `outputs/<scenario>/m4_personnel/`.
 

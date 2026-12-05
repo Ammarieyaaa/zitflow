@@ -59,7 +59,7 @@ def metrics(module: str, objectif: float, indicateurs: dict) -> None:
     m = {"module": module, "statut": "mock", "objectif": round(float(objectif), 2),
          "temps_resolution_s": 0.0, "nb_variables": nv, "nb_contraintes": nc,
          "indicateurs": indicateurs, "hypotheses": [HYPOTHESE_MOCK]}
-    with open(MOCKS / MODULES[module] / "metrics.json", "w", encoding="utf-8") as f:
+    with open(MOCKS / MODULES[module] / "metrics.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(m, f, ensure_ascii=False, indent=2)
 
 
@@ -114,6 +114,7 @@ def main() -> None:
                             "part_perdue_pct": round(100 * tot_perdu / recolte["olives_t"].sum(), 2)})
 
     # ---------------- M3 : tout est trituré frais (aucun stock dans le cas de référence) ----------------
+    # olives_stockees_t = olives MISES EN STOCK la semaine t (convention du groupe) : 0 ici.
     production, huile = [], {}
     rho = P["rendement"]
     for s_ in OUVERTES:
@@ -137,7 +138,10 @@ def main() -> None:
         h_ = min(P["pool_saisonniers"], max(0, req - P["permanents"]))
         i_ = min(P["interim_max"], max(0, req - P["permanents"] - h_))
         e_ = max(0, req - P["permanents"] - h_ - i_)
-        personnel.append((s_, t, req, P["permanents"], h_, i_, e_, int(sites.at[s_, "nb_lignes"])))
+        # Convention du groupe (common/contract.py, CONVENTIONS) :
+        lignes_max = (int(sites.at[s_, "nb_lignes"]) if e_ == 0
+                      else (P["permanents"] + h_ + i_) // P["postes_par_ligne_jour"])
+        personnel.append((s_, t, req, P["permanents"], h_, i_, e_, lignes_max))
         cout_m4 += j7 * (P["smag_dt_jour"] * h_ + P["interim_dt_jour"] * i_)
     ecrire("personnel.csv", personnel)
     metrics("M4", cout_m4, {"cout_salarial_dt": round(cout_m4, 2), "postes_non_couverts": 0})

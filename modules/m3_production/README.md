@@ -50,6 +50,11 @@ Décider chaque semaine combien d'olives triturer tout de suite, combien garder 
 
 production.csv (huile par qualité = ρ·(α0·P0 + α1·P1)), metrics.json.
 
+### Conventions du groupe (contrat, `common/contract.py` → CONVENTIONS)
+
+- **`olives_stockees_t` = olives MISES EN STOCK la semaine t** (S_st : stock de fin de semaine, convention lot-sizing). Les olives stockées triturées la semaine t (P1_st) valent `olives_stockees_t` de la semaine t−1 (0 en semaine 1) ; `olives_stockees_t` vaut 0 la dernière semaine. Donc : `olives_fraiches_t` + `olives_stockees_t` = olives reçues (contrainte 1).
+- **Boucle 2** : M3 lit `lignes_max` dans `personnel.csv` (sortie de M4) et l'utilise comme W_st. Règle écrite par M4 : `lignes_max` = `nb_lignes` de l'huilerie si `postes_non_couverts` = 0 ; sinon `floor((permanents + saisonniers + interimaires) / postes_par_ligne_jour)`, arrondi vers le bas (peut valoir 0).
+
 Colonnes exactes : voir `common/contract.py` (CONTRACT). Fichiers écrits dans `outputs/<scenario>/m3_production/`.
 
 ## Page de l'application
