@@ -1,18 +1,15 @@
-"""Test à la main de M2 (fiche de la partie E), écrit en pytest.
-
-Retirer @pytest.mark.skip quand resoudre() est implémentée. Responsable : Membre 2.
+"""Test à la main
 """
-import pandas as pd  # noqa: F401
+import pandas as pd
 import pytest
 
-from common.io import load_params, read_data  # noqa: F401
+from common.io import load_params, read_data
 from modules.m2_collecte.optimizer import resoudre
 
 
 def test_m2_test_a_la_main():
     recolte = pd.DataFrame({"id_zone": ["Z01"], "semaine": [1], "olives_t": [100.0]})
-    huileries = pd.DataFrame({"id_site": ["S01", "S02"], "ville": ["A", "B"], "lat": [0.0, 0.0], "lon": [0.0, 0.0],
-                              "capacite_t_jour": [60 / 7, 60 / 7], "nb_lignes": [2, 2], "cout_fixe_dt": [0, 0]})
+    huileries = pd.DataFrame({"id_site": ["S01", "S02"], "ville": ["A", "B"], "lat": [0.0, 0.0], "lon": [0.0, 0.0],"capacite_t_jour": [60 / 7, 60 / 7], "nb_lignes": [2, 2], "cout_fixe_dt": [0, 0]})
     distances = {("Z01", "S01"): 10, ("Z01", "S02"): 20}
     res = resoudre({"recolte": recolte, "huileries": huileries, "distances": distances}, load_params())
     assert res["objectif"] == pytest.approx(168)
