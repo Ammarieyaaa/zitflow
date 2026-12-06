@@ -59,6 +59,7 @@ def _locate(name: str, inputs_dir: Path) -> Path:
             return trouves[0]
     raise FileNotFoundError(f"{name} introuvable dans {inputs_dir} et dans mocks/")
 
+
 def _as_share(series: pd.Series) -> pd.Series:
     """Accepte 0.55 ou 55 (pourcentage)."""
     return series / 100.0 if series.sum() > 1.5 else series
@@ -104,8 +105,16 @@ def _lire_entrees(data_dir: Path, inputs_dir: Path, params: dict) -> dict:
 
 
 # --------------------------------------------------------------------- modele
-def run(data_dir, inputs_dir, out_dir, params=None) -> dict:
+def run(data_dir=None, inputs_dir=None, out_dir=None, params=None, scenario=None) -> dict:
+    """Deux modes d'appel : run(scenario="reference", params=...) (orchestrateur)
+    ou run(data_dir, inputs_dir, out_dir, params) (tests, usage direct)."""
     params = dict(params or {})
+    if scenario is not None:
+        base = REPO_ROOT / "outputs" / scenario
+        if data_dir is None:
+            data_dir = base / "data" if (base / "data").exists() else REPO_ROOT / "data"
+        inputs_dir = inputs_dir or base
+        out_dir = out_dir or base / Path(__file__).resolve().parent.name
     data_dir, inputs_dir, out_dir = Path(data_dir), Path(inputs_dir), Path(out_dir)
     t0 = time.time()
     metrics = {
@@ -212,6 +221,8 @@ def run(data_dir, inputs_dir, out_dir, params=None) -> dict:
         "olives_non_traitees_t": round(sum(val(U[s, t]) for s in S_ids for t in T), 2),
         "lignes_lancees_total": int(df["lignes_lancees"].sum()),
         "nb_huileries": len(S_ids),
+        "cout_production_dt": round(cout.getValue(), 2),
+        "valeur_huile_dt": round(valeur_huile.getValue(), 2),
     }
     metrics["hypotheses"] = [
         "w entier (PLM), borne = min(nb_lignes, lignes_max de M4)",
@@ -232,5 +243,6 @@ if __name__ == "__main__":
     ap.add_argument("--scenario", default="reference")
     ap.add_argument("--data", default=str(REPO_ROOT / "data"))
     args = ap.parse_args()
-    d = REPO_ROOT / "outputs" / args.scenario
-    run(args.data, d, d, {"OutputFlag": 0})
+    base = REPO_ROOT / "outputs" / args.scenario          # entrees : outputs/<scenario>/...
+    sortie = base / Path(__file__).resolve().parent.name  # sorties : outputs/<scenario>/m3_production/
+    run(args.data, base, sortie, {"OutputFlag": 0})
