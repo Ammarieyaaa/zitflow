@@ -84,3 +84,33 @@ def test_types():
     df = pd.DataFrame({"semaine": [1, 2.5, 7], "lignes_lancees": [1, 2, 1]})
     erreurs = coherence.verifier_types(df, "production.csv")
     assert any("entier" in e for e in erreurs) and any("hors de" in e for e in erreurs)
+
+
+def test_stock_final_non_nul_signale():
+    s = jeu_coherent()
+    s["production.csv"].loc[1, "olives_stockees_t"] = 10.0
+    erreurs, _, _ = lancer(s)
+    assert any("stock final" in e for e in erreurs)
+
+
+def test_lignes_max_faux_quand_postes_non_couverts():
+    s = jeu_coherent()
+    s["personnel.csv"].loc[0, "postes_non_couverts"] = 2
+    s["personnel.csv"].loc[0, "lignes_max"] = 2  # effectif = 12 -> floor(12/12)=1, pas 2
+    erreurs, _, _ = lancer(s)
+    assert any("lignes_max" in e for e in erreurs)
+
+
+def test_ventes_cumulees_depassent_conditionnement_semaine_1():
+    s = jeu_coherent()
+    s["conditionnement.csv"] = pd.DataFrame({
+        "id_produit": ["EV", "EV"], "id_format": ["BT", "BT"],
+        "semaine": [1, 2], "volume_t": [5.0, 15.0],
+    })
+    s["ventes.csv"] = pd.DataFrame({
+        "id_produit": ["EV", "EV"], "id_format": ["BT", "BT"],
+        "id_marche": ["FR", "FR"], "semaine": [1, 2],
+        "volume_t": [10.0, 10.0], "recette_dt": [165000.0, 165000.0],
+    })
+    erreurs, _, _ = lancer(s)
+    assert any("M7" in e for e in erreurs)

@@ -70,6 +70,22 @@ def c_collecte(S, P, scenario, data_dir):
     return err, []
 
 
+def c_recolte(S, P, scenario, data_dir):
+    """Bilan M2 sur la référence : collecté + perdu = récolté (par zone et semaine)."""
+    chemin = Path(data_dir) / "recolte.csv"
+    if scenario != "reference" or not chemin.exists():
+        return [], []
+    rec = pd.read_csv(chemin).set_index(["id_zone", "semaine"])["olives_t"]
+    col = S["collecte.csv"].groupby(["id_zone", "semaine"])["olives_t"].sum()
+    per = S["olives_perdues.csv"].groupby(["id_zone", "semaine"])["olives_perdues_t"].sum()
+    df = rec.to_frame("rec").join(col.rename("col"), how="left").join(per.rename("per"), how="left").fillna(0.0)
+    ecart = (df["col"] + df["per"] - df["rec"]).abs()
+    faux = df[ecart > TOL_T]
+    if len(faux):
+        return [f"M2 : collecte + olives_perdues != recolte.csv ({len(faux)} ligne(s))"], []
+    return [], []
+
+
 def c_production(S, P, scenario, data_dir):
     err, av = [], []
     prod, col, ouv = S["production.csv"], S["collecte.csv"], S["huileries_ouvertes.csv"]
@@ -97,12 +113,37 @@ def c_production(S, P, scenario, data_dir):
 
 
 def c_huile(S, P, scenario, data_dir):
-    prod = S["production.csv"]
-    huile = prod[["huile_Q1_t", "huile_Q2_t", "huile_Q3_t"]].to_numpy().sum()
-    attendu = P["rendement"] * (prod["olives_fraiches_t"].sum() + prod["olives_stockees_t"].sum())
-    if abs(huile - attendu) > max(TOL_T, 1e-4 * attendu):
-        return [f"M3 : huile produite {huile:.2f} t != rendement x olives traitees {attendu:.2f} t"], []
-    return [], []
+    prod = S["production.csv"].sort_values(["id_site", "semaine"]).copy()
+    if prod.empty:
+        return [], []
+    err = []
+    derniere = int(prod["semaine"].max())
+    stock_final = prod[prod["semaine"] == derniere]
+    reste = stock_final[stock_final["olives_stockees_t"] > TOL_T]
+    if len(reste):
+        err.append(f"M3 : stock final non nul en semaine {derniere} ({len(reste)} huilerie(s))")
+
+    # P1_st = stock de la semaine précédente (0 la 1re semaine)
+    prod["stock_prec"] = prod.groupby("id_site")["olives_stockees_t"].shift(1).fillna(0.0)
+    prod["huile_tot"] = prod["huile_Q1_t"] + prod["huile_Q2_t"] + prod["huile_Q3_t"]
+    prod["attendu"] = P["rendement"] * (prod["olives_fraiches_t"] + prod["stock_prec"])
+    ecart = (prod["huile_tot"] - prod["attendu"]).abs()
+    tol = prod["attendu"].mul(1e-4).clip(lower=TOL_T)
+    faux = prod[ecart > tol]
+    if len(faux):
+        err.append(f"M3 : huile produite != rendement x olives triturees ({len(faux)} ligne(s))")
+
+    chemin_q = Path(data_dir) / "qualites.csv"
+    if chemin_q.exists():
+        qdf = pd.read_csv(chemin_q).set_index("id_qualite")
+        for q in ("Q1", "Q2", "Q3"):
+            att_q = P["rendement"] * (
+                float(qdf.at[q, "part_fraiches"]) * prod["olives_fraiches_t"]
+                + float(qdf.at[q, "part_stockees"]) * prod["stock_prec"]
+            )
+            if ((prod[f"huile_{q}_t"] - att_q).abs() > att_q.mul(1e-4).clip(lower=TOL_T)).any():
+                err.append(f"M3 : huile_{q}_t incoherente avec qualites.csv")
+    return err, []
 
 
 def c_personnel(S, P, scenario, data_dir):
@@ -118,6 +159,17 @@ def c_personnel(S, P, scenario, data_dir):
     eff = j["permanents"] + j["saisonniers"] + j["interimaires"] + j["postes_non_couverts"]
     if (eff < j["postes_requis"]).any():
         err.append("M4 : effectif + postes non couverts < postes requis")
+    dispo = j["permanents"] + j["saisonniers"] + j["interimaires"]
+    incomplets = j[j["postes_non_couverts"] > 0]
+    if len(incomplets):
+        lignes_att = (dispo.loc[incomplets.index] // P["postes_par_ligne_jour"]).astype(int)
+        if (incomplets["lignes_max"] != lignes_att).any():
+            err.append("M4 : lignes_max != floor(effectif / postes_par_ligne) quand postes_non_couverts > 0")
+    if "huileries_ouvertes.csv" in S:
+        nb = S["huileries_ouvertes.csv"].set_index("id_site")["nb_lignes"]
+        complets = j[j["postes_non_couverts"] == 0].reset_index()
+        if len(complets) and (complets["lignes_max"] != complets["id_site"].map(nb)).any():
+            err.append("M4 : lignes_max != nb_lignes quand postes_non_couverts == 0")
     return err, []
 
 
@@ -159,11 +211,12 @@ def c_conditionnement(S, P, scenario, data_dir):
 def c_ventes(S, P, scenario, data_dir):
     err = []
     v, cond = S["ventes.csv"], S["conditionnement.csv"]
-    vendu = v.groupby(["id_produit", "id_format"])["volume_t"].sum()
-    dispo = cond.groupby(["id_produit", "id_format"])["volume_t"].sum()
-    d = vendu.to_frame("vendu").join(dispo, how="left").fillna({"volume_t": 0.0})
-    if (d["vendu"] > d["volume_t"] + TOL_T).any():
-        err.append("M7 : ventes > volumes conditionnes (par produit et format)")
+    vendu_sem = v.groupby(["id_produit", "id_format", "semaine"])["volume_t"].sum()
+    dispo_sem = cond.groupby(["id_produit", "id_format", "semaine"])["volume_t"].sum()
+    d = vendu_sem.to_frame("vendu").join(dispo_sem.rename("cond"), how="outer").fillna(0.0).sort_index()
+    cum = d.groupby(level=[0, 1]).cumsum()
+    if (cum["vendu"] > cum["cond"] + TOL_T).any():
+        err.append("M7 : ventes cumulees > volumes conditionnes cumules (par produit, format et semaine)")
     return err, []
 
 
@@ -201,6 +254,7 @@ def c_tournees(S, P, scenario, data_dir):
 
 CONTROLES = [
     ("collecte vs huileries ouvertes", ["collecte.csv", "huileries_ouvertes.csv"], c_collecte),
+    ("collecte + pertes vs recolte", ["collecte.csv", "olives_perdues.csv"], c_recolte),
     ("production vs collecte", ["production.csv", "collecte.csv", "huileries_ouvertes.csv"], c_production),
     ("rendement en huile", ["production.csv"], c_huile),
     ("personnel vs production", ["personnel.csv", "production.csv"], c_personnel),

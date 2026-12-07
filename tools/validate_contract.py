@@ -91,6 +91,15 @@ def verifier_metrics(chemin: Path, code: str) -> tuple[list[str], list[str], dic
         erreurs.append("metrics.json : indicateurs doit être un dictionnaire")
     if "hypotheses" in m and not isinstance(m["hypotheses"], list):
         erreurs.append("metrics.json : hypotheses doit être une liste")
+    for cle in ("temps_resolution_s", "nb_variables", "nb_contraintes"):
+        if cle in m:
+            v = m[cle]
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+                erreurs.append(f"metrics.json : {cle} doit être un nombre >= 0")
+    if "objectif" in m and statut in {"optimal", "faisable"}:
+        obj = m["objectif"]
+        if isinstance(obj, bool) or not isinstance(obj, (int, float)):
+            erreurs.append("metrics.json : objectif doit être numérique quand le modèle est résolu")
     return erreurs, avert, m
 
 
