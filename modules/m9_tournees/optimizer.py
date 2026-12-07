@@ -230,17 +230,22 @@ def run(scenario: str = "reference", params: dict | None = None) -> dict:
     else:
         statut = "optimal"
 
+    # Paramètres de ce calcul, gardés dans metrics.json pour que la page M9 affiche des résultats cohérents
+    # (capacité, coût au km) même après un rechargement du navigateur ou un lancement par l'orchestrateur.
+    parametres_calcul = {"camions_max": params["camions"], "capacite_camion_t": params["cap_camion_t"],
+                         "cout_km_dt": params["cout_km_camion"]}
+
     # --- Sorties ----------------------------------------------------------------
     if statut == "infaisable":
         tournees, objectif = vide("tournees.csv"), None
-        indicateurs = {"km": 0.0, "nb_camions": 0,
+        indicateurs = {"km": 0.0, "nb_camions": 0, **parametres_calcul,
                        "semaines_infaisables": [w for w, r in zip(semaines, resultats) if r["statut"] == "infaisable"]}
     else:
         morceaux = [r["sorties"]["tournees.csv"] for r in resultats if not r["sorties"]["tournees.csv"].empty]
         tournees = pd.concat(morceaux, ignore_index=True) if morceaux else vide("tournees.csv")
         objectif = sum(r["objectif"] for r in resultats)
         indicateurs = {"km": round(sum(r["indicateurs"]["km"] for r in resultats), 2),
-                       "nb_camions": max(r["indicateurs"]["nb_camions"] for r in resultats)}
+                       "nb_camions": max(r["indicateurs"]["nb_camions"] for r in resultats), **parametres_calcul}
 
     write_output(tournees, "tournees.csv", scenario=scenario)
     return write_metrics(

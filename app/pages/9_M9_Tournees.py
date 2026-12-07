@@ -202,7 +202,12 @@ def _graphique_fenetres(liv: pd.DataFrame, couleurs: dict[int, str]):
 # --------------------------------------------------------------------------- #
 metrics = entete_page("M9 – Tournées de livraison", membre=9, module="M9")
 base = dict(lire_parametres_session())
-init = (int(base["camions"]), float(base["cap_camion_t"]), float(base["cout_km_camion"]))
+defaut = (int(base["camions"]), float(base["cap_camion_t"]), float(base["cout_km_camion"]))
+# Paramètres du dernier calcul, lus dans metrics.json (parametres.json si le fichier ne les contient pas, ex. un mock) :
+# c'est avec eux qu'on affiche capacité, remplissage et coûts, pour que les résultats restent cohérents.
+_ind = (metrics or {}).get("indicateurs") or {}
+init = (int(_ind.get("camions_max", defaut[0])), float(_ind.get("capacite_camion_t", defaut[1])),
+        float(_ind.get("cout_km_dt", defaut[2])))
 
 section("Paramètres", "Choisissez la flotte et le coût au kilomètre, puis relancez le module.")
 with panneau(cle="m9"):
