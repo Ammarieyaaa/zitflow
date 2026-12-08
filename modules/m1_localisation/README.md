@@ -85,4 +85,3 @@ Exemple « facility » de Gurobi (docs.gurobi.com) ; dépôt Gurobi modeling-exa
 4. Coder `run()` : lire les entrées, appeler `resoudre`, écrire les sorties et `metrics.json`.
 5. Lancer seul : `python -m modules.m1_localisation.optimizer` puis la chaîne : `python -m orchestrator.run_all reference`
 6. Vérifier : `python tools/validate_contract.py reference` et `pytest`.
-7. Pull Request en cochant ma ligne dans le tableau d'avancement du README ; dès que la CI est verte, je la fusionne moi-même (`gh pr merge --squash --delete-branch`). Conflit de fusion : demander l'aide du membre 9.
