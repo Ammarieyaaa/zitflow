@@ -2,11 +2,14 @@
 
 Retirer @pytest.mark.skip quand resoudre() est implémentée. Responsable : Membre 1.
 """
-import pandas as pd  # noqa: F401
+import shutil
+
+import pandas as pd
 import pytest
 
-from common.io import load_params, read_data  # noqa: F401
-from modules.m1_localisation.optimizer import resoudre
+from common.contract import CONTRACT
+from common.io import OUTPUTS_DIR, load_params, read_metrics
+from modules.m1_localisation.optimizer import resoudre, run
 
 def _donnees(cout_fixe):
     zones = pd.DataFrame({"id_zone": ["Z01", "Z02"], "nom": ["A", "B"], "lat": [0.0, 0.0], "lon": [0.0, 0.0],
@@ -23,7 +26,7 @@ def _params():
     return p
 
 
-@pytest.mark.skip(reason="module pas encore implémenté")
+
 def test_m1_couts_fixes_faibles_les_deux_sites_ouvrent():
     res = resoudre(_donnees(1000), _params())
     assert res["statut"] == "optimal"
@@ -31,8 +34,46 @@ def test_m1_couts_fixes_faibles_les_deux_sites_ouvrent():
     assert set(res["sorties"]["huileries_ouvertes.csv"]["id_site"]) == {"S01", "S02"}
 
 
-@pytest.mark.skip(reason="module pas encore implémenté")
+
 def test_m1_couts_fixes_eleves_seul_s2_ouvre():
     res = resoudre(_donnees(5000), _params())
     assert res["objectif"] == pytest.approx(11000)
     assert set(res["sorties"]["huileries_ouvertes.csv"]["id_site"]) == {"S02"}
+
+
+def test_m1_infaisable_budget_insuffisant():
+    """Un budget insuffisant pour ouvrir un site renvoie infaisable et des sorties vides conformes au contrat."""
+    params = _params()
+    params["budget_ouverture_dt"] = 100.0
+    res = resoudre(_donnees(5000), params)
+    assert res["statut"] == "infaisable"
+    assert res["objectif"] is None
+    for fichier in ("huileries_ouvertes.csv", "affectation_zones.csv"):
+        df = res["sorties"][fichier]
+        assert df.empty
+        assert list(df.columns) == CONTRACT[fichier]
+
+
+def test_m1_run_infaisable_ecrit_metrics_et_sorties_vides():
+    """run() écrit toujours metrics.json et les CSV vides conformes même si le problème est infaisable."""
+    scenario = "_test_m1_infaisable"
+    params = load_params()
+    params["budget_ouverture_dt"] = 100.0
+    dossier = OUTPUTS_DIR / scenario
+    try:
+        metrics = run(scenario=scenario, params=params)
+        assert metrics["module"] == "M1"
+        assert metrics["statut"] == "infaisable"
+        assert metrics["objectif"] is None
+
+        metrics_lu = read_metrics("M1", scenario=scenario)
+        assert metrics_lu is not None
+        assert metrics_lu["statut"] == "infaisable"
+        assert metrics_lu["objectif"] is None
+
+        for fichier in ("huileries_ouvertes.csv", "affectation_zones.csv"):
+            df = pd.read_csv(dossier / "m1_localisation" / fichier, encoding="utf-8")
+            assert df.empty
+            assert list(df.columns) == CONTRACT[fichier]
+    finally:
+        shutil.rmtree(dossier, ignore_errors=True)
