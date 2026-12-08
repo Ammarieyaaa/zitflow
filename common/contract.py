@@ -1,6 +1,6 @@
 """Contrat de données de ZitFlow (partie D du document).
 
-FICHIER PARTAGÉ — GELÉ LE LUNDI 7 À MIDI.
+FICHIER PARTAGÉ — GELÉ : plus aucun changement de colonnes.
 Ne pas modifier sans ouvrir une issue et prévenir le groupe.
 
 - CONTRACT  : {fichier de sortie: [colonnes exactes, dans l'ordre]}
