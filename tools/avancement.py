@@ -43,7 +43,7 @@ ICONES: dict[str, str] = {
 _ICONE_STATUT = re.compile(
     r'<img src="https://api\.iconify\.design/lucide/circle(?:-check|-alert)?\.svg\?color=%23[0-9a-f]{6}'
     r'&width=16&height=16" width="16" height="16" align="top"/>')
-_TITRE_SECTION = "## e) Tableau d'avancement"
+_TITRE_SECTION = "## c) Tableau d'avancement"
 
 
 def livrables(membre: int) -> list[str]:
