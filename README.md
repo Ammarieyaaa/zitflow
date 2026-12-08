@@ -23,7 +23,6 @@
 
 **Projet de Recherche Opérationnelle · GL3 · INSAT · 9 étudiants**
 
-[<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Démarrage rapide](#-démarrage-rapide-à-lire-avant-tout) ·
 [<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Le projet](#a-zitflow-en-5-lignes) ·
 [<img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Équipe](#b-équipe) ·
 [<img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Avancement](#c-tableau-davancement) ·
@@ -31,52 +30,6 @@
 [<img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Git](#f-règles-git-partie-b6)
 
 </div>
-
----
-
-## <img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Démarrage rapide (à lire avant tout)
-
-> [!IMPORTANT]
-> Ces 5 étapes et ces 3 règles sont **obligatoires pour tout le monde**, même si vous travaillez avec un agent IA.
-
-**Installation en 5 étapes**
-
-1. **Cloner** le dépôt (accepter d'abord l'invitation reçue dans vos mails GitHub) :
-   ```bash
-   git clone https://github.com/Ammarieyaaa/zitflow.git
-   cd zitflow
-   ```
-2. **Créer l'environnement** puis l'activer :
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate          # Windows
-   source .venv/bin/activate       # Mac / Linux (à la place de la ligne Windows)
-   ```
-3. **Installer** :
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. **Tester** (les 9 modules tournent en mode « mock ») :
-   ```bash
-   python -m orchestrator.run_all reference
-   ```
-5. **Créer sa branche** (exemple : `may-m5`) :
-   ```bash
-   git checkout -b prenom-mX
-   ```
-
-Ensuite : lire la fiche de son module, `modules/mX_nom/README.md`, puis coder **avec l'outil de votre choix** (seul, Claude Code, ChatGPT…). Claude Code lit [`CLAUDE.md`](CLAUDE.md) tout seul ; avec un chat comme ChatGPT, **collez-lui d'abord le contenu de `CLAUDE.md`** : il y trouvera les règles du projet.
-
-**Les 3 règles**
-
-| | Règle | Commande |
-| :-: | ----- | -------- |
-| <img src="https://api.iconify.design/lucide/ban.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> | **Jamais de push direct sur `main`** : tout passe par une Pull Request. | `git push -u origin prenom-mX` puis `gh pr create` |
-| <img src="https://api.iconify.design/lucide/git-merge.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | **Dès que la CI est verte, vous fusionnez vous-même votre Pull Request.** En cas de conflit, Raed (membre 9) aide à le résoudre. | `gh pr merge --squash --delete-branch` |
-| <img src="https://api.iconify.design/lucide/list-checks.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | **Pour cocher un livrable, utilisez la commande**, ne modifiez pas le tableau à la main. La liste des livrables : `python tools/avancement.py --liste`. | `python tools/avancement.py 5 test fini` |
-
-> [!WARNING]
-> **Vous travaillez avec une IA (Claude Code, ChatGPT ou autre) ?** Elle doit respecter ces règles, mais **c'est vous qui devez savoir expliquer votre modèle**. Demandez-lui d'expliquer chaque variable et chaque contrainte qu'elle écrit, et refaites le test à la main de votre fiche vous-même.
 
 ---
 
@@ -253,9 +206,6 @@ pip install -r requirements.txt
 
 > [!NOTE]
 > <img src="https://api.iconify.design/lucide/key-round.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Licence Gurobi (partie B7)** : la version pip de gurobipy contient une licence limitée à 2 000 variables et 2 000 contraintes, et tous nos modèles passent dessous (M8, le plus gros, ≈ 1 290 variables). Pour aller plus loin, chacun peut obtenir gratuitement la licence académique « Named-User » : créer un compte académique sur gurobi.com, se connecter au réseau de l'INSAT, cliquer sur « Generate now » dans le portail, puis lancer la commande `grbgetkey` affichée. Ne jamais commiter de fichier `.lic`.
-
-> [!TIP]
-> <img src="https://api.iconify.design/lucide/bot.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Avec Claude Code** : ouvrir Claude Code à la racine du dépôt. Il lit automatiquement [`CLAUDE.md`](CLAUDE.md) (règles du projet). Lui demander de lire la fiche de son module : `modules/mX_nom/README.md`.
 
 ---
 
