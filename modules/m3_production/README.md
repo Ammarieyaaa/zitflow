@@ -5,15 +5,15 @@
 > Fiche recopiée de la partie E du PDF (`docs/ZitFlow_Document_Detaille.pdf`). En cas de doute, le PDF fait foi.
 > Signature imposée : `run(scenario="reference", params=None) -> dict` (remplace celle de la partie B4).
 
-## Mes deadlines
+## Mes livrables
 
-| Livrable | Deadline |
-| -------- | -------- |
-| Cloner + installer + lire les parties A à D et sa fiche | sam 5, 23h |
-| Test à la main de son module réussi | dim 6, 23h |
-| Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) | mar 8, 23h |
-| Module terminé | lun 7, 18h |
-| Validateur complet + 9 tests pytest | mar 8, 18h |
+| Livrable |
+| -------- |
+| Cloner + installer + lire les parties A à D et sa fiche |
+| Test à la main de son module réussi |
+| Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) |
+| Module terminé |
+| Validateur complet + 9 tests pytest |
 
 ## Mission
 

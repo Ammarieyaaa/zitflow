@@ -217,7 +217,7 @@ python tools/avancement.py --liste            # affiche tous les identifiants
 
 | <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Pull Request | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Fusion | <img src="https://api.iconify.design/lucide/git-compare.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Conflit | <img src="https://api.iconify.design/lucide/clock.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Point du soir |
 | :-------------: | :-------: | :--------: | :--------------: |
-| **dès que c'est prêt** | **par son auteur, dès que la CI est verte** | **le membre 9 aide** | **21h · 15 min** |
+| **dès que c'est prêt** | **par son auteur, dès que la CI est verte** | **le membre 9 aide** | **15 min** |
 | pousser son travail au moins chaque soir | `gh pr merge --squash --delete-branch`, sans attendre | quand une fusion est bloquée | Meet ou WhatsApp : ce que j'ai fini · ce que je fais demain · ce qui me bloque |
 
 </div>

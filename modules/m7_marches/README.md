@@ -5,16 +5,16 @@
 > Fiche recopiée de la partie E du PDF (`docs/ZitFlow_Document_Detaille.pdf`). En cas de doute, le PDF fait foi.
 > Signature imposée : `run(scenario="reference", params=None) -> dict` (remplace celle de la partie B4).
 
-## Mes deadlines
+## Mes livrables
 
-| Livrable | Deadline |
-| -------- | -------- |
-| Cloner + installer + lire les parties A à D et sa fiche | sam 5, 23h |
-| Test à la main de son module réussi | dim 6, 23h |
-| Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) | mar 8, 23h |
-| Module terminé | lun 7, 22h |
-| Orchestrateur v1 (chaîne complète) | lun 7, 23h |
-| Boucles 1 et 2 (aidé par le membre 8) | mar 8, 18h |
+| Livrable |
+| -------- |
+| Cloner + installer + lire les parties A à D et sa fiche |
+| Test à la main de son module réussi |
+| Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) |
+| Module terminé |
+| Orchestrateur v1 (chaîne complète) |
+| Boucles 1 et 2 (aidé par le membre 8) |
 
 ## Mission
 
