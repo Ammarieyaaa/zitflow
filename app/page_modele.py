@@ -592,10 +592,12 @@ def afficher_tableau(df, formats: dict[str, str] | None = None, hauteur: int | N
         col: st.column_config.NumberColumn(format=f)
         for col, f in (formats or {}).items() if col in df.columns
     }
+    # Hauteur transmise seulement si elle est donnée : Streamlit refuse height=None.
+    options = {"height": hauteur} if hauteur is not None else {}
     try:
-        st.dataframe(df, hide_index=True, width="stretch", column_config=config, height=hauteur)
+        st.dataframe(df, hide_index=True, width="stretch", column_config=config, **options)
     except TypeError:  # Streamlit plus ancien
-        st.dataframe(df, hide_index=True, use_container_width=True, column_config=config, height=hauteur)
+        st.dataframe(df, hide_index=True, use_container_width=True, column_config=config, **options)
 
 
 def telecharger_csv(df, nom_fichier: str, cle: str = "csv", libelle: str = "Télécharger le CSV") -> None:
