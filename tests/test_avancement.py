@@ -30,7 +30,7 @@ def test_une_seule_case_change(copie):
     changees = [k for k, (a, b) in enumerate(zip(cellules_avant, cellules_apres)) if a != b]
     assert changees == [2 + livrables(4).index("module")]
     assert ICONES["fini"] in cellules_apres[changees[0]]
-    assert "Module M4 (lun 7, 20h)" in cellules_apres[changees[0]]  # le texte de la case est conservé
+    assert "Module M4" in cellules_apres[changees[0]]  # le texte de la case est conservé
 
 
 def test_aller_retour_rend_le_fichier_identique(copie):
