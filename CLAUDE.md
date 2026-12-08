@@ -13,7 +13,7 @@ Lis ce fichier en entier avant toute tâche. Tout est en **français** (code com
 
 ## PENDANT LE TRAVAIL : le membre doit comprendre
 
-Le membre sera interrogé sur son modèle à la validation (vendredi 11). Pour chaque variable, contrainte ou objectif
+Le membre sera interrogé sur son modèle à la validation. Pour chaque variable, contrainte ou objectif
 que tu écris, explique-le en une phrase en le reliant à la fiche (numéro de contrainte). Fais d'abord passer le
 « test à la main » de la fiche. N'écris jamais un modèle entier sans l'expliquer.
 
@@ -49,7 +49,7 @@ Boucle 2 : postes non couverts dans M4 -> réduire lignes_max de M3, relancer M3
 - Tu ne modifies QUE : `modules/mX_*/` du membre, sa page `app/pages/`, et les fichiers de sa tâche commune (partie F).
 - Fichier partagé (`common/`, `data/`, `mocks/`, `orchestrator/`, `tools/`, `CLAUDE.md`, `README.md` hors tableau
   d'avancement) : **propose le changement (texte + justification) sans l'appliquer**. Le membre ouvre une issue.
-- Le contrat de données `common/contract.py` est **gelé le lundi 7 décembre à midi**. Après : plus aucun changement de colonnes.
+- Le contrat de données `common/contract.py` est **gelé** : plus aucun changement de colonnes.
 
 ## Conventions (parties B1, B2, B4)
 
@@ -91,6 +91,6 @@ Boucle 2 : postes non couverts dans M4 -> réduire lignes_max de M3, relancer M3
 
 ## Pour comprendre son module
 
-Lire sa fiche dans la partie E du PDF, puis `modules/mX_*/README.md` (fiche recopiée + deadlines + test à la main).
+Lire sa fiche dans la partie E du PDF, puis `modules/mX_*/README.md` (fiche recopiée + livrables + test à la main).
 Le « résultat de référence » de la fiche sert à vérifier l'ordre de grandeur. Ne jamais inventer de valeur :
 si une donnée manque ou se contredit, le signaler au groupe.
