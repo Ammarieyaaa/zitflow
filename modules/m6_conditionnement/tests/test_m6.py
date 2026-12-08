@@ -8,7 +8,7 @@ import pytest
 from common.io import load_params, read_data  # noqa: F401
 from modules.m6_conditionnement.optimizer import resoudre
 
-@pytest.mark.skip(reason="module pas encore implémenté")
+
 def test_m6_test_a_la_main():
     finis = pd.DataFrame({"id_produit": ["EV"], "semaine": [1], "volume_t": [200.0], "acidite_pct": [0.6]})
     donnees = {"produits_finis": finis, "formats": read_data("formats.csv"),

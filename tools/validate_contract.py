@@ -26,6 +26,8 @@ from common.contract import (CLES_METRICS, COLONNES_TEXTE, CONTRACT, IDENTIFIANT
                              PRODUCER, STATUT_MOCK, STATUTS, ContractError, check_columns)
 from common.io import OUTPUTS_DIR, load_params  # noqa: E402
 
+#1ere modif
+from tools.coherence import charger_sorties, verifier_coherence, verifier_types  # noqa: E402
 
 def identifiants_tournees(params: dict) -> set:
     return IDENTIFIANTS["id_client"] | {params["usine"]}
@@ -60,6 +62,9 @@ def verifier_fichier(df: pd.DataFrame, fichier: str, params: dict) -> list[str]:
                 erreurs.append(f"{fichier} : valeur non numérique dans {col}")
             elif (num < 0).any():
                 erreurs.append(f"{fichier} : valeur négative dans {col}")
+    #2eme modif
+    erreurs += verifier_types(df, fichier)
+
     return erreurs
 
 
@@ -86,6 +91,15 @@ def verifier_metrics(chemin: Path, code: str) -> tuple[list[str], list[str], dic
         erreurs.append("metrics.json : indicateurs doit être un dictionnaire")
     if "hypotheses" in m and not isinstance(m["hypotheses"], list):
         erreurs.append("metrics.json : hypotheses doit être une liste")
+    for cle in ("temps_resolution_s", "nb_variables", "nb_contraintes"):
+        if cle in m:
+            v = m[cle]
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+                erreurs.append(f"metrics.json : {cle} doit être un nombre >= 0")
+    if "objectif" in m and statut in {"optimal", "faisable"}:
+        obj = m["objectif"]
+        if isinstance(obj, bool) or not isinstance(obj, (int, float)):
+            erreurs.append("metrics.json : objectif doit être numérique quand le modèle est résolu")
     return erreurs, avert, m
 
 
@@ -124,6 +138,18 @@ def valider(scenario: str) -> int:
                 print(f"{code} : {e}")
         else:
             print(f"{code} : OK" + (f" (attention : {'; '.join(avert)})" if avert else ""))
+
+    sorties, fictifs = charger_sorties(base, PRODUCER, MODULES, STATUT_MOCK)
+    err_coh, avert_coh, ignores = verifier_coherence(sorties, fictifs, params, scenario, RACINE / "data")
+    print("Cohérence entre fichiers :")
+    for e in err_coh:
+        print(f"  ERREUR {e}")
+    for a in avert_coh:
+        print(f"  attention {a}")
+    if ignores:
+        print(f"  (contrôles ignorés, fichiers absents ou fictifs : {', '.join(ignores)})")
+    nb_erreurs += len(err_coh)
+    
     print("Résultat :", "OK" if nb_erreurs == 0 else f"{nb_erreurs} erreur(s)")
     return 1 if nb_erreurs else 0
 

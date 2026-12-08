@@ -5,16 +5,16 @@
 > Fiche recopiée de la partie E du PDF (`docs/ZitFlow_Document_Detaille.pdf`). En cas de doute, le PDF fait foi.
 > Signature imposée : `run(scenario="reference", params=None) -> dict` (remplace celle de la partie B4).
 
-## Mes deadlines
+## Mes livrables
 
-| Livrable | Deadline |
-| -------- | -------- |
-| Cloner + installer + lire les parties A à D et sa fiche | sam 5, 23h |
-| Test à la main de son module réussi | dim 6, 23h |
-| Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) | mar 8, 23h |
-| Vérifier données et mocks | sam 5, 23h |
-| Module terminé | lun 7, 16h |
-| Tableau sources et hypothèses | mar 8, 18h |
+| Livrable |
+| -------- |
+| Cloner + installer + lire les parties A à D et sa fiche |
+| Test à la main de son module réussi |
+| Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) |
+| Vérifier données et mocks |
+| Module terminé |
+| Tableau sources et hypothèses |
 
 ## Mission
 
@@ -83,4 +83,3 @@ Problème de transport (cours) ; Gurobi modeling-examples « Supply Network Desi
 4. Coder `run()` : lire les entrées, appeler `resoudre`, écrire les sorties et `metrics.json`.
 5. Lancer seul : `python -m modules.m2_collecte.optimizer` puis la chaîne : `python -m orchestrator.run_all reference`
 6. Vérifier : `python tools/validate_contract.py reference` et `pytest`.
-7. Pull Request en cochant ma ligne dans le tableau d'avancement du README ; dès que la CI est verte, je la fusionne moi-même (`gh pr merge --squash --delete-branch`). Conflit de fusion : demander l'aide du membre 9.
