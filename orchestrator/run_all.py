@@ -3,18 +3,11 @@
 Usage : python -m orchestrator.run_all reference
    ou : python orchestrator/run_all.py reference
 
-Fonctionne dès le premier jour : si un module lève NotImplementedError (pas encore codé),
-ses fichiers sont copiés depuis mocks/<mX_nom>/ vers outputs/<scenario>/<mX_nom>/
-et son statut est « mock ».
+Boucle 1 (pénurie) : manque > 0 dans M7 -> budget d'ouverture +10 %, relance depuis M1 (3 passes max).
+Boucle 2 (main-d'œuvre) : postes non couverts dans M4 -> M3 relit lignes_max, puis M4 (3 passes max).
+Un module infaisable arrête la chaîne proprement. Un mock ne déclenche jamais de boucle.
 
 Responsable : Membre 7 (tâche commune 7), aidé par le Membre 8 pour les boucles.
-TODO (Membre 7) :
-  1. Boucle 2 (main-d'œuvre) : après M4, si personnel.postes_non_couverts.sum() > 0,
-     relancer M3 avec lignes_max (lu par M3 dans personnel.csv), puis M4 ; 3 fois au maximum.
-  2. Boucle 1 (pénurie) : après M7, si manques.manque_t.sum() > 0, relancer M1 avec
-     params["budget_ouverture_dt"] *= 1.10, puis toute la chaîne ; 3 fois au maximum.
-  3. Arrêter proprement si un module est « infaisable », et l'indiquer.
-  4. Appeler appliquer_scenario(scenario) du Membre 5 (tâche 5) à la place de load_params().
 """
 from __future__ import annotations
 
@@ -25,6 +18,8 @@ import time
 import traceback
 from pathlib import Path
 
+import pandas as pd
+
 RACINE = Path(__file__).resolve().parent.parent
 if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
@@ -33,7 +28,13 @@ from common.contract import MODULES  # noqa: E402
 from common.io import OUTPUTS_DIR, dossier_mock, dossier_module, load_params, log, read_metrics  # noqa: E402
 
 ORDRE = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"]  # partie G3
-NB_ESSAIS_MAX = 3  # boucles 1 et 2
+NB_ESSAIS_MAX = 3   # boucles 1 et 2
+FACTEUR_BUDGET = 1.10  # boucle 1 : budget +10 % (partie A2)
+TOL_T = 1e-6        # en dessous, un manque est du bruit numérique
+
+
+class ChaineArretee(Exception):
+    """Un module est infaisable : on n'enchaîne pas la suite sur des sorties vides."""
 
 
 def copier_mock(code: str, scenario: str) -> None:
@@ -71,9 +72,26 @@ def run_module(code: str, scenario: str, params: dict) -> dict:
     return etat
 
 
+def _lire_sortie(code: str, fichier: str, scenario: str):
+    chemin = dossier_module(code, scenario) / fichier
+    return pd.read_csv(chemin) if chemin.exists() else None
+
+
+def manque_total(scenario: str) -> float:
+    """Somme de manques.csv (M7) : > 0 déclenche la boucle 1."""
+    df = _lire_sortie("M7", "manques.csv", scenario)
+    return 0.0 if df is None or df.empty else float(df["manque_t"].sum())
+
+
+def postes_non_couverts(scenario: str) -> float:
+    """Somme de personnel.csv (M4) : > 0 déclenche la boucle 2."""
+    df = _lire_sortie("M4", "personnel.csv", scenario)
+    return 0.0 if df is None or df.empty else float(df["postes_non_couverts"].sum())
+
+
 def run_chain(scenario: str = "reference", params: dict | None = None) -> list[dict]:
-    """Lance toute la chaîne pour un scénario et renvoie l'état de chaque module."""
-    # TODO (Membre 5 / Membre 7) : params = appliquer_scenario(scenario)
+    """Lance toute la chaîne avec ses deux boucles et renvoie l'état de chaque module (M1 à M9)."""
+    # TODO (Membre 5) : params = appliquer_scenario(scenario)
     params = dict(params) if params else load_params()
     dossier = OUTPUTS_DIR / scenario
     if dossier.exists():
@@ -81,20 +99,51 @@ def run_chain(scenario: str = "reference", params: dict | None = None) -> list[d
     dossier.mkdir(parents=True)
 
     etats: dict[str, dict] = {}
-    # Boucle 1 (pénurie) — TODO Membre 7 : for essai_boucle1 in range(NB_ESSAIS_MAX):
-    for code in ("M1", "M2"):
-        etats[code] = run_module(code, scenario, params)
-    # Boucle 2 (main-d'œuvre) — TODO Membre 7 : for essai_boucle2 in range(NB_ESSAIS_MAX):
-    for code in ("M3", "M4"):
-        etats[code] = run_module(code, scenario, params)
-    #     if personnel.postes_non_couverts.sum() == 0: break
-    #     (sinon M3 relit lignes_max dans personnel.csv au tour suivant)
-    for code in ("M5", "M6", "M7"):
-        etats[code] = run_module(code, scenario, params)
-    #     if manques.manque_t.sum() == 0: break
-    #     params["budget_ouverture_dt"] *= 1.10   # boucle 1
-    for code in ("M8", "M9"):
-        etats[code] = run_module(code, scenario, params)
+    essais = {c: 0 for c in ORDRE}
+
+    def lancer(code: str) -> dict:
+        etat = run_module(code, scenario, params)
+        essais[code] += 1
+        etats[code] = etat
+        if etat["statut"] == "infaisable":
+            raise ChaineArretee(code)
+        return etat
+
+    try:
+        for passe1 in range(1, NB_ESSAIS_MAX + 1):          # ---- boucle 1
+            # M3 ne doit pas relire un lignes_max d'une passe précédente (huileries différentes)
+            shutil.rmtree(dossier_module("M4", scenario), ignore_errors=True)
+            lancer("M1")
+            lancer("M2")
+            for passe2 in range(1, NB_ESSAIS_MAX + 1):      # ---- boucle 2
+                lancer("M3")
+                lancer("M4")
+                if etats["M4"]["statut"] == "mock" or postes_non_couverts(scenario) <= TOL_T:
+                    break
+                log.warning("Boucle 2 (passe %d/%d) : %.0f poste(s) non couvert(s), M3 relancé avec lignes_max.",
+                            passe2, NB_ESSAIS_MAX, postes_non_couverts(scenario))
+            for code in ("M5", "M6", "M7"):
+                lancer(code)
+            manque = manque_total(scenario)
+            if etats["M7"]["statut"] == "mock" or manque <= TOL_T:
+                break
+            if passe1 == NB_ESSAIS_MAX:
+                log.warning("Boucle 1 : %.1f t de manque restent après %d passes.", manque, NB_ESSAIS_MAX)
+                break
+            params["budget_ouverture_dt"] *= FACTEUR_BUDGET
+            log.warning("Boucle 1 (passe %d/%d) : manque de %.1f t, budget porté à %.0f DT, relance depuis M1.",
+                        passe1, NB_ESSAIS_MAX, manque, params["budget_ouverture_dt"])
+        lancer("M8")
+        lancer("M9")
+    except ChaineArretee as arret:
+        log.error("%s est infaisable : chaîne arrêtée, les modules suivants ne sont pas lancés.", arret)
+
+    for code in ORDRE:
+        if code not in etats:
+            etats[code] = {"module": code, "statut": "non lancé", "temps_s": 0.0, "objectif": None,
+                           "remarque": "chaîne arrêtée"}
+        elif essais[code] > 1:
+            etats[code]["remarque"] = (etats[code]["remarque"] + f" lancé {essais[code]} fois").strip()
     return [etats[c] for c in ORDRE]
 
 
@@ -116,7 +165,7 @@ def main() -> int:
     etats = run_chain(scenario)
     afficher(etats)
     print(f"Chaîne « {scenario} » terminée en {time.perf_counter() - debut:.1f} s -> outputs/{scenario}/")
-    return 0
+    return 1 if any(e["statut"] in ("infaisable", "non lancé") for e in etats) else 0
 
 
 if __name__ == "__main__":
