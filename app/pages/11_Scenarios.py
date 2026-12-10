@@ -134,7 +134,7 @@ with st.expander("Voir le catalogue complet des scénarios (S0 à S8)", expanded
             for sc in scenarios
         ]
     )
-    afficher_tableau(df_catalogue)
+    afficher_tableau(df_catalogue, hauteur=355)
 
 # ---------------------------------------------------------------------------
 # B. Sélection et détail d'un scénario + C. Lancement
@@ -332,7 +332,7 @@ df_affichable = pd.DataFrame(
         for r in df_comp.to_dict(orient="records")
     ]
 )
-afficher_tableau(df_affichable)
+afficher_tableau(df_affichable, hauteur=390)
 
 # Statuts module par module
 with st.expander(f"Détail des statuts M1 à M9 pour {sc_choisi_id}"):
@@ -352,7 +352,7 @@ with st.expander(f"Détail des statuts M1 à M9 pour {sc_choisi_id}"):
             for code, m in kpis_sc["metrics"].items()
         ]
     )
-    afficher_tableau(df_mod)
+    afficher_tableau(df_mod, hauteur=355)
 
 # ---------------------------------------------------------------------------
 # F & G. Comparaison multi-scénarios et 6 graphiques Plotly
@@ -411,6 +411,7 @@ else:
             "Utilisation huileries (%)": "%.2f",
             "Distance tournées (km)": "%.1f",
         },
+        hauteur=min(360, 42 + 35 * len(df_multi)),
     )
 
     # 1. Coûts et recettes
