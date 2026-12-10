@@ -169,6 +169,7 @@ section("Tableau des produits finis", "Volumes et acidités hebdomadaires produi
 afficher_tableau(
     produits_finis,
     formats={"semaine": "%.0f", "volume_t": "%.2f", "acidite_pct": "%.3f"},
+    hauteur=300
 )
 telecharger_csv(produits_finis, "produits_finis.csv", cle="m5_finis")
 
