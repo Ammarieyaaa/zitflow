@@ -6,7 +6,7 @@
 
 ### De l'oliveraie au client
 
-*9 modèles d'optimisation enchaînés pour piloter la filière huile d'olive tunisienne*
+*Chaîne de 9 modèles d'optimisation enchaînés pour piloter la filière huile d'olive tunisienne*
 
 <br/>
 
@@ -21,24 +21,25 @@
 
 <br/>
 
-**Projet de Recherche Opérationnelle · GL3 · INSAT · 9 étudiants**
+**Projet de Recherche Opérationnelle · GL3 · INSAT · Campagne oléicole 2026/2027**
 
-[<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Le projet](#a-zitflow-en-5-lignes) ·
-[<img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Équipe](#b-équipe) ·
-[<img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Avancement](#c-tableau-davancement) ·
-[<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Installation](#e-installation-et-commandes) ·
-[<img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Git](#f-règles-git-partie-b6)
+[<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Présentation](#-zitflow-en-5-lignes) ·
+[<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Installation & Exécution](#-installation-et-reproduction-des-résultats) ·
+[<img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Modules M1–M9](#-description-des-modules-m1-à-m9) ·
+[<img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Scénarios](#-analyse-de-scénarios-s0-à-s8) ·
+[<img src="https://api.iconify.design/lucide/folder-tree.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Architecture](#-structure-du-dépôt) ·
+[<img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Équipe](#-équipe)
 
 </div>
 
 ---
 
-## a) ZitFlow en 5 lignes
+## ZitFlow en 5 lignes
 
 > <img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> ZitFlow est une suite d'aide à la décision en **Python + gurobipy** pour la filière huile d'olive en Tunisie.<br/>
 > <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Un groupe oléicole (fictif, construit sur des chiffres réels) collecte les olives de **12 gouvernorats** pendant les **6 semaines** de pointe de la campagne 2026/2027.<br/>
 > <img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **9 modèles d'optimisation enchaînés** (PL, PLNE, PLM) décident où triturer, comment transporter, produire, embaucher, mélanger, conditionner, vendre, exporter et livrer.<br/>
-> <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Un **orchestrateur** lance la chaîne et gère **2 boucles de rétroaction**.<br/>
+> <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Un **orchestrateur** (`orchestrator/run_all.py`) lance la chaîne et gère **2 boucles de rétroaction** (Boucle 1 : M7 → M1 budget +10 % ; Boucle 2 : M4 → M3 réduction de `lignes_max`).<br/>
 > <img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Une **application Streamlit** (cartes Folium, graphiques Plotly, export Excel) affiche les résultats et compare **8 scénarios**.
 
 ### <img src="https://api.iconify.design/lucide/link.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> La chaîne des modules
@@ -99,12 +100,164 @@ flowchart LR
 | <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M8 Ports** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Par quel port et quelle route exporter vers chaque pays ? |
 | <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M9 Tournées** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Quel trajet pour chaque camion qui livre les clients tunisiens ? |
 
-> [!NOTE]
-> <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Source de vérité** : [`docs/ZitFlow_Document_Detaille.pdf`](docs/ZitFlow_Document_Detaille.pdf). Les décisions prises depuis sont listées en [section g)](#g-décisions-du-groupe-qui-complètent-le-pdf).
+---
+
+## Installation et reproduction des résultats
+
+### 1. Prérequis
+- **Python 3.11+**
+- **Gurobi (`gurobipy`)** : la licence restreinte fournie par `pip` (limitée à 2 000 variables et 2 000 contraintes) suffit pour exécuter tous les modules du projet (M8, le modèle le plus volumineux, comporte 1 290 variables et 498 contraintes). Pour lever cette limite, une licence académique Gurobi peut être activée via `grbgetkey`.
+
+### 2. Installation de l'environnement
+
+```bash
+git clone https://github.com/Ammarieyaaa/zitflow.git
+cd zitflow
+python -m venv .venv
+
+# Activation de l'environnement virtuel :
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # macOS / Linux
+
+pip install -r requirements.txt
+```
+
+### 3. Étapes pour reproduire les résultats de référence
+
+Exécuter les commandes suivantes depuis la racine du dépôt :
+
+```bash
+# 1. Générer les fichiers CSV de référence et la base data/zitflow.sqlite
+python data/make_data.py
+
+# 2. Exécuter l'ensemble de la chaîne M1 -> M9 (avec gestion des boucles 1 et 2)
+python -m orchestrator.run_all reference
+
+# 3. Vérifier l'intégrité du contrat de données et la cohérence inter-modules
+python tools/validate_contract.py reference
+
+# 4. Lancer la suite de tests unitaires et d'intégration
+pytest
+```
+
+Les sorties (fichiers CSV et métriques `metrics.json`) sont enregistrées dans `outputs/reference/<mX_nom>/`.
+
+### 4. Commandes complémentaires
+
+| Action | Commande |
+| --- | --- |
+| Lancer un module individuel (ex. M5 ou M9) | `python -m modules.m5_melange.optimizer` |
+| Tester un seul module avec `pytest` | `pytest modules/m9_tournees` |
+| Ouvrir l'application interactive Streamlit | `streamlit run app/app.py` |
+| Regénérer les fichiers mocks | `python tools/make_mocks.py` |
+
+> **Application Streamlit (`app/app.py`)** : permet de visualiser les KPI de chaque module, explorer les cartes interactives Folium et graphiques Plotly, modifier les paramètres à la volée, exécuter et comparer les **8 scénarios (S0–S8)** et exporter les résultats vers Excel.
 
 ---
 
-## b) Équipe
+## Description des modules (M1 à M9)
+
+### Tableau récapitulatif (scénario de référence)
+
+| Module | Type | Responsable | Taille du modèle | Temps | Résultat clé (référence) |
+| :--- | :---: | :--- | :---: | :---: | :--- |
+| **M1 – Localisation des huileries** | `PLNE` | Malek Gdara | 104 var. · 142 contr. | 0,26 s | 4 huileries ouvertes · **809 546 DT** |
+| **M2 – Collecte des olives** | `PL` | Malek Jlassi | 360 var. · 96 contr. | 0,09 s | Optimisation flux hebdomadaires · **603 255 DT** |
+| **M3 – Planification de la production** | `PLM` | Yassine Lajmi | 120 var. · 76 contr. | 0,07 s | 3 058 t d'huile · coût net **-31 262 849 DT** |
+| **M4 – Planning du personnel** | `PLNE` | Eya Ammari | 72 var. · 72 contr. | 0,03 s | 312 saisonniers-sem. · **46 597,82 DT** |
+| **M5 – Mélange des huiles** | `PL` | May Nefzi | 216 var. · 90 contr. | 0,03 s | 83,33 % Extra Vierge · valeur **35 612 843,56 DT** |
+| **M6 – Conditionnement** | `PLM` | Maram Saidani | 66 var. · 48 contr. | 0,02 s | 720 t BT, 150 t BD, 2 183 t VR · **1 852 902 DT** |
+| **M7 – Allocation aux marchés** | `PL` | Mohamed Ali Frifita | 114 var. · 96 contr. | 0,03 s | 2 763 t vendues · marge **35 995 931 DT** |
+| **M8 – Ports et chemins d'export** | `PLNE` | Mayssa Souihi | 1 290 var. · 498 contr. | 0,22 s | 2 612,5 t exportées · **393 580 DT** |
+| **M9 – Tournées de livraison** | `PLNE` | Raed Jani | 525 var. · 621 contr./sem. | 1,54 s | 5 616 km sur 6 sem. · **6 739 DT** |
+
+---
+
+### M1 – Localisation des huileries (`PLNE`)
+- **Objectif** : Sélectionner les huileries à ouvrir parmi 8 sites candidats et rattacher chacune des 12 zones de production à une unique huilerie (*single-sourcing*) pour la campagne de 42 jours, en minimisant la somme des coûts fixes d'ouverture (CAPEX) et du transport des olives (OPEX).
+- **Contraintes clés** : Affectation unique par zone, cohérence d'ouverture, capacité saisonnière des sites, budget maximal d'ouverture (`B = 800 000 DT`) et distance maximale de fraîcheur (`D_max = 250 km`).
+- **Résultats** : Ouvre 4 huileries — **Sfax (S01)**, **Sidi Bouzid (S02)**, **Kairouan (S03)** et **Nabeul (S07)** — pour un coût total de **809 546 DT** (740 000 DT de coûts fixes et 69 546 DT de transport), avec Kairouan sollicitée à 99,5 %.
+
+### M2 – Collecte des olives (`PL`)
+- **Objectif** : Déterminer chaque semaine les tonnages d'olives à transporter de chaque zone vers les huileries ouvertes par M1 afin de minimiser le coût de transport (0,12 DT/t·km, distance de Haversine × 1,3) et les pénalités sur les olives non collectées (2 000 DT/t).
+- **Contraintes clés** : Bilan de récolte hebdomadaire (`collecté + perdu = récolte`), capacité hebdomadaire des huileries (`7 × Cap_s`) et interdiction des trajets > 250 km.
+- **Résultats** : Optimise les flux hebdomadaires en quelques centièmes de seconde ; les pertes n'apparaissent que lors des pics de récolte lorsque la capacité hebdomadaire des huileries ouvertes est saturée.
+
+### M3 – Planification de la production (`PLM`)
+- **Objectif** : Décider, par huilerie et par semaine, le tonnage d'olives à triturer fraîches (`P0`), à stocker pour la semaine suivante (`S`, puis `P1`), et le nombre entier de lignes de trituration à lancer (`w_st`). Minimise le coût net de production (lancement 6 000 DT/ligne, trituration 45 DT/t, stockage 15 DT/t, pénalité de non-traitement) diminué de la valeur brute de l'huile produite (rendement ρ = 0,20).
+- **Contraintes clés** : Bilan des olives, report de stock sur une semaine, stock final nul en semaine 6, capacité des lignes lancées et plafond de lignes disponibles `W_st` (ajusté par M4 via la boucle 2).
+- **Résultats** : Produit **3 058 t d'huile** (dont 1 682 t de qualité Q1) avec **46 lignes-semaines** lancées et un coût net optimal de **-31 262 849 DT** (activité fortement rentable). Aucun stockage n'est utilisé dans le scénario nominal car les olives fraîches offrent une meilleure part de Q1 (55 % contre 25 %).
+
+### M4 – Planning du personnel (`PLNE`)
+- **Objectif** : Déterminer le nombre entier de saisonniers (`h_st`, SMAG 21,336 DT/j) et d'intérimaires (`i_st`, 35 DT/j) à embaucher par huilerie et par semaine pour couvrir les 12 postes journaliers requis par ligne lancée dans M3, en minimisant la masse salariale et les pénalités de postes vacants (5 000 DT/poste).
+- **Contraintes clés** : Couverture des besoins (`Perm + h_st + i_st + e_st ≥ 12 × L_st` avec 10 permanents par site), plafond de candidats saisonniers (`Pool = 30`) et d'intérimaires (`I_max = 6`).
+- **Résultats** : Tous les postes sont couverts sans recourir aux intérimaires ni laisser de poste vide (**312 saisonniers-semaines**, coût salarial de **46 597,82 DT**). En cas de pénurie de main-d'œuvre (scénario S6), M4 calcule `lignes_max` et déclenche la **boucle 2** vers M3.
+
+### M5 – Mélange des huiles (`PL`)
+- **Objectif** : Assembler les trois qualités d'huile produites par M3 (`Q1` à 0,4 %, `Q2` à 1,2 %, `Q3` à 2,8 % d'acidité) en trois produits finis — Extra Vierge (`EV`, max 0,8 %), Vierge (`V`, max 2,0 %) et Vierge Courante (`VC`, max 3,3 %) — à l'usine de Sousse (S04), afin de maximiser le chiffre d'affaires vrac net du transport depuis les huileries (0,15 DT/t·km).
+- **Contraintes clés** : Disponibilité de chaque qualité par huilerie et par semaine, et respect de l'acidité moyenne maximale de chaque produit fini.
+- **Résultats** : Valorise 100 % de l'huile disponible pour une valeur nette de **35 612 843,56 DT** (**2 548,02 t d'EV** soit 83,33 %, **509,60 t de V** soit 16,67 %, et 0 t de VC), en saturant les seuils d'acidité de l'EV et de la V.
+
+### M6 – Conditionnement (`PLM`)
+- **Objectif** : Répartir chaque semaine les produits finis issus de M5 entre bouteilles 1 L (`BT`), bidons 5 L (`BD`) et vrac (`VR`), et affecter le réglage des deux lignes de l'usine de Sousse (`LC1` : BT/BD à 120 t/sem. ; `LC2` : BD à 150 t/sem.). Minimise les coûts d'emballage, de réglage (1 500 DT) et les pénalités de demande manquée (3 000 DT/t).
+- **Contraintes clés** : Bilan matière par produit/semaine, capacité des lignes réglées, atteinte des objectifs de formats (160 t/sem. BT, 25 t/sem. BD), unicité du réglage par ligne/semaine et mise en vrac obligatoire de la VC.
+- **Résultats** : Coût total de **1 852 902 DT** (720 t en bouteilles, 150 t en bidons, ≈ 2 183 t en vrac). Met en évidence un **goulot d'étranglement sur l'embouteillage** (`LC1` limitée à 120 t/sem. face à 160 t demandées, générant 240 t de manque sur 6 semaines).
+
+### M7 – Allocation aux marchés (`PL`)
+- **Objectif** : Allouer chaque semaine les volumes conditionnés par M6 aux 6 marchés (**TN, IT, ES, FR, US, CN**) en maximisant la marge nette (prix de vente diminué du transport et du coût de stockage de 10 DT/t/sem.) tout en pénalisant fortement tout manque sur contrat (20 000 DT/t).
+- **Contraintes clés** : Bilan de stock et ventes hebdomadaires, demande maximale par marché, respect des contrats minimum hebdomadaires et compatibilité produit/format par marché.
+- **Résultats** : Vend **2 763 t** sur les 6 semaines pour une recette de **36,37 M DT** et un objectif de **35 995 931 DT** (IT 1 080 t, ES 813 t, US 360 t, FR 210 t, TN 150 t, CN 150 t). Les **24 contrats minimum** sont intégralement honorés (0 t de manque, boucle 1 non déclenchée).
+
+### M8 – Ports et chemins d'export (`PLNE`)
+- **Objectif** : Choisir pour chaque marché d'export (IT, ES, FR, US, CN) et chaque semaine un port d'expédition (**Sfax, Sousse ou Radès**) et l'itinéraire routier optimal sur le graphe tunisien (15 nœuds, 40 arcs orientés) depuis l'usine de Sousse, en minimisant la somme du transport routier, des frais portuaires et du fret maritime.
+- **Contraintes clés** : Unicité du port par marché/semaine, conservation du flux routier entre Sousse et le port choisi, et capacité hebdomadaire des ports (Radès 400 t, Sfax 300 t, Sousse 120 t).
+- **Résultats** : Coût total d'export de **393 580 DT** pour **2 612,5 t** exportées (150,65 DT/t en moyenne, distance routière moyenne de 140,8 km). Mobilise principalement **Radès** (chargé jusqu'à 95 %) et **Sousse**, Sfax jouant le rôle de capacité de secours.
+
+### M9 – Tournées de livraison (`PLNE`)
+- **Objectif** : Planifier chaque semaine les tournées de livraison (VRPTW) des **12 clients tunisiens** (25 t/sem. décidées par M7) depuis l'usine de Sousse (S04) avec une flotte de 3 camions de 10 t, en minimisant la distance totale parcourue (1,2 DT/km).
+- **Contraintes clés** : Visite unique par client, conservation des flux et retour au dépôt, capacité maximale des camions (10 t), respect des fenêtres horaires clients (`[e_c, l_c]`), temps de service (30 min) et durée maximale de journée (12 h, de 6 h à 18 h), élimination des sous-tours par contraintes temporelles (Big-M).
+- **Résultats** : Les 3 camions desservent les 12 clients par zones géographiques (Grand Tunis, Cap Bon/Sousse, Sahel/Sud) pour **936 km** et **1 123 DT/semaine**, soit **5 616 km** et **6 739 DT** sur les 6 semaines.
+
+---
+
+## Analyse de scénarios (S0 à S8)
+
+Le moteur de scénarios (`orchestrator/scenario_engine.py` et `orchestrator/scenarios.json`) permet d'évaluer la robustesse de la chaîne face à 8 perturbations métier par rapport au scénario de référence (**S0**) :
+
+| ID | Scénario | Modification appliquée | Modules impactés |
+| :-: | --- | --- | --- |
+| **S0** | Référence | Aucune perturbation | Tous (`M1` → `M9`) |
+| **S1** | Sécheresse | Récolte et apports d'olives × 0,7 | `M1` → `M9`, Boucle 1 |
+| **S2** | Récolte record | Récolte × 1,4 et budget d'ouverture porté à 1 100 000 DT | `M1`, `M2`, `M3` |
+| **S3** | Panne à Sfax | Huilerie S01 (Sfax) interdite (`y_S01 = 0`) | `M1`, `M2`, `M3` |
+| **S4** | Carburant +20 % | Coûts de transport olives, huile et camions × 1,2 | `M1`, `M2`, `M5`, `M8`, `M9` |
+| **S5** | Boom de l'export | Demande export (IT, ES, FR, US, CN) × 1,25 | `M6`, `M7`, `M8` |
+| **S6** | Manque de main-d'œuvre | `pool_saisonniers` 30 → 5 et `interim_max` 6 → 3 | `M4`, `M3`, Boucle 2 |
+| **S7** | Norme plus stricte | Acidité maximale Extra Vierge 0,8 % → 0,6 % | `M5`, `M6`, `M7` |
+| **S8** | 2e ligne d'embouteillage | Capacité de la ligne `LC1` 120 → 200 t/semaine | `M6`, `M7` |
+
+---
+
+## Structure du dépôt
+
+```
+zitflow/
+├── app/                # Application Streamlit (accueil, pages M1–M9, Import, Carte, Scénarios, Tableau de bord)
+├── common/             # Contrat de données (contract.py) et utilitaires I/O (io.py)
+├── data/               # Script de génération (make_data.py), parametres.json, CSV de référence et SQLite
+├── docs/               # Cahier des charges détaillé (PDF)
+├── mocks/              # Jeux de sorties fictives de secours par module
+├── modules/            # Modules d'optimisation m1_localisation ... m9_tournees (optimizer.py, tests/)
+├── orchestrator/       # Chaîne complète + boucles (run_all.py), définition et moteur de scénarios
+├── outputs/            # Résultats générés par scénario (CSV + metrics.json)
+├── report/             # Rapport d'optimisation final et captures d'écran
+├── tests/              # Tests communs (données, contrat, orchestrateur, application)
+└── tools/              # Validateur de contrat et cohérence (validate_contract.py, coherence.py)
+```
+
+---
+
+## Équipe
 
 | Membre | Nom | Pseudo GitHub | Module | Type | Tâche commune |
 | :----: | --- | ------------- | ------ | :--: | ------------- |
@@ -132,215 +285,12 @@ flowchart LR
 | 6 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Gabarit rapport + schéma | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M6 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Rapport + CR assemblés |
 | 7 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M7 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Orchestrateur v1 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Boucles 1 et 2 |
 | 8 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Carte Folium | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M8 | |
-| 9 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Aide aux conflits de fusion (en continu) | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M9 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> README final + graphiques |
-
-<div align="center">
-
-<img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> **à faire** &nbsp;·&nbsp; <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> **fini** &nbsp;·&nbsp; <img src="https://api.iconify.design/lucide/circle-alert.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> **en retard**
-
-</div>
-
-> [!TIP]
-> <img src="https://api.iconify.design/lucide/pen-line.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Règle : mettre à jour sa ligne à chaque Pull Request, avec la commande ci-dessous.** Ne jamais modifier le tableau à la main : la commande ne change que la bonne case.
-
-```bash
-python tools/avancement.py <membre> <livrable> <a_faire|fini|retard>
-python tools/avancement.py 4 test fini        # exemple : le membre 4 a réussi son test à la main
-python tools/avancement.py --liste            # affiche tous les identifiants
-```
-
-| Membre | Identifiants des livrables (dans l'ordre des colonnes) |
-| :----: | ------------------------------------------------------ |
-| Tous | `lecture` · `test` · `rapport` |
-| 1 | `streamlit` · `module` · `import` |
-| 2 | `donnees` · `module` · `sources` |
-| 3 | `module` · `validateur` |
-| 4 | `module` · `tableau` |
-| 5 | `module` · `moteur` · `scenarios` |
-| 6 | `gabarit` · `module` · `assemblage` |
-| 7 | `module` · `orchestrateur` · `boucles` |
-| 8 | `carte` · `module` |
-| 9 | `conflits` · `module` · `readme` |
-
----
-
-## d) Rituels
-
-<div align="center">
-
-| <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Pull Request | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Fusion | <img src="https://api.iconify.design/lucide/git-compare.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Conflit | <img src="https://api.iconify.design/lucide/clock.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Point du soir |
-| :-------------: | :-------: | :--------: | :--------------: |
-| **dès que c'est prêt** | **par son auteur, dès que la CI est verte** | **le membre 9 aide** | **15 min** |
-| pousser son travail au moins chaque soir | `gh pr merge --squash --delete-branch`, sans attendre | quand une fusion est bloquée | Meet ou WhatsApp : ce que j'ai fini · ce que je fais demain · ce qui me bloque |
-
-</div>
-
----
-
-## e) Installation et commandes
-
-> <img src="https://api.iconify.design/lucide/code.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Python **3.11 ou plus**.
-
-```bash
-git clone https://github.com/Ammarieyaaa/zitflow.git
-cd zitflow
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-source .venv/bin/activate       # Mac / Linux (à la place de la ligne Windows)
-pip install -r requirements.txt
-```
-
-| | But | Commande |
-| :-: | --- | -------- |
-| <img src="https://api.iconify.design/lucide/folder-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Générer les données de référence (CSV + `data/zitflow.sqlite`) | `python data/make_data.py` |
-| <img src="https://api.iconify.design/lucide/link.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Lancer toute la chaîne M1 → M9 | `python -m orchestrator.run_all reference` |
-| <img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Lancer un seul module | `python -m modules.m5_melange.optimizer` |
-| <img src="https://api.iconify.design/lucide/monitor.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Ouvrir l'application | `streamlit run app/app.py` |
-| <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | Vérifier le contrat de données | `python tools/validate_contract.py reference` |
-| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | Lancer les tests | `pytest` (ou `pytest modules/m5_melange` pour un module) |
-| <img src="https://api.iconify.design/lucide/drama.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Regénérer les mocks | `python tools/make_mocks.py` |
-| <img src="https://api.iconify.design/lucide/list-checks.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | Cocher un livrable dans le tableau d'avancement | `python tools/avancement.py 4 test fini` |
-
-> [!TIP]
-> <img src="https://api.iconify.design/lucide/drama.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Mode mock** : tant qu'un module lève `NotImplementedError`, l'orchestrateur copie ses fichiers factices depuis `mocks/` et affiche le statut **mock**. La chaîne et l'application tournent dès le premier jour, sans attendre personne.
-
-> [!NOTE]
-> <img src="https://api.iconify.design/lucide/key-round.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Licence Gurobi (partie B7)** : la version pip de gurobipy contient une licence limitée à 2 000 variables et 2 000 contraintes, et tous nos modèles passent dessous (M8, le plus gros, ≈ 1 290 variables). Pour aller plus loin, chacun peut obtenir gratuitement la licence académique « Named-User » : créer un compte académique sur gurobi.com, se connecter au réseau de l'INSAT, cliquer sur « Generate now » dans le portail, puis lancer la commande `grbgetkey` affichée. Ne jamais commiter de fichier `.lic`.
-
----
-
-## f) Règles Git (partie B6)
-
-> [!CAUTION]
-> <img src="https://api.iconify.design/lucide/ban.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> **Jamais de push direct sur `main`.** Tout passe par une Pull Request, et la CI (données, chaîne, validateur, pytest) doit être verte. `main` est protégée : GitHub refuse les push directs.
-
-```mermaid
-gitGraph
-    commit id: "main"
-    branch prenom-m5
-    checkout prenom-m5
-    commit id: "M5 : variables"
-    commit id: "M5 : contrainte d'acidité"
-    checkout main
-    merge prenom-m5 tag: "CI verte : fusion par son auteur"
-```
-
-- <img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Une branche par membre : **`prenom-mX`**.
-- <img src="https://api.iconify.design/lucide/folder.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Chacun ne modifie que **son dossier** `modules/mX_*/`, **sa page** `app/pages/` et les fichiers de **sa tâche commune**. Pour un fichier partagé (`common/`, `data/`, `mocks/`, le contrat), ouvrir une issue et prévenir le groupe.
-- <img src="https://api.iconify.design/lucide/pen-line.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Messages de commit clairs : « M5 : ajout contrainte d'acidité », pas « update ».
-- <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> **Dès que la CI est verte, chacun fusionne lui-même sa Pull Request** (`gh pr merge --squash --delete-branch`), sans attendre le soir.
-- <img src="https://api.iconify.design/lucide/git-compare.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Si une fusion est bloquée par un conflit, le **membre 9 aide à le résoudre**.
-- <img src="https://api.iconify.design/lucide/clock.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Pousser son travail au moins chaque soir.
-
----
-
-## g) Décisions du groupe qui complètent le PDF
-
-> [!IMPORTANT]
-> Ces décisions passent **avant** le PDF quand ils diffèrent.
-
-**1. Signature des modules** : `run(scenario="reference", params=None) -> dict`. Elle **remplace** la signature `run(data_dir, inputs_dir, out_dir, params)` de la partie B4. Le modèle est dans `resoudre(donnees, params)`, que les tests à la main appellent directement.
-
-**2. Paramètres complétés depuis les parties E et B4** : ils sont ajoutés à `data/parametres.json`, après les valeurs de la partie C3.
-
-| Clé | Valeur | Origine |
-| --- | ------ | ------- |
-| `jours_saison` | 42 | M1 : H = 42 jours |
-| `jours_semaine` | 7 | M2, M3 : capacité × 7 |
-| `profil_recolte` | [0.14, 0.17, 0.19, 0.19, 0.17, 0.14] | C2 : profil hebdomadaire |
-| `penalite_format_manque_dt_t` | 3000 | M6 : μ |
-| `cout_km_camion` | 1.2 | M9 : c (clé utilisée par le scénario S4) |
-| `big_m` | 2000 | M9 : M |
-| `gurobi_time_limit` | 60 | B4 |
-| `gurobi_mip_gap` | 0.02 | B4 |
-
-**3. Prix de vente** : la colonne prix de `marches.csv` est retirée. `data/prix_marches.csv` (id_marche, id_format, prix_dt_t) ne contient que les prix conditionnés : TN BT 13 500, TN BD 12 500, FR BT 16 500, US BT 17 000, CN BT 17 500. Pour le vrac (IT, ES), il n'y a pas de ligne : le prix est `prix_vrac_dt_t` du produit (`produits.csv`). On utilise toujours `common.io.prix_vente(id_produit, id_format, id_marche)`.
-
-**4. Colonnes des fichiers que le PDF ne détaille pas**
-
-<details>
-<summary><img src="https://api.iconify.design/lucide/list.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Voir les colonnes</summary>
-
-<br/>
-
-| Fichier | Colonnes |
-| ------- | -------- |
-| `qualites.csv` | id_qualite, acidite_pct, part_fraiches, part_stockees |
-| `produits.csv` | id_produit, nom, acidite_max_pct, prix_vrac_dt_t |
-| `formats.csv` | id_format, nom, cout_emballage_dt_t |
-| `lignes_conditionnement.csv` | id_ligne, formats, capacite_t_sem, id_site |
-| `ports.csv` | id_port, nom, lat, lon, capacite_t_sem, frais_dt_t, id_noeud |
-| `fret.csv` | id_port, id_marche, fret_dt_t |
-| `noeuds.csv` | id_noeud (N01–N15), nom, lat, lon |
-| `arcs_routiers.csv` | de, vers, distance_km |
-
-Les parts sont en fractions et les fenêtres des clients en minutes depuis 6h00. Les listes de formats et de produits sont séparées par « ; ».
-
-</details>
-
-**5. Organisation des sorties** : `outputs/<scenario>/<mX_nom>/` (CSV + `metrics.json`). Les mocks suivent la même organisation, dans `mocks/<mX_nom>/`. Un mock a le statut `"mock"`, que le validateur accepte avec un avertissement.
-
-**6. Mocks** : ils sont complets sur 6 semaines pour les fichiers qui alimentent un autre module (collecte, production, personnel, mélange, produits_finis, conditionnement, ventes) et cohérents avec les résultats de référence de la partie E. Les autres en ont 5 à 15 lignes, sauf `huileries_ouvertes.csv`, qui en a 4, comme dans la référence.
-
-**7.** `data/zitflow.sqlite` est regénéré par `make_data.py` et n'est pas commité.
-
-**8. Fusion des Pull Requests** : chacun fusionne sa propre Pull Request dès que la CI est verte. Le membre 9 ne fusionne plus les branches des autres : il aide à résoudre les conflits de fusion (remplace la règle de la partie B6).
-
-**9. Taille du groupe** : Groupe de 9 validé par l'enseignante ; le plan B de la partie J3 du PDF ne s'applique pas.
-
----
-
-## h) Scénarios (partie H)
-
-> [!NOTE]
-> <img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios : **membre 5** (`orchestrator/scenarios.json` + page Scénarios). Chaque scénario est comparé au scénario de référence avec les mêmes KPI.
-
-| Scénario | Modification exacte | Modules touchés |
-| -------- | ------------------- | --------------- |
-| S0 Référence | Aucune | Tous |
-| S1 Sécheresse | `prevision_olives_t` × 0,7 | M1 → M9, boucle 1 |
-| S2 Récolte record | `prevision_olives_t` × 1,4 et budget 1 100 000 DT (sinon M1 est infaisable) | M1, M2, M3 |
-| S3 Panne à Sfax | S01 interdit (y = 0) | M1, M2, M3 |
-| S4 Carburant +20 % | `cout_tkm_olives` × 1,2, `cout_tkm_huile` × 1,2 **et** `cout_km_camion` × 1,2 | M1, M2, M5, M8, M9 |
-| S5 Boom de l'export | demande IT, ES, FR, US, CN × 1,25 | M6, M7, M8 |
-| S6 Manque de main-d'œuvre | `pool_saisonniers` 30 → 5 et `interim_max` 6 → 3 | M4, M3, boucle 2 |
-| S7 Norme plus stricte | acidité max EV 0,8 → 0,6 % | M5, M6, M7 |
-| S8 2e ligne d'embouteillage | capacité LC1 120 → 200 t/semaine | M6, M7 |
-
-> [!IMPORTANT]
-> **Décision du groupe pour S4** : la hausse de 20 % s'applique aux **trois** coûts de transport : `cout_tkm_olives` (M1, M2), `cout_tkm_huile` (M5, M8) et `cout_km_camion` (M9).
-
----
-
-## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Structure du dépôt
-
-```
-zitflow/
-├── common/         contrat de données (contract.py) et entrées/sorties (io.py)   · partagé
-├── data/           make_data.py, parametres.json, CSV de référence                · membre 2
-├── mocks/          faux fichiers de sortie, un dossier par module                 · membre 2
-├── modules/        m1_localisation … m9_tournees : optimizer.py, README.md (fiche), tests/
-├── orchestrator/   run_all.py (chaîne + boucles)                                  · membre 7
-├── tools/          validate_contract.py (membre 3), make_mocks.py, avancement.py
-├── app/            app.py (accueil), page_modele.py, pages/ (modules, Import, Carte, Scénarios, Tableau de bord)
-├── tests/          tests communs (données, contrat, mocks, orchestrateur, application)
-├── report/         rapport, compte rendu, captures, photos                        · membre 6
-└── docs/           document de travail détaillé (PDF)
-```
-
----
-
-## <img src="https://api.iconify.design/lucide/trending-up.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Mesures et résultats
-
-> [!NOTE]
-> Les résultats de chaque module seront ajoutés ici quand les modèles tourneront (membre 9). Pour l'instant, toute la chaîne tourne en mode **mock**.
+| 9 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Aide aux conflits de fusion (en continu) | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M9 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> README final + graphiques |
 
 ---
 
 <div align="center">
 
 <img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **ZitFlow** · Projet de Recherche Opérationnelle · GL3 · INSAT · 2026
-
-<sub>Fait avec Python, gurobipy et beaucoup d'huile d'olive</sub>
 
 </div>
