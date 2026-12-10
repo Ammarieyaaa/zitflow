@@ -1,5 +1,4 @@
 # Propriétaires des dossiers (une ligne par dossier, « Membre N » en commentaire).
-# Membre 8 (Mayssa Souihi) : pseudo GitHub pas encore connu, ses lignes restent commentées.
 
 /modules/m1_localisation/       @malek-gdara   # Membre 1
 /app/pages/1_M1_Localisation.py @malek-gdara   # Membre 1
@@ -26,9 +25,9 @@
 /modules/m7_marches/            @MohamedAliFrifita   # Membre 7
 /app/pages/7_M7_Marches.py      @MohamedAliFrifita   # Membre 7
 /orchestrator/                  @MohamedAliFrifita   # Membre 7 (tâche 7)
-# /modules/m8_ports/              @pseudo-membre-8   # Membre 8   (pseudo à compléter)
-# /app/pages/8_M8_Ports.py        @pseudo-membre-8   # Membre 8   (pseudo à compléter)
-# /app/pages/10_Carte.py          @pseudo-membre-8   # Membre 8 (tâche 8)   (pseudo à compléter)
+/modules/m8_ports/              @mayssa-05   # Membre 8
+/app/pages/8_M8_Ports.py        @mayssa-05   # Membre 8
+/app/pages/10_Carte.py          @mayssa-05   # Membre 8 (tâche 8)
 /modules/m9_tournees/           @Raed-Jani   # Membre 9
 /app/pages/9_M9_Tournees.py     @Raed-Jani   # Membre 9
 /README.md                      @Raed-Jani   # Membre 9 (tâche 9)

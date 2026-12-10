@@ -18,79 +18,18 @@
 
 <img src="https://github.com/Ammarieyaaa/zitflow/actions/workflows/ci.yml/badge.svg" alt="CI"/>
 <img src="https://img.shields.io/badge/modules-3%20PL%20·%204%20PLNE%20·%202%20PLM-6a1b9a" alt="Modules"/>
-<img src="https://img.shields.io/badge/tout%20pr%C3%AAt-mar%208%20d%C3%A9c.%20%C2%B7%2023h-d62728" alt="Tout prêt mardi 8 à 23h"/>
 
 <br/>
 
 **Projet de Recherche Opérationnelle · GL3 · INSAT · 9 étudiants**
 
-[<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Démarrage rapide](#-démarrage-rapide-à-lire-avant-tout) ·
 [<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Le projet](#a-zitflow-en-5-lignes) ·
-[<img src="https://api.iconify.design/lucide/calendar-days.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Dates](#b-dates-clés) ·
-[<img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Équipe](#c-équipe) ·
-[<img src="https://api.iconify.design/lucide/alarm-clock.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Deadlines](#d-deadlines-de-chaque-membre) ·
-[<img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Avancement](#e-tableau-davancement) ·
-[<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Installation](#g-installation-et-commandes) ·
-[<img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Git](#h-règles-git-partie-b6)
+[<img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Équipe](#b-équipe) ·
+[<img src="https://api.iconify.design/lucide/chart-column.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Avancement](#c-tableau-davancement) ·
+[<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Installation](#e-installation-et-commandes) ·
+[<img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Git](#f-règles-git-partie-b6)
 
 </div>
-
----
-
-## <img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Démarrage rapide (à lire avant tout)
-
-> [!IMPORTANT]
-> Ces 5 étapes et ces 3 règles sont **obligatoires pour tout le monde**, même si vous travaillez avec un agent IA.
-
-**Installation en 5 étapes**
-
-1. **Cloner** le dépôt (accepter d'abord l'invitation reçue dans vos mails GitHub) :
-   ```bash
-   git clone https://github.com/Ammarieyaaa/zitflow.git
-   cd zitflow
-   ```
-2. **Créer l'environnement** puis l'activer :
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate          # Windows
-   source .venv/bin/activate       # Mac / Linux (à la place de la ligne Windows)
-   ```
-3. **Installer** :
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. **Tester** (les 9 modules tournent en mode « mock ») :
-   ```bash
-   python -m orchestrator.run_all reference
-   ```
-5. **Créer sa branche** (exemple : `may-m5`) :
-   ```bash
-   git checkout -b prenom-mX
-   ```
-
-Ensuite : lire la fiche de son module, `modules/mX_nom/README.md`, puis coder **avec l'outil de votre choix** (seul, Claude Code, ChatGPT…). Claude Code lit [`CLAUDE.md`](CLAUDE.md) tout seul ; avec un chat comme ChatGPT, **collez-lui d'abord le contenu de `CLAUDE.md`** : il y trouvera les règles du projet.
-
-**Les 3 règles**
-
-| | Règle | Commande |
-| :-: | ----- | -------- |
-| <img src="https://api.iconify.design/lucide/ban.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> | **Jamais de push direct sur `main`** : tout passe par une Pull Request. | `git push -u origin prenom-mX` puis `gh pr create` |
-| <img src="https://api.iconify.design/lucide/git-merge.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | **Dès que la CI est verte, vous fusionnez vous-même votre Pull Request.** En cas de conflit, Raed (membre 9) aide à le résoudre. | `gh pr merge --squash --delete-branch` |
-| <img src="https://api.iconify.design/lucide/list-checks.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | **Pour cocher un livrable, utilisez la commande**, ne modifiez pas le tableau à la main. La liste des livrables : `python tools/avancement.py --liste`. | `python tools/avancement.py 5 test fini` |
-
-**Les dates**
-
-| Quand | Quoi |
-| ----- | ---- |
-| **Samedi 5, 23h** | Dépôt cloné et installé, parties A à D et sa fiche lues |
-| **Dimanche 6, 23h** | Test à la main de son module réussi |
-| **Lundi 7, midi** | Gel du contrat de données |
-| **Mardi 8, 23h** | **Tout est prêt** |
-| Jeudi 10, 20h | Rendu |
-| Vendredi 11 | Validation : chacun doit savoir expliquer son modèle |
-
-> [!WARNING]
-> **Vous travaillez avec une IA (Claude Code, ChatGPT ou autre) ?** Elle doit respecter ces règles, mais **c'est vous qui serez interrogé vendredi**. Demandez-lui d'expliquer chaque variable et chaque contrainte qu'elle écrit, et refaites le test à la main de votre fiche vous-même.
 
 ---
 
@@ -161,56 +100,11 @@ flowchart LR
 | <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M9 Tournées** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Quel trajet pour chaque camion qui livre les clients tunisiens ? |
 
 > [!NOTE]
-> <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Source de vérité** : [`docs/ZitFlow_Document_Detaille.pdf`](docs/ZitFlow_Document_Detaille.pdf). Les décisions prises depuis sont listées en [section i)](#i-décisions-du-groupe-qui-complètent-le-pdf).
+> <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Source de vérité** : [`docs/ZitFlow_Document_Detaille.pdf`](docs/ZitFlow_Document_Detaille.pdf). Les décisions prises depuis sont listées en [section g)](#g-décisions-du-groupe-qui-complètent-le-pdf).
 
 ---
 
-## b) Dates clés
-
-```mermaid
-gantt
-    title Du samedi 5 au vendredi 11 décembre 2026
-    dateFormat YYYY-MM-DD HH:mm
-    axisFormat %d déc.
-    tickInterval 1day
-
-    section Démarrage
-    Cloner + installer + lire A à D      :a1, 2026-12-05 00:00, 2026-12-05 23:00
-    Test à la main réussi                :a2, 2026-12-06 00:00, 2026-12-06 23:00
-
-    section Modules
-    Coder son module                     :b1, 2026-12-06 00:00, 2026-12-07 23:00
-    Gel du contrat                       :milestone, m1, 2026-12-07 12:00, 0d
-    Chaîne complète                      :milestone, m2, 2026-12-07 23:00, 0d
-
-    section Intégration
-    Boucles + scénarios + carte + KPI    :c1, 2026-12-08 00:00, 2026-12-08 23:00
-    TOUT EST PRÊT                        :crit, milestone, m3, 2026-12-08 23:00, 0d
-
-    section Rendu
-    Rapport + compte rendu assemblés     :d1, 2026-12-09 00:00, 2026-12-09 20:00
-    Rendu                                :crit, milestone, m4, 2026-12-10 20:00, 0d
-    Validation                           :milestone, m5, 2026-12-11 00:00, 0d
-```
-
-| | Date | Étape |
-| :-: | ---- | ----- |
-| <img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | **sam 5 déc.** | Dépôt prêt, tout le monde a cloné et installé |
-| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | **dim 6, 23h** | Test à la main de chaque module réussi |
-| <img src="https://api.iconify.design/lucide/snowflake.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **lun 7, midi** | Gel du contrat de données (`common/contract.py`) |
-| <img src="https://api.iconify.design/lucide/link.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | **lun 7, 23h** | Chaîne complète qui tourne |
-| <img src="https://api.iconify.design/lucide/siren.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> | **MAR 8, 23h** | **TOUT EST PRÊT** |
-| <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | mer 9, 20h | Rapport et compte rendu assemblés (marge et relecture) |
-| <img src="https://api.iconify.design/lucide/package-check.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | jeu 10, 20h | Rendu (un seul envoi pour le groupe) |
-| <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> | ven 11 | Validation |
-
-> [!IMPORTANT]
-> <img src="https://api.iconify.design/lucide/snowflake.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> **Lundi 7 à midi**, le contrat de données est gelé : plus aucun changement de colonnes après.<br/>
-> <img src="https://api.iconify.design/lucide/siren.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> **Mardi 8 à 23h**, tout doit être prêt. Mercredi, c'est la marge.
-
----
-
-## c) Équipe
+## b) Équipe
 
 | Membre | Nom | Pseudo GitHub | Module | Type | Tâche commune |
 | :----: | --- | ------------- | ------ | :--: | ------------- |
@@ -221,58 +115,24 @@ gantt
 | 5 | May Nefzi | [nefzimay](https://github.com/nefzimay) | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 Mélange | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios |
 | 6 | Maram Saidani | [maram-saidani](https://github.com/maram-saidani) | <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 Conditionnement | <img src="https://img.shields.io/badge/PLM-ef6c00?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Rapport + compte rendu |
 | 7 | Mohamed Ali Frifita | [MohamedAliFrifita](https://github.com/MohamedAliFrifita) | <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 Marchés | <img src="https://img.shields.io/badge/PL-2e7d32?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/repeat.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Orchestrateur + boucles |
-| 8 | Mayssa Souihi | | <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M8 Ports | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/map.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Carte Folium |
+| 8 | Mayssa Souihi | [mayssa-05](https://github.com/mayssa-05) | <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M8 Ports | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/map.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Carte Folium |
 | 9 | Raed Jani | [Raed-Jani](https://github.com/Raed-Jani) | <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 Tournées | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | <img src="https://api.iconify.design/lucide/git-branch.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> README, aide aux conflits de fusion, graphiques Plotly |
 
 ---
 
-## d) Deadlines de chaque membre
+## c) Tableau d'avancement
 
-| Membre | Livrable | Deadline |
-| :----: | -------- | :------: |
-| <img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tous | Cloner + installer + lire les parties A à D et sa fiche | sam 5, 23h |
-| <img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tous | Test à la main de son module réussi | dim 6, 23h |
-| <img src="https://api.iconify.design/lucide/users.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Tous | Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) | **mar 8, 23h** |
-| <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 | Structure Streamlit + modèle de page | dim 6, 23h |
-| <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 | Module terminé (sortie + page) | lun 7, 14h |
-| <img src="https://api.iconify.design/lucide/map-pin.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M1 | Page Import | lun 7, 23h |
-| <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 | Vérifier les données et les mocks (déjà générés) par rapport au PDF | sam 5, 23h |
-| <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 | Module terminé | lun 7, 16h |
-| <img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M2 | Tableau sources et hypothèses | mar 8, 18h |
-| <img src="https://api.iconify.design/lucide/factory.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M3 | Module terminé | lun 7, 18h |
-| <img src="https://api.iconify.design/lucide/factory.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M3 | Validateur complet + 9 tests pytest | mar 8, 18h |
-| <img src="https://api.iconify.design/lucide/hard-hat.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M4 | Module terminé | lun 7, 20h |
-| <img src="https://api.iconify.design/lucide/hard-hat.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M4 | Tableau de bord + export Excel | mar 8, 18h |
-| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 | Module terminé | lun 7, 20h |
-| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 | Moteur de scénarios | mar 8, 14h |
-| <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M5 | 8 scénarios lancés | **mar 8, 23h** |
-| <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 | Gabarit du rapport + schéma d'architecture | dim 6, 23h |
-| <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 | Module terminé | lun 7, 22h |
-| <img src="https://api.iconify.design/lucide/package.svg?color=%23ef6c00&width=16&height=16" width="16" height="16" align="top"/> M6 | Rapport + compte rendu assemblés | mer 9, 20h |
-| <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 | Module terminé | lun 7, 22h |
-| <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 | Orchestrateur v1 (chaîne complète) | lun 7, 23h |
-| <img src="https://api.iconify.design/lucide/globe.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> M7 | Boucles 1 et 2 (aidé par le membre 8) | mar 8, 18h |
-| <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M8 | Carte Folium (avec les mocks) | lun 7, 23h |
-| <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M8 | Module terminé | mar 8, 12h |
-| <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 | Aide à la résolution des conflits de fusion | en continu |
-| <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 | Module terminé | mar 8, 12h |
-| <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> M9 | README final + graphiques | **mar 8, 23h** |
-
----
-
-## e) Tableau d'avancement
-
-| Membre | <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Lecture + install<br/><sub>sam 5</sub> | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Test à la main<br/><sub>dim 6</sub> | <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Rapport + CR<br/><sub>mar 8</sub> | Livrable 1 | Livrable 2 | Livrable 3 |
+| Membre | <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Lecture + install | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Test à la main | <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Rapport + CR | Livrable 1 | Livrable 2 | Livrable 3 |
 | :----: | :-: | :-: | :-: | ---------- | ---------- | ---------- |
-| 1 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Structure Streamlit (dim 6) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M1 (lun 7, 14h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Page Import (lun 7, 23h) |
-| 2 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Données et mocks vérifiés (sam 5) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M2 (lun 7, 16h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Sources et hypothèses (mar 8, 18h) |
-| 3 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M3 (lun 7, 18h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Validateur + 9 tests (mar 8, 18h) | |
-| 4 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M4 (lun 7, 20h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Tableau de bord + Excel (mar 8, 18h) | |
-| 5 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M5 (lun 7, 20h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios (mar 8, 14h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> 8 scénarios lancés (mar 8, 23h) |
-| 6 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Gabarit rapport + schéma (dim 6) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M6 (lun 7, 22h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Rapport + CR assemblés (mer 9, 20h) |
-| 7 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M7 (lun 7, 22h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Orchestrateur v1 (lun 7, 23h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Boucles 1 et 2 (mar 8, 18h) |
-| 8 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Carte Folium (lun 7, 23h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M8 (mar 8, 12h) | |
-| 9 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Aide aux conflits de fusion (en continu) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M9 (mar 8, 12h) | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> README final + graphiques (mar 8, 23h) |
+| 1 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Structure Streamlit | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M1 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Page Import |
+| 2 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Données et mocks vérifiés | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M2 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Sources et hypothèses |
+| 3 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M3 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Validateur + 9 tests | |
+| 4 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M4 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Tableau de bord + Excel | |
+| 5 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M5 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> 8 scénarios lancés |
+| 6 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Gabarit rapport + schéma | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M6 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Rapport + CR assemblés |
+| 7 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M7 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Orchestrateur v1 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Boucles 1 et 2 |
+| 8 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Carte Folium | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> Module M8 | |
+| 9 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Aide aux conflits de fusion (en continu) | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Module M9 | <img src="https://api.iconify.design/lucide/circle.svg?color=%239e9e9e&width=16&height=16" width="16" height="16" align="top"/> README final + graphiques |
 
 <div align="center">
 
@@ -304,20 +164,20 @@ python tools/avancement.py --liste            # affiche tous les identifiants
 
 ---
 
-## f) Rituels
+## d) Rituels
 
 <div align="center">
 
 | <img src="https://api.iconify.design/lucide/git-pull-request.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Pull Request | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%232e7d32&width=16&height=16" width="16" height="16" align="top"/> Fusion | <img src="https://api.iconify.design/lucide/git-compare.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Conflit | <img src="https://api.iconify.design/lucide/clock.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Point du soir |
 | :-------------: | :-------: | :--------: | :--------------: |
-| **dès que c'est prêt** | **par son auteur, dès que la CI est verte** | **le membre 9 aide** | **21h · 15 min** |
+| **dès que c'est prêt** | **par son auteur, dès que la CI est verte** | **le membre 9 aide** | **15 min** |
 | pousser son travail au moins chaque soir | `gh pr merge --squash --delete-branch`, sans attendre | quand une fusion est bloquée | Meet ou WhatsApp : ce que j'ai fini · ce que je fais demain · ce qui me bloque |
 
 </div>
 
 ---
 
-## g) Installation et commandes
+## e) Installation et commandes
 
 > <img src="https://api.iconify.design/lucide/code.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Python **3.11 ou plus**.
 
@@ -347,12 +207,9 @@ pip install -r requirements.txt
 > [!NOTE]
 > <img src="https://api.iconify.design/lucide/key-round.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Licence Gurobi (partie B7)** : la version pip de gurobipy contient une licence limitée à 2 000 variables et 2 000 contraintes, et tous nos modèles passent dessous (M8, le plus gros, ≈ 1 290 variables). Pour aller plus loin, chacun peut obtenir gratuitement la licence académique « Named-User » : créer un compte académique sur gurobi.com, se connecter au réseau de l'INSAT, cliquer sur « Generate now » dans le portail, puis lancer la commande `grbgetkey` affichée. Ne jamais commiter de fichier `.lic`.
 
-> [!TIP]
-> <img src="https://api.iconify.design/lucide/bot.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Avec Claude Code** : ouvrir Claude Code à la racine du dépôt. Il lit automatiquement [`CLAUDE.md`](CLAUDE.md) (règles du projet). Lui demander de lire la fiche de son module : `modules/mX_nom/README.md`.
-
 ---
 
-## h) Règles Git (partie B6)
+## f) Règles Git (partie B6)
 
 > [!CAUTION]
 > <img src="https://api.iconify.design/lucide/ban.svg?color=%23d62728&width=16&height=16" width="16" height="16" align="top"/> **Jamais de push direct sur `main`.** Tout passe par une Pull Request, et la CI (données, chaîne, validateur, pytest) doit être verte. `main` est protégée : GitHub refuse les push directs.
@@ -377,7 +234,7 @@ gitGraph
 
 ---
 
-## i) Décisions du groupe qui complètent le PDF
+## g) Décisions du groupe qui complètent le PDF
 
 > [!IMPORTANT]
 > Ces décisions passent **avant** le PDF quand ils diffèrent.
@@ -433,7 +290,7 @@ Les parts sont en fractions et les fenêtres des clients en minutes depuis 6h00.
 
 ---
 
-## j) Scénarios (partie H)
+## h) Scénarios (partie H)
 
 > [!NOTE]
 > <img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Moteur de scénarios : **membre 5** (`orchestrator/scenarios.json` + page Scénarios). Chaque scénario est comparé au scénario de référence avec les mêmes KPI.
