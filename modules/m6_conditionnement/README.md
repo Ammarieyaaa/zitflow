@@ -93,18 +93,6 @@ Le modèle remplit LC1 au maximum parce qu'une tonne de bouteilles coûte 1 290 
 
 **Décision utile pour l'entreprise :** augmenter la capacité d'embouteillage (scénario S8, LC1 portée à 200 t/semaine, ou une deuxième ligne à bouteilles).
 
-## 6. Limites
-
-- **Tout est supposé connu à l'avance :** volumes de M5, demandes et capacités. Le modèle ne prévoit ni panne, ni temps d'arrêt lors d'un changement de format.
-- **Pas de stock :** chaque semaine est traitée séparément, l'huile doit être conditionnée la même semaine.
-- **Pénalité μ = 3 000 DT/t fixée par hypothèse**, pas mesurée sur des données réelles, alors qu'elle influence fortement le résultat.
-- **Le coût d'emballage ne dépend pas du produit :** le modèle ne distingue pas l'EV de la V.
-
-## 7. Perspectives
-
-- Augmenter la capacité des bouteilles : agrandir LC1 (scénario S8) ou permettre à LC2, presque vide (25 t sur 150 t), de faire des bouteilles.
-- Ajouter des stocks entre les semaines pour produire en avance quand une ligne est libre.
-- Tester des cas incertains (demande plus forte, panne d'une ligne) pour vérifier la robustesse du planning.
 
 ## 8. Lancer le module
 
