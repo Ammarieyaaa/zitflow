@@ -1,0 +1,266 @@
+{
+  "scenarios": [
+    {
+      "id": "S0",
+      "dossier": "reference",
+      "nom": "Référence",
+      "description": "Campagne oléicole nominale sans aucune perturbation. Sert de base de comparaison à tous les scénarios.",
+      "modules_impactes": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"],
+      "fichier_concerne": [],
+      "parametres_modifies": [],
+      "modifications": [],
+      "effets_attendus": [
+        "4 huileries ouvertes (Sfax, Sidi Bouzid, Kairouan, Nabeul)",
+        "Environ 3 058 t d'huile produites dont ~83 % d'extra vierge",
+        "Contrats honorés et base de référence pour les KPI"
+      ]
+    },
+    {
+      "id": "S1",
+      "dossier": "S1",
+      "nom": "Sécheresse",
+      "description": "Réduction de 30 % des prévisions de récolte d'olives sur l'ensemble des gouvernorats.",
+      "modules_impactes": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "Boucle 1"],
+      "fichier_concerne": ["zones.csv", "recolte.csv"],
+      "parametres_modifies": ["prevision_olives_t", "apport_t", "olives_t"],
+      "modifications": [
+        {
+          "fichier": "zones.csv",
+          "parametre": "prevision_olives_t",
+          "operation": "multiply",
+          "valeur": 0.7
+        },
+        {
+          "fichier": "zones.csv",
+          "parametre": "apport_t",
+          "operation": "multiply",
+          "valeur": 0.7
+        },
+        {
+          "fichier": "recolte.csv",
+          "parametre": "olives_t",
+          "operation": "multiply",
+          "valeur": 0.7
+        }
+      ],
+      "effets_attendus": [
+        "Diminution de la production d'olives et d'huile",
+        "Environ 3 huileries ouvertes au lieu de 4",
+        "Diminution du volume d'extra vierge (EV)",
+        "Risque de manque sur les contrats et déclenchement potentiel de la boucle 1"
+      ]
+    },
+    {
+      "id": "S2",
+      "dossier": "S2",
+      "nom": "Récolte record",
+      "description": "Hausse de 40 % des prévisions de récolte et augmentation du budget d'ouverture à 1 100 000 DT pour éviter l'infaisabilité.",
+      "modules_impactes": ["M1", "M2", "M3"],
+      "fichier_concerne": ["zones.csv", "recolte.csv", "parametres.json"],
+      "parametres_modifies": ["prevision_olives_t", "apport_t", "olives_t", "budget_ouverture_dt"],
+      "modifications": [
+        {
+          "fichier": "zones.csv",
+          "parametre": "prevision_olives_t",
+          "operation": "multiply",
+          "valeur": 1.4
+        },
+        {
+          "fichier": "zones.csv",
+          "parametre": "apport_t",
+          "operation": "multiply",
+          "valeur": 1.4
+        },
+        {
+          "fichier": "recolte.csv",
+          "parametre": "olives_t",
+          "operation": "multiply",
+          "valeur": 1.4
+        },
+        {
+          "fichier": "parametres.json",
+          "parametre": "budget_ouverture_dt",
+          "operation": "set",
+          "valeur": 1100000
+        }
+      ],
+      "effets_attendus": [
+        "Augmentation de 40 % des quantités d'olives disponibles",
+        "Davantage d'huileries ouvertes (~6 huileries)",
+        "Risque d'olives perdues au pic de récolte (~750 t dans le prototype)"
+      ]
+    },
+    {
+      "id": "S3",
+      "dossier": "S3",
+      "nom": "Panne à Sfax",
+      "description": "Indisponibilité de l'huilerie S01 (Sfax) : ouverture interdite (y_S01 = 0).",
+      "modules_impactes": ["M1", "M2", "M3"],
+      "fichier_concerne": ["parametres.json", "sites_candidats.csv"],
+      "parametres_modifies": ["sites_interdits", "capacite_t_jour (S01)"],
+      "modifications": [
+        {
+          "fichier": "parametres.json",
+          "parametre": "sites_interdits",
+          "operation": "set",
+          "valeur": ["S01"]
+        },
+        {
+          "fichier": "sites_candidats.csv",
+          "parametre": "capacite_t_jour",
+          "operation": "set",
+          "valeur": 0.0,
+          "filtre": {
+            "colonne": "id_site",
+            "valeurs": ["S01"]
+          }
+        }
+      ],
+      "effets_attendus": [
+        "L'huilerie S01 (Sfax) n'est plus sélectionnable",
+        "M1 choisit d'autres huileries pour remplacer Sfax",
+        "Les flux de collecte M2 sont recalculés et les contrats peuvent rester honorés"
+      ]
+    },
+    {
+      "id": "S4",
+      "dossier": "S4",
+      "nom": "Carburant +20 %",
+      "description": "Hausse de 20 % des coûts unitaires de transport (olives, huile en vrac et tournées camions).",
+      "modules_impactes": ["M1", "M2", "M5", "M8", "M9"],
+      "fichier_concerne": ["parametres.json"],
+      "parametres_modifies": ["cout_tkm_olives", "cout_tkm_huile", "cout_km_camion"],
+      "modifications": [
+        {
+          "fichier": "parametres.json",
+          "parametre": "cout_tkm_olives",
+          "operation": "multiply",
+          "valeur": 1.2
+        },
+        {
+          "fichier": "parametres.json",
+          "parametre": "cout_tkm_huile",
+          "operation": "multiply",
+          "valeur": 1.2
+        },
+        {
+          "fichier": "parametres.json",
+          "parametre": "cout_km_camion",
+          "operation": "multiply",
+          "valeur": 1.2
+        }
+      ],
+      "effets_attendus": [
+        "Hausse des coûts logistiques sur toute la chaîne",
+        "Modification possible des choix de localisation (M1)",
+        "Modification possible des flux et itinéraires (M2, M8, M9)"
+      ]
+    },
+    {
+      "id": "S5",
+      "dossier": "S5",
+      "nom": "Boom de l'export",
+      "description": "Augmentation de 25 % de la demande hebdomadaire sur les marchés d'exportation (IT, ES, FR, US, CN), marché tunisien inchangé.",
+      "modules_impactes": ["M6", "M7", "M8"],
+      "fichier_concerne": ["marches.csv"],
+      "parametres_modifies": ["demande_t_sem (IT, ES, FR, US, CN)"],
+      "modifications": [
+        {
+          "fichier": "marches.csv",
+          "parametre": "demande_t_sem",
+          "operation": "multiply",
+          "valeur": 1.25,
+          "filtre": {
+            "colonne": "id_marche",
+            "valeurs": ["IT", "ES", "FR", "US", "CN"]
+          }
+        }
+      ],
+      "effets_attendus": [
+        "Demandes d'exportation en hausse de 25 % (TN inchangé)",
+        "Ventes limitées par la disponibilité en huile et la capacité de conditionnement",
+        "Variation possible des recettes et de la marge nette"
+      ]
+    },
+    {
+      "id": "S6",
+      "dossier": "S6",
+      "nom": "Manque de main-d'œuvre",
+      "description": "Réduction du pool de saisonniers (30 à 5) et du plafond d'intérimaires (6 à 3) dans chaque huilerie.",
+      "modules_impactes": ["M4", "M3", "Boucle 2"],
+      "fichier_concerne": ["parametres.json"],
+      "parametres_modifies": ["pool_saisonniers", "interim_max"],
+      "modifications": [
+        {
+          "fichier": "parametres.json",
+          "parametre": "pool_saisonniers",
+          "operation": "set",
+          "valeur": 5
+        },
+        {
+          "fichier": "parametres.json",
+          "parametre": "interim_max",
+          "operation": "set",
+          "valeur": 3
+        }
+      ],
+      "effets_attendus": [
+        "Apparition de postes non couverts dans M4",
+        "Déclenchement de la boucle 2 et réduction de lignes_max dans M3",
+        "Stockage potentiel d'olives d'une semaine à l'autre et baisse de qualité"
+      ]
+    },
+    {
+      "id": "S7",
+      "dossier": "S7",
+      "nom": "Norme plus stricte",
+      "description": "Abaissement de l'acidité maximale autorisée pour l'huile extra vierge (EV) de 0,8 % à 0,6 %.",
+      "modules_impactes": ["M5", "M6", "M7"],
+      "fichier_concerne": ["produits.csv"],
+      "parametres_modifies": ["acidite_max_pct (EV)"],
+      "modifications": [
+        {
+          "fichier": "produits.csv",
+          "parametre": "acidite_max_pct",
+          "operation": "set",
+          "valeur": 0.6,
+          "filtre": {
+            "colonne": "id_produit",
+            "valeurs": ["EV"]
+          }
+        }
+      ],
+      "effets_attendus": [
+        "Diminution du volume d'huile extra vierge (EV) produite par M5",
+        "Bascule des proportions vers vierge (V) et vierge courante (VC)",
+        "Baisse potentielle des recettes et de la marge"
+      ]
+    },
+    {
+      "id": "S8",
+      "dossier": "S8",
+      "nom": "Deuxième ligne d'embouteillage",
+      "description": "Augmentation de la capacité de la ligne de conditionnement LC1 de 120 à 200 tonnes/semaine.",
+      "modules_impactes": ["M6", "M7"],
+      "fichier_concerne": ["lignes_conditionnement.csv"],
+      "parametres_modifies": ["capacite_t_sem (LC1)"],
+      "modifications": [
+        {
+          "fichier": "lignes_conditionnement.csv",
+          "parametre": "capacite_t_sem",
+          "operation": "set",
+          "valeur": 200,
+          "filtre": {
+            "colonne": "id_ligne",
+            "valeurs": ["LC1"]
+          }
+        }
+      ],
+      "effets_attendus": [
+        "Hausse de la capacité d'embouteillage hebdomadaire",
+        "Diminution du manque de bouteilles (BT) dans M6",
+        "Augmentation potentielle des ventes à forte valeur et de la marge"
+      ]
+    }
+  ]
+}
