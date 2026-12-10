@@ -90,6 +90,19 @@ Ce cas est aussi testé automatiquement.
 
 Comme aucun poste n'est vide, la boucle 2 ne se déclenche pas.
 
+**Valeurs optimales des variables de décision** (`personnel.csv`) :
+
+| $h^*_{s,t}$ (saisonniers) | t=1 | t=2 | t=3 | t=4 | t=5 | t=6 |
+|---|---|---|---|---|---|---|
+| S01 ($Req$ = 24) | 14 | 14 | 14 | 14 | 14 | 14 |
+| S02 ($Req$ = 24) | 14 | 14 | 14 | 14 | 14 | 14 |
+| S03 ($Req$ = 24) | 14 | 14 | 14 | 14 | 14 | 14 |
+| S07 ($Req$ = 12 en t=1 et t=6, 24 sinon) | 2 | 14 | 14 | 14 | 14 | 2 |
+
+$i^*_{s,t} = 0$ et $e^*_{s,t} = 0$ pour toutes les cases. Chaque valeur vérifie $h^* = Req - Perm$ (24 − 10 = 14, ou 12 − 10 = 2). La contrainte (1) est donc **saturée** : on n'embauche jamais plus que le besoin. La contrainte (2) n'est **jamais active** ($14 < 30$) : les saisonniers suffisent, et l'intérimaire, plus cher, n'est jamais utilisé.
+
+Valeur de l'objectif : $Z^* = 7 \times 21{,}336 \times \sum h^* = 7 \times 21{,}336 \times 312 = 46\,597{,}82$ DT.
+
 ---
 
 ## 4. Limites et améliorations envisagées
