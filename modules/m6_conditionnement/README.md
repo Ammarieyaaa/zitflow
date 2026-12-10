@@ -1,89 +1,118 @@
 # M6 – Conditionnement (PLM)
 
-**Responsable : Membre 6** · Tâche commune : 6 — Rapport complet + compte rendu
+Module de la chaîne ZitFlow qui décide, chaque semaine, comment l'huile produite par M5 est conditionnée dans l'usine de Sousse.
 
-> Fiche recopiée de la partie E du PDF (`docs/ZitFlow_Document_Detaille.pdf`). En cas de doute, le PDF fait foi.
-> Signature imposée : `run(scenario="reference", params=None) -> dict` (remplace celle de la partie B4).
+## 1. Problème traité
 
-## Mes livrables
+Chaque semaine, M6 décide :
+- quelle quantité de chaque huile (extra vierge EV, vierge V, vierge courante VC) est mise en **bouteilles (BT)**, en **bidons (BD)** ou laissée en **vrac (VR)** ;
+- sur quel format chacune des deux lignes (LC1, LC2) est réglée.
 
-| Livrable |
-| -------- |
-| Cloner + installer + lire les parties A à D et sa fiche |
-| Test à la main de son module réussi |
-| Sa partie du rapport (modèle + limites) + son bloc du compte rendu (photo, nom, contribution) |
-| Gabarit du rapport + schéma d'architecture |
-| Module terminé |
-| Rapport + compte rendu assemblés |
+**Objectif :** satisfaire au mieux les objectifs en bouteilles et en bidons, au moindre coût.
 
-## Mission
+## 2. Modèle mathématique
 
-Décider chaque semaine combien de chaque produit mettre en bouteilles, en bidons ou en vrac, et quel format faire tourner sur chaque ligne de l'usine.
+Programme linéaire en nombres mixtes (PLM) : des variables continues (tonnes) et binaires (réglage des lignes).
 
-## Entrées
+**Ensembles :** P produits, F formats (BT, BD, VR), L lignes (LC1, LC2), T = 6 semaines.
 
-- produits_finis.csv (M5)
-- data/formats.csv
-- data/lignes_conditionnement.csv
-- data/marches.csv (objectifs par format)
-- data/parametres.json
+| Paramètre | Signification | Valeur |
+|---|---|---|
+| V_pt | Volume du produit p la semaine t (issu de M5) | `produits_finis.csv` |
+| e_f | Coût d'emballage du format f (DT/t) | BT 1 320 · BD 660 · VR 30 |
+| C_l | Capacité de la ligne l (t/semaine) | LC1 120 · LC2 150 |
+| D_f | Objectif du format f (t/semaine) | BT 160 · BD 25 |
+| G | Coût de réglage d'une ligne sur un format (DT) | 1 500 |
+| μ | Pénalité par tonne d'objectif manqué (DT/t) | 3 000 |
 
-## Modèle mathématique
+LC1 sait faire BT et BD, LC2 sait faire BD uniquement.
 
-**Ensembles** : P produits, F formats (BT, BD, VR), L lignes (LC1, LC2), T semaines.
+**Variables de décision**
 
-**Paramètres** : V_pt volume de produit (t) ; e_f coût d'emballage (DT/t) ; C_l capacité (t/semaine) ; G = 1 500 DT par ligne réglée (`cout_changement_format_dt`) ; D_f objectif par format (somme des demandes des marchés qui acceptent ce format : BT 160 t, BD 25 t) ; μ = 3 000 DT/t d'objectif manqué (`penalite_format_manque_dt_t`).
+| Variable | Domaine | Signification |
+|---|---|---|
+| b_pft | réelle ≥ 0 | Tonnes du produit p conditionnées au format f la semaine t |
+| z_lft | binaire | 1 si la ligne l est réglée sur le format f la semaine t |
+| m_ft | réelle ≥ 0 | Tonnes manquantes par rapport à l'objectif D_f |
 
-**Variables** : b_pft ≥ 0 volume conditionné ; z_lft ∈ {0,1} la ligne l est réglée sur le format f ; m_ft ≥ 0 manque par rapport à l'objectif.
+**Fonction objectif :**
 
-**Fonction objectif** : `Min Σ e_f·b_pft + G·Σ z_lft + μ·Σ m_ft`
+`Min  Σ e_f·b_pft  +  G·Σ z_lft  +  μ·Σ m_ft`
 
-**Contraintes** :
+(coût d'emballage + coût de réglage + pénalité de manque)
 
-- (1) Σ_f b_pft = V_pt (tout le produit est conditionné).
-- (2) Σ_p b_pft ≤ Σ_l C_l·z_lft pour BT et BD (capacité des lignes réglées).
-- (3) Σ_p b_pft + m_ft ≥ D_f pour BT et BD.
-- (4) Σ_f z_lft ≤ 1 (un seul format par ligne et par semaine) ; z_lft = 0 si la ligne ne sait pas faire ce format.
-- (5) b_VC,BT,t = b_VC,BD,t = 0 (la vierge courante part en vrac).
+**Contraintes**
 
-## Sortie
+| N° | Expression | Sens métier |
+|---|---|---|
+| (1) | Σ_f b_pft = V_pt | Tout le produit disponible est conditionné |
+| (2) | Σ_p b_pft ≤ Σ_l C_l·z_lft (f = BT, BD) | Une ligne non réglée ne produit rien, et on respecte sa capacité |
+| (3) | Σ_p b_pft + m_ft ≥ D_f (f = BT, BD) | Le volume du format plus le manque atteint l'objectif |
+| (4) | Σ_f z_lft ≤ 1 | Un seul format par ligne et par semaine |
+| (5) | b_VC,BT,t = b_VC,BD,t = 0 | La vierge courante part toujours en vrac |
 
-conditionnement.csv, lignes_format.csv, metrics.json.
+## 3. Entrées et sorties
 
-Colonnes exactes : voir `common/contract.py` (CONTRACT). Fichiers écrits dans `outputs/<scenario>/m6_conditionnement/`.
+**Entrées :** `produits_finis.csv` (M5), `data/formats.csv`, `data/lignes_conditionnement.csv`, `data/marches.csv`, `data/parametres.json`.
 
-## Page de l'application
+**Sorties** (dans `outputs/<scenario>/m6_conditionnement/`) :
+- `conditionnement.csv` : produit, format, semaine, volume
+- `lignes_format.csv` : ligne, semaine, format
+- `metrics.json` : statut, coût total, temps de résolution, taille du modèle, indicateurs
 
-Planning des lignes (tableau semaine × ligne), volumes par format, objectif manqué. → `app/pages/6_M6_Conditionnement.py`
+## 4. Résultats du scénario de référence
 
-## Test à la main
+| Indicateur | Valeur |
+|---|---|
+| Statut | optimal |
+| Coût total | 1 852 902 DT |
+| Taille du modèle | 66 variables (36 b, 18 z, 12 m), 48 contraintes |
+| Temps de résolution | 0,02 s |
+| Bouteilles manquantes | 240 t sur 6 semaines (40 t/semaine) |
+| Bidons manquants | 0 t |
+| Réglages de lignes | 12 (identiques chaque semaine) |
 
-1 semaine, V_EV = 200 t, D_BT = 160, LC1 120 t (BT ou BD), LC2 150 t (BD). Attendu : LC1 sur BT (120 t de bouteilles), 40 t de manque, le reste en vrac (aucun bidon s'il n'y a pas d'objectif bidon).
+**Répartition du coût**
 
-Écrit en pytest dans `modules/m6_conditionnement/tests/test_m6.py` (marqué `skip` : retirer le `skip` quand le modèle marche).
+| Poste | Coût |
+|---|---|
+| Emballage | ≈ 1 114 902 DT |
+| Réglages (12 × 1 500 DT) | 18 000 DT |
+| Pénalités de manque (240 t × 3 000 DT) | 720 000 DT |
 
-## Résultat de référence
+**Décisions du modèle, identiques chaque semaine :**
+- LC1 réglée sur les bouteilles : 120 t, sa capacité maximale ;
+- LC2 réglée sur les bidons : 25 t, exactement la demande ;
+- tout le reste de l'huile part en vrac.
 
-240 t de bouteilles manquantes sur 6 semaines (LC1 limitée à 120 t/semaine pour 160 t demandées) : c'est un goulot d'étranglement, testé dans le scénario « 2e ligne d'embouteillage ». Taille : 108 variables, 78 contraintes.
+## 5. Interprétation
 
-## Pièges à éviter
+Le résultat principal est un **goulot d'étranglement sur les bouteilles**. Le manque ne vient pas d'un manque d'huile (la plus grande partie part en vrac), mais de la capacité : seule LC1 sait faire des bouteilles, avec 120 t/semaine pour 160 t demandées. Ce manque représente 720 000 DT de pénalités, soit environ 39 % du coût total.
 
-Oublier que la ligne doit être réglée (z) pour produire ; mettre de la VC en bouteille.
+Le modèle remplit LC1 au maximum parce qu'une tonne de bouteilles coûte 1 290 DT de plus qu'une tonne de vrac, alors qu'une tonne manquante coûte 3 000 DT. Si la pénalité descendait sous 1 290 DT/t, il serait moins cher de ne plus fabriquer de bouteilles et de payer le manque.
 
-## Extension (si le temps le permet)
+**Décision utile pour l'entreprise :** augmenter la capacité d'embouteillage (scénario S8, LC1 portée à 200 t/semaine, ou une deuxième ligne à bouteilles).
 
-Stock d'emballages ; troisième ligne.
+## 6. Limites
 
-## Ressources
+- **Tout est supposé connu à l'avance :** volumes de M5, demandes et capacités. Le modèle ne prévoit ni panne, ni temps d'arrêt lors d'un changement de format.
+- **Pas de stock :** chaque semaine est traitée séparément, l'huile doit être conditionnée la même semaine.
+- **Pénalité μ = 3 000 DT/t fixée par hypothèse**, pas mesurée sur des données réelles, alors qu'elle influence fortement le résultat.
+- **Le coût d'emballage ne dépend pas du produit :** le modèle ne distingue pas l'EV de la V.
 
-Lot-sizing avec coûts de changement (cours) ; livre de Pedroso et Kubo.
+## 7. Perspectives
 
-## Comment travailler
+- Augmenter la capacité des bouteilles : agrandir LC1 (scénario S8) ou permettre à LC2, presque vide (25 t sur 150 t), de faire des bouteilles.
+- Ajouter des stocks entre les semaines pour produire en avance quand une ligne est libre.
+- Tester des cas incertains (demande plus forte, panne d'une ligne) pour vérifier la robustesse du planning.
 
-1. Écrire le modèle sur papier à partir de cette fiche.
-2. Coder `resoudre(donnees, params)` dans `optimizer.py`, avec :
-   `donnees = {"produits_finis": DataFrame, "formats": DataFrame, "lignes": DataFrame (lignes_conditionnement.csv), "objectifs": {id_format: t/semaine}}`
-3. Faire passer le test à la main : `pytest modules/m6_conditionnement`
-4. Coder `run()` : lire les entrées, appeler `resoudre`, écrire les sorties et `metrics.json`.
-5. Lancer seul : `python -m modules.m6_conditionnement.optimizer` puis la chaîne : `python -m orchestrator.run_all reference`
-6. Vérifier : `python tools/validate_contract.py reference` et `pytest`.
+## 8. Lancer le module
+
+```
+python -m modules.m6_conditionnement.optimizer      # M6 seul
+python -m orchestrator.run_all reference            # toute la chaîne
+pytest modules/m6_conditionnement                   # tests
+streamlit run app/app.py                            # application, page M6
+```
+
+Page de l'application : `app/pages/6_M6_Conditionnement.py`
