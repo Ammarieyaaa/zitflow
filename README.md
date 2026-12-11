@@ -100,6 +100,9 @@ flowchart LR
 | <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M8 Ports** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Par quel port et quelle route exporter vers chaque pays ? |
 | <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M9 Tournées** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Quel trajet pour chaque camion qui livre les clients tunisiens ? |
 
+> [!NOTE]
+> <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Documentation du projet (`docs/`)** : le rapport d'optimisation détaillé ([`docs/ZitFlow_Rapport_groupe 4.pdf`](docs/ZitFlow_Rapport_groupe%204.pdf)) et le compte rendu du projet ([`docs/ZitFlow_Compte_renduuu_groupe4.pdf`](docs/ZitFlow_Compte_renduuu_groupe4.pdf)) sont disponibles dans le dossier `docs/`.
+
 ---
 
 ## Installation et reproduction des résultats
@@ -245,12 +248,12 @@ zitflow/
 ├── app/                # Application Streamlit (accueil, pages M1–M9, Import, Carte, Scénarios, Tableau de bord)
 ├── common/             # Contrat de données (contract.py) et utilitaires I/O (io.py)
 ├── data/               # Script de génération (make_data.py), parametres.json, CSV de référence et SQLite
-├── docs/               # Cahier des charges détaillé (PDF)
+├── docs/               # Rapport d'optimisation (ZitFlow_Rapport_groupe 4.pdf) et compte rendu (ZitFlow_Compte_renduuu_groupe4.pdf)
 ├── mocks/              # Jeux de sorties fictives de secours par module
 ├── modules/            # Modules d'optimisation m1_localisation ... m9_tournees (optimizer.py, tests/)
 ├── orchestrator/       # Chaîne complète + boucles (run_all.py), définition et moteur de scénarios
 ├── outputs/            # Résultats générés par scénario (CSV + metrics.json)
-├── report/             # Rapport d'optimisation final et captures d'écran
+├── report/             # Dossier réservé aux artefacts/captures de rapport
 ├── tests/              # Tests communs (données, contrat, orchestrateur, application)
 └── tools/              # Validateur de contrat et cohérence (validate_contract.py, coherence.py)
 ```
