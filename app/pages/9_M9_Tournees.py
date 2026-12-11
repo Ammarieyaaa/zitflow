@@ -19,7 +19,7 @@ import streamlit as st  # noqa: E402
 from app.page_modele import (  # noqa: E402
     C, PALETTE_GRAPHIQUES, a_savoir, afficher_carte, afficher_tableau, bouton_resoudre, encart, entete_page,
     fiche, fmt_decimal, fmt_dt, fmt_nombre, kpis_indicateurs, lire_donnee_session, lire_parametres_session,
-    lire_sortie, panneau, pied_page, section, telecharger_csv, vide,
+    lire_sortie, panneau, pied_page, scenario_courant, section, telecharger_csv, vide,
 )
 from modules.m9_tournees.optimizer import run  # noqa: E402
 
@@ -221,6 +221,24 @@ with panneau(cle="m9"):
     with c4:
         bouton_resoudre(run, {**base, "camions": camions, "cap_camion_t": cap_t, "cout_km_camion": cout_km},
                         cle="m9", libelle="Résoudre M9")
+
+def _revenir_reference() -> None:
+    """Remet les curseurs aux valeurs de parametres.json et relance M9 avec elles (appelé avant le rechargement de la page)."""
+    st.session_state["m9_camions"], st.session_state["m9_cap"], st.session_state["m9_cout"] = defaut
+    try:
+        run(scenario=scenario_courant(), params=base)
+        st.session_state["zp_message"] = ("succes", "M9 recalculé avec les paramètres de référence.")
+    except Exception as erreur:
+        st.session_state["zp_message"] = ("erreur", f"Le calcul s'est arrêté : {erreur}")
+
+
+if init != defaut:
+    # Le résultat enregistré (celui que lisent l'accueil, la carte et le tableau de bord) n'a pas été calculé avec la référence.
+    encart(f"Le résultat enregistré n'est pas celui de la référence : calculé avec {init[0]} camions au plus, "
+           f"{fmt_decimal(init[1], 0)} t par camion et {fmt_decimal(init[2], 2)} DT/km "
+           f"(référence : {defaut[0]} camions, {fmt_decimal(defaut[1], 0)} t, {fmt_decimal(defaut[2], 2)} DT/km). "
+           "L'accueil et les autres pages utilisent ce résultat.", "attention")
+    st.button("Revenir à la référence", key="zp-btn-m9-ref", on_click=_revenir_reference)
 
 if (camions, cap_t, cout_km) != init:
     encart("Les paramètres ont été modifiés. Les résultats affichés correspondent au dernier calcul : "
