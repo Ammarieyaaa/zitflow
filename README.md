@@ -23,6 +23,9 @@
 
 **Projet de Recherche Opérationnelle · GL3 · INSAT · Campagne oléicole 2026/2027**
 
+[<img src="https://img.shields.io/badge/Rapport-PDF-6b8e23?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Rapport (PDF)"/>](docs/ZitFlow_Rapport_groupe%204.pdf)
+[<img src="https://img.shields.io/badge/Compte%20rendu-PDF-2e7d32?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Compte rendu (PDF)"/>](docs/ZitFlow_Compte_renduuu_groupe4.pdf)
+
 [<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Présentation](#-zitflow-en-5-lignes) ·
 [<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Installation & Exécution](#-installation-et-reproduction-des-résultats) ·
 [<img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Modules M1–M9](#-description-des-modules-m1-à-m9) ·
