@@ -19,6 +19,8 @@ def _lignes(chemin):
 
 
 def test_une_seule_case_change(copie):
+    # Point de départ fixé par le test : ne dépend pas de l'état réel du tableau
+    mettre_a_jour(4, "module", "a_faire", copie)
     avant = _lignes(copie)
     assert mettre_a_jour(4, "module", "fini", copie) == ("a_faire", "fini")
     apres = _lignes(copie)
@@ -34,6 +36,8 @@ def test_une_seule_case_change(copie):
 
 
 def test_aller_retour_rend_le_fichier_identique(copie):
+    # Revenir à l'état d'origine de la case, quel qu'il soit (a_faire ou fini)
+    mettre_a_jour(5, "moteur", "a_faire", copie)
     original = copie.read_bytes()
     mettre_a_jour(5, "moteur", "retard", copie)
     mettre_a_jour(5, "moteur", "a_faire", copie)
