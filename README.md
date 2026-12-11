@@ -27,6 +27,7 @@
 [<img src="https://img.shields.io/badge/Compte%20rendu-PDF-2e7d32?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Compte rendu (PDF)"/>](docs/ZitFlow_Compte_renduuu_groupe4.pdf)
 
 [<img src="https://api.iconify.design/game-icons/olive.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Présentation](#-zitflow-en-5-lignes) ·
+[<img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Documentation](#documentation-du-projet) ·
 [<img src="https://api.iconify.design/lucide/rocket.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Installation & Exécution](#-installation-et-reproduction-des-résultats) ·
 [<img src="https://api.iconify.design/lucide/calculator.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Modules M1–M9](#-description-des-modules-m1-à-m9) ·
 [<img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> Scénarios](#-analyse-de-scénarios-s0-à-s8) ·
@@ -103,8 +104,24 @@ flowchart LR
 | <img src="https://api.iconify.design/lucide/anchor.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M8 Ports** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Par quel port et quelle route exporter vers chaque pays ? |
 | <img src="https://api.iconify.design/lucide/truck.svg?color=%231565c0&width=16&height=16" width="16" height="16" align="top"/> | **M9 Tournées** | <img src="https://img.shields.io/badge/PLNE-1565c0?style=flat-square" align="top"/> | Quel trajet pour chaque camion qui livre les clients tunisiens ? |
 
-> [!NOTE]
-> <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Documentation du projet (`docs/`)** : le rapport d'optimisation détaillé ([`docs/ZitFlow_Rapport_groupe 4.pdf`](docs/ZitFlow_Rapport_groupe%204.pdf)) et le compte rendu du projet ([`docs/ZitFlow_Compte_renduuu_groupe4.pdf`](docs/ZitFlow_Compte_renduuu_groupe4.pdf)) sont disponibles dans le dossier `docs/`.
+---
+
+## Documentation du projet
+
+> [!IMPORTANT]
+> <img src="https://api.iconify.design/lucide/book-open.svg?color=%236b8e23&width=16&height=16" width="16" height="16" align="top"/> **Les deux documents à lire en priorité** se trouvent dans le dossier [`docs/`](docs/). Cliquez sur un nom pour ouvrir le PDF.
+
+| | Document | Contenu | Fichier |
+| :-: | -------- | ------- | ------- |
+| <img src="https://api.iconify.design/lucide/file-text.svg?color=%236b8e23&width=24&height=24" width="24" height="24"/> | **[Rapport d'optimisation](docs/ZitFlow_Rapport_groupe%204.pdf)** | Le rapport d'optimisation détaillé | [`docs/ZitFlow_Rapport_groupe 4.pdf`](docs/ZitFlow_Rapport_groupe%204.pdf) |
+| <img src="https://api.iconify.design/lucide/clipboard-list.svg?color=%232e7d32&width=24&height=24" width="24" height="24"/> | **[Compte rendu du projet](docs/ZitFlow_Compte_renduuu_groupe4.pdf)** | Le compte rendu du projet | [`docs/ZitFlow_Compte_renduuu_groupe4.pdf`](docs/ZitFlow_Compte_renduuu_groupe4.pdf) |
+
+<div align="center">
+
+[<img src="https://img.shields.io/badge/Ouvrir%20le%20rapport-PDF-6b8e23?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Ouvrir le rapport (PDF)"/>](docs/ZitFlow_Rapport_groupe%204.pdf)
+[<img src="https://img.shields.io/badge/Ouvrir%20le%20compte%20rendu-PDF-2e7d32?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Ouvrir le compte rendu (PDF)"/>](docs/ZitFlow_Compte_renduuu_groupe4.pdf)
+
+</div>
 
 ---
 
