@@ -62,8 +62,8 @@ personnel = lire_sortie("m4_personnel", "personnel.csv")
 huileries = lire_sortie("m1_localisation", "huileries_ouvertes.csv")
 villes = {} if huileries is None else dict(zip(huileries["id_site"], huileries["ville"]))
 
-onglet_res, onglet_modele, onglet_simu, onglet_fichier = st.tabs(
-    ["Résultats", "Le modèle expliqué", "Simulateur", "Fichier personnel.csv"])
+onglet_res, onglet_modele, onglet_simu, onglet_fichier, onglet_ligne = st.tabs(
+    ["Résultats", "Le modèle expliqué", "Simulateur", "Fichier personnel.csv", "C'est quoi une ligne ?"])
 
 
 # =========================================================================== #
@@ -391,5 +391,107 @@ with onglet_fichier:
     if hypotheses:
         section("Hypothèses du modèle")
         html("<ul>" + "".join(f"<li>{_html.escape(h)}</li>" for h in hypotheses) + "</ul>")
+
+
+# =========================================================================== #
+# 6. C'est quoi une ligne ? (aide-mémoire : d'où vient le « 12 » du modèle)
+# =========================================================================== #
+def machine(icone: str, titre: str, texte: str, couleur: str) -> str:
+    """Une étape de la ligne de trituration (petite carte avec icône)."""
+    return (f'<div style="flex:1;min-width:0;background:{C["carte"]};border:1px solid {C["bord"]};'
+            f'border-top:4px solid {couleur};border-radius:10px;padding:12px 10px;text-align:center">'
+            f'<div style="font-size:1.8rem;line-height:1.2">{icone}</div>'
+            f'<div style="font-weight:700;color:{C["texte"]};margin-top:4px">{titre}</div>'
+            f'<div style="color:{C["texte_doux"]};font-size:.85rem;margin-top:4px">{texte}</div></div>')
+
+
+def fleche_droite() -> str:
+    return f'<div style="align-self:center;color:{C["gris"]};font-size:1.3rem;padding:0 2px">➜</div>'
+
+
+with onglet_ligne:
+    section("C'est quoi une ligne ?", "Aide-mémoire : d'où vient le « 12 » du modèle M4.")
+    a_savoir("Une ligne de trituration, c'est l'ensemble des machines qui transforme les olives en huile, "
+             "comme un tapis roulant. Elle commence quand les olives entrent et se termine quand l'huile sort.")
+
+    # --- 1. La ligne, du début à la fin -------------------------------------
+    section("1. Une ligne, du début à la fin", "Schéma simplifié d'une ligne de trituration.")
+    etapes_ligne = [
+        ("🫒", "Olives", "Les olives reçues de la collecte (M2) entrent dans la ligne.", C["olive_fonce"]),
+        ("💧", "Lavage", "On enlève les feuilles et on lave les olives.", C["bleu"]),
+        ("⚙️", "Broyage", "Les olives sont écrasées en pâte.", C["gris"]),
+        ("🌀", "Malaxage", "La pâte est mélangée doucement pour libérer l'huile.", C["or"]),
+        ("🔄", "Décanteur", "Une centrifugeuse sépare l'huile de l'eau et des grignons.", C["vert"]),
+        ("🛢️", "Huile", "L'huile sort de la ligne : c'est la production comptée par M3.", C["olive_fonce"]),
+    ]
+    blocs = []
+    for k, (ico, titre, texte, coul) in enumerate(etapes_ligne):
+        if k:
+            blocs.append(fleche_droite())
+        blocs.append(machine(ico, titre, texte, coul))
+    html(f'<div style="display:flex;gap:6px;align-items:stretch;margin:6px 0">{"".join(blocs)}</div>')
+    html(f'<div style="display:flex;justify-content:space-between;color:{C["texte_doux"]};font-size:.85rem;'
+         f'border-top:2px dashed {C["bord"]};padding-top:4px;margin-bottom:10px">'
+         f'<span>▲ début de la ligne : les olives entrent</span><span>fin de la ligne : l\'huile sort ▲</span></div>')
+
+    # --- 2. Une huilerie = plusieurs lignes ---------------------------------
+    k = p["postes_par_ligne"]
+    section("2. Une huilerie a plusieurs lignes", "Des machines identiques, côte à côte.")
+    grille([
+        carte_symbole("1 ligne", "Peu d'olives", f"{k} postes",
+                      "Si peu d'olives arrivent, M3 ne lance qu'une ligne : l'autre reste arrêtée.", C["olive_fonce"]),
+        carte_symbole("2 lignes", "Beaucoup d'olives", f"{2 * k} postes",
+                      "Si beaucoup d'olives arrivent, M3 lance les deux lignes pour tout triturer à temps.",
+                      C["vert"]),
+        carte_symbole("Qui décide ?", "M3 Production", "lignes_lancees",
+                      "C'est M3 qui choisit chaque semaine le nombre de lignes lancées dans chaque huilerie.",
+                      C["or"]),
+    ], colonnes=3)
+
+    # --- 3. Du nombre de lignes au nombre de postes ------------------------
+    section("3. Combien de personnes pour une ligne ?", "Hypothèse du projet (partie E du PDF).")
+    grille([
+        carte_symbole("4", "Ouvriers à la fois", "par équipe",
+                      "Il faut 4 personnes en même temps pour faire marcher la ligne.", C["olive_fonce"]),
+        carte_symbole("× 3", "Équipes de 8 h", "24 h sur 24",
+                      "Pendant la récolte, la ligne tourne jour et nuit : 6 h-14 h, 14 h-22 h, 22 h-6 h.", C["or"]),
+        carte_symbole(f"= {k}", "Postes par ligne et par jour", "k dans le modèle",
+                      f"1 ligne lancée → {k} postes ; 2 lignes → {2 * k} postes. C'est le besoin Req de M4.",
+                      C["vert"]),
+    ], colonnes=3)
+    equipes = "".join(
+        f'<div style="flex:1;background:{C["carte"]};border:1px solid {C["bord"]};border-radius:10px;'
+        f'padding:10px;text-align:center"><div style="font-weight:700;color:{C["texte"]}">{nom}</div>'
+        f'<div style="color:{C["texte_doux"]};font-size:.85rem">{heures}</div>'
+        f'<div style="font-size:1.5rem;margin-top:4px">👷👷👷👷</div></div>'
+        for nom, heures in [("Équipe du matin", "6 h → 14 h"), ("Équipe de l'après-midi", "14 h → 22 h"),
+                            ("Équipe de nuit", "22 h → 6 h")])
+    html(f'<div style="display:flex;gap:12px;margin:4px 0 14px">{equipes}</div>')
+
+    # --- 4. Le lien avec la chaîne -------------------------------------------
+    section("4. Ligne et chaîne : ne pas confondre")
+    grille([
+        carte_symbole("Chaîne", "M1 → M9", "tout le projet",
+                      "Le parcours complet de l'olive : de l'oliveraie au client.", C["olive_fonce"]),
+        carte_symbole("Ligne", "Dans M3 et M4", "une machine",
+                      "Seulement la machine de l'huilerie qui transforme les olives en huile.", C["vert"]),
+    ], colonnes=2)
+    html(etape("1", "M3 décide combien de lignes lancer",
+               "Selon les olives reçues, 1 ou 2 lignes par huilerie et par semaine.", C["olive_fonce"])
+         + fleche()
+         + etape("2", "M4 trouve les personnes",
+                 f"{k} postes par ligne : permanents, puis saisonniers, puis intérimaires.", C["vert"])
+         + fleche()
+         + etape("3", "Boucle 2 s'il manque du monde",
+                 "M4 renvoie lignes_max : M3 est relancé avec moins de lignes.", C["rouge"]))
+    if personnel is not None and not personnel.empty:
+        total_lignes = int(personnel["postes_requis"].sum() // k)
+        encart(f"Dans le scénario actuel, M3 lance {total_lignes} lignes au total (toutes huileries et semaines), "
+               f"soit {int(personnel['postes_requis'].sum())} postes par jour à couvrir.", "succes")
+
+    # --- 5. La phrase à retenir ----------------------------------------------
+    a_savoir(f"À retenir : une ligne est l'ensemble des machines qui transforme les olives en huile. "
+             f"M3 décide combien en lancer ; chaque ligne lancée demande {k} postes par jour "
+             f"(4 ouvriers × 3 équipes de 8 h), que M4 doit couvrir au moindre coût.")
 
 pied_page()
