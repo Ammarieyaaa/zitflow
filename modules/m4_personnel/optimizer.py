@@ -1,32 +1,3 @@
-"""M4 – Planning du personnel (PLNE)
-
-Responsable : Membre 4
-Type        : PLNE
-Entrées     : production.csv (lignes_lancees, M3), huileries_ouvertes.csv (M1), data/parametres.json
-Sorties     : personnel.csv, metrics.json
-              -> outputs/<scenario>/m4_personnel/
-Fiche       : partie E du PDF (docs/ZitFlow_Document_Detaille.pdf) et modules/m4_personnel/README.md
-
-Lancer seul : python -m modules.m4_personnel.optimizer     (avec les mocks ou les vraies sorties, < 60 s)
-Signature   : run(scenario="reference", params=None) -> dict
-              (décision du groupe : remplace la signature de la partie B4 du PDF)
-
-Le modèle en mots (pour chaque huilerie s et chaque semaine t) :
-    besoin      = postes par ligne (12) × lignes lancées par M3
-    on couvre ce besoin avec, dans l'ordre du moins cher au plus cher :
-      les permanents (déjà payés), les saisonniers (salaire minimum agricole, SMAG),
-      les intérimaires (agence, plus cher) ; ce qui reste devient « postes non couverts »,
-      très pénalisés pour que le solveur ne les utilise qu'en dernier recours.
-
-    Min  Σ jours × (salaire_saisonnier × saisonniers + cout_interimaire × interimaires)
-         + penalite × postes_non_couverts
-    (1)  permanents + saisonniers + interimaires + non_couverts ≥ besoin
-    (2)  saisonniers ≤ candidats saisonniers disponibles (pool)
-    (3)  interimaires ≤ intérimaires disponibles à l'agence
-
-Règles : aucune valeur numérique en dur (tout vient de data/ ou de params) ;
-         TOUJOURS écrire metrics.json, même si le modèle est infaisable.
-"""
 from __future__ import annotations
 
 import math
